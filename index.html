@@ -1125,12 +1125,47 @@
     });
 
     // Boot Studio
+    // Boot Studio — auto-discover all SVGs from svgs/list.php
+    async function syncGalleryFromServer() {
+      try {
+        const res = await fetch('svgs/list.php', { cache: 'no-store' });
+        if (!res.ok) return;
+        const files = await res.json();
+        if (!Array.isArray(files) || files.length === 0) return;
+
+        const existingUrls = new Set(CONFIG.galleryDesigns.map(d => d.svgUrl.toLowerCase()));
+        files.forEach(fileName => {
+          const url = `svgs/${fileName}`;
+          if (existingUrls.has(url.toLowerCase())) return;
+          const cleanName = fileName
+            .replace(/\.svg$/i, '')
+            .replace(/_?xTool_200x250/i, '')
+            .replace(/[_-]+/g, ' ')
+            .trim()
+            .replace(/\b\w/g, c => c.toUpperCase());
+          CONFIG.galleryDesigns.push({
+            id: fileName.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+            name: cleanName || fileName,
+            category: 'Ready-to-Cut',
+            svgUrl: url,
+            defaultColors: ['#E9B44C', '#C86D2D', '#3D6B52', '#264436', '#1E1B18']
+          });
+        });
+
+        renderGalleryGrid();
+      } catch (err) {
+        console.warn('Auto-scan skipped:', err);
+      }
+    }
+
     renderGalleryGrid();
     renderLayerControls();
     renderFrameSelector();
     updatePricingAndModeUI();
     renderCart();
     renderShadowboxPreview();
+    syncGalleryFromServer();
+
   </script>
 </body>
 </html>
