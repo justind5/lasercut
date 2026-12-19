@@ -139,7 +139,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div>
               <span id="activeTierPill" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-espresso/10 text-espresso">
-                Ready-to-Cut Gallery &bull; $55
+                Ready-to-Cut Gallery \u2022 $55
               </span>
               <h2 id="activeDesignTitle" class="font-serif text-2xl font-semibold text-espresso mt-1.5">Grizzly Bear</h2>
             </div>
@@ -200,7 +200,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-espresso">Ready-to-Cut</span>
                 <span class="font-serif text-lg font-bold text-espresso">$55</span>
               </div>
-              <p class="text-xs text-walnut/80 mt-1.5 leading-snug">Pick from 10 studio designs &amp; customize all 5 paper colors.</p>
+              <p class="text-xs text-walnut/80 mt-1.5 leading-snug">Pick from our studio designs &amp; customize all 5 paper colors.</p>
             </button>
 
             <button type="button" data-mode="ai" class="mode-card text-left p-3.5 rounded-2xl border border-espresso/15 bg-white hover:border-espresso/40 transition">
@@ -648,8 +648,14 @@
       }
 
             const nativeColors = layerSvgs.map(svgStr => {
-        const match = svgStr.match(/(?:fill|stroke)=["']?(#[0-9a-fA-F]{3,6})["']?/i);
-        return match ? match[1].toUpperCase() : null;
+        const hexMatch = svgStr.match(/(?:fill|stroke)\s*[:=]\s*["']?\s*(#[0-9a-fA-F]{3,6})/i);
+        if (hexMatch) return hexMatch[1].toUpperCase();
+        const rgbMatch = svgStr.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/i);
+        if (rgbMatch) {
+          const toHex = n => Number(n).toString(16).padStart(2, '0').toUpperCase();
+          return `#${toHex(rgbMatch[1])}${toHex(rgbMatch[2])}${toHex(rgbMatch[3])}`;
+        }
+        return null;
       });
       const result = { fullSvgText: new XMLSerializer().serializeToString(rootSvg), layerSvgs, nativeColors };
       svgCache.set(url, result);
@@ -838,9 +844,9 @@
 
       // Stage pill & total
       const modeLabels = {
-        gallery: `Ready-to-Cut Gallery &bull; $${CONFIG.pricing.gallery}`,
-        ai: `AI Custom Studio &bull; $${CONFIG.pricing.ai}`,
-        photo: `Custom Photo Portrait &bull; $${CONFIG.pricing.photo}`
+        gallery: `Ready-to-Cut Gallery \u2022 $${CONFIG.pricing.gallery}`,
+        ai: `AI Custom Studio \u2022 $${CONFIG.pricing.ai}`,
+        photo: `Custom Photo Portrait \u2022 $${CONFIG.pricing.photo}`
       };
       document.getElementById('activeTierPill').textContent = modeLabels[state.mode];
       document.getElementById('liveItemTotal').textContent = `$${basePrice + shipCost}`;
