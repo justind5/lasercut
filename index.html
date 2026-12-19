@@ -560,6 +560,7 @@
       frameId: 'walnut',
       fulfillment: 'pickup',
       exploded: false,
+      useNativeColors: true,
       aiPrompt: '',
       photoFileName: '',
       photoDataUrl: '',
@@ -646,7 +647,11 @@
         layerSvgs.push(new XMLSerializer().serializeToString(cloneRoot));
       }
 
-      const result = { fullSvgText: new XMLSerializer().serializeToString(rootSvg), layerSvgs };
+            const nativeColors = layerSvgs.map(svgStr => {
+        const match = svgStr.match(/(?:fill|stroke)=["']?(#[0-9a-fA-F]{3,6})["']?/i);
+        return match ? match[1].toUpperCase() : null;
+      });
+      const result = { fullSvgText: new XMLSerializer().serializeToString(rootSvg), layerSvgs, nativeColors };
       svgCache.set(url, result);
       return result;
     }
@@ -664,7 +669,13 @@
       }
 
       try {
-        const { layerSvgs } = await fetchAndSplitSvg(design.svgUrl);
+        const { layerSvgs, nativeColors } = await fetchAndSplitSvg(design.svgUrl);
+        if (state.useNativeColors && Array.isArray(nativeColors)) {
+          nativeColors.forEach((c, idx) => {
+            if (c) state.layerColors[idx] = c;
+          });
+          if (typeof renderLayerControls === 'function') renderLayerControls();
+        }
         for (let i = 0; i < 5; i++) {
           const container = document.getElementById(`layerContainer${i + 1}`);
           container.innerHTML = layerSvgs[i] || '';
@@ -721,6 +732,7 @@
         btn.addEventListener('click', () => {
           const picked = CONFIG.galleryDesigns.find(d => d.id === btn.dataset.designId);
           if (!picked) return;
+          state.useNativeColors = true;
           state.designId = picked.id;
           state.layerColors = [...picked.defaultColors];
           const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid();
@@ -777,6 +789,7 @@
 
       swatchGrid.querySelectorAll('.swatch-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          state.useNativeColors = false;
           state.layerColors[state.activeLayerIndex] = btn.dataset.hex;
           renderLayerControls();
           renderShadowboxPreview();
@@ -958,6 +971,7 @@
 
     document.getElementById('resetNativeColorsBtn').addEventListener('click', () => {
       const design = CONFIG.galleryDesigns.find(d => d.id === state.designId) || CONFIG.galleryDesigns[0];
+      state.useNativeColors = true;
       state.layerColors = [...design.defaultColors];
       renderLayerControls();
       renderShadowboxPreview();
@@ -967,6 +981,7 @@
       btn.addEventListener('click', () => {
         const preset = CONFIG.presets[btn.dataset.preset];
         if (!preset) return;
+        state.useNativeColors = false;
         state.layerColors = [...preset];
         renderLayerControls();
         renderShadowboxPreview();
