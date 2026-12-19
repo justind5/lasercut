@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -377,7 +377,7 @@
         <div class="bg-cream rounded-2xl p-6 border border-espresso/10">
           <div class="w-10 h-10 rounded-xl bg-espresso text-amber-300 flex items-center justify-center font-serif text-xl font-bold mb-4">01</div>
           <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Five Distinct Depth Planes</h3>
-          <p class="text-sm text-walnut/85 leading-relaxed">Unlike flat prints, every design is engineered into five interlocking silhouette layers—creating real physical shadows and stained-glass radiance as room light shifts.</p>
+          <p class="text-sm text-walnut/85 leading-relaxed">Unlike flat prints, every design is engineered into five interlocking silhouette layersâ€”creating real physical shadows and stained-glass radiance as room light shifts.</p>
         </div>
 
         <div class="bg-cream rounded-2xl p-6 border border-espresso/10">
@@ -517,78 +517,7 @@
         shipping: 12
       },
       // Exact 10 SVGs inside public_html/svgs/
-      galleryDesigns: [
-        {
-          id: 'bear',
-          name: 'Grizzly Bear',
-          category: 'Mountain Wildlife',
-          svgUrl: 'svgs/bear.svg',
-          defaultColors: ['#E9B44C', '#C86D2D', '#3D6B52', '#264436', '#1E1B18']
-        },
-        {
-          id: 'wolf',
-          name: 'Howling Wolf',
-          category: 'Night Sky',
-          svgUrl: 'svgs/wolf_xTool_200x250.svg',
-          defaultColors: ['#F3C65F', '#4A7C8C', '#2B4865', '#1C2E4A', '#1E1B18']
-        },
-        {
-          id: 'turtle',
-          name: 'Sea Turtle',
-          category: 'Ocean Life',
-          svgUrl: 'svgs/turtle_xTool_200x250.svg',
-          defaultColors: ['#8ECAE6', '#219EBC', '#126782', '#0D3B66', '#1E1B18']
-        },
-        {
-          id: 'fox',
-          name: 'Woodland Fox',
-          category: 'Forest Fauna',
-          svgUrl: 'svgs/fox_xTool_200x250.svg',
-          defaultColors: ['#F4D58D', '#E07A2E', '#B84A27', '#4A6B4E', '#1E1B18']
-        },
-        {
-          id: 'owl',
-          name: 'Great Horned Owl',
-          category: 'Twilight Woods',
-          svgUrl: 'svgs/owl_xTool_200x250.svg',
-          defaultColors: ['#F3C65F', '#9E6240', '#5E4B73', '#2B2D42', '#1E1B18']
-        },
-        {
-          id: 'highland-cow',
-          name: 'Highland Cow',
-          category: 'Rustic Ranch',
-          svgUrl: 'svgs/highland cow_xTool_200x250.svg',
-          defaultColors: ['#F4D58D', '#D98A3C', '#9E472A', '#5C2C1D', '#1E1B18']
-        },
-        {
-          id: 'hummingbird',
-          name: 'Hummingbird',
-          category: 'Garden Floral',
-          svgUrl: 'svgs/hummingbird_xTool_200x250.svg',
-          defaultColors: ['#F9E2AE', '#E05A6D', '#2A9D8F', '#1D5B6E', '#1E1B18']
-        },
-        {
-          id: 'butterfly',
-          name: 'Monarch Butterfly',
-          category: 'Botanical',
-          svgUrl: 'svgs/butterfly_xTool_200x250.svg',
-          defaultColors: ['#F7DC6F', '#F39C12', '#D35400', '#3D6B52', '#1E1B18']
-        },
-        {
-          id: 'lab',
-          name: 'Golden Lab',
-          category: 'Beloved Pets',
-          svgUrl: 'svgs/lab_xTool_200x250.svg',
-          defaultColors: ['#F7E3AF', '#E9B44C', '#C87D32', '#4F6354', '#1E1B18']
-        },
-        {
-          id: 'prairie-dog',
-          name: 'Prairie Dog',
-          category: 'Colorado Plains',
-          svgUrl: 'svgs/praire dog_xTool_200x250.svg',
-          defaultColors: ['#F4D58D', '#D99B52', '#A85D32', '#4A6B4E', '#1E1B18']
-        }
-      ],
+      galleryDesigns: [],
       cardstockSwatches: [
         { name: 'Obsidian Charcoal', hex: '#1E1B18' },
         { name: 'Espresso Bark', hex: '#3B281E' },
@@ -896,9 +825,9 @@
 
       // Stage pill & total
       const modeLabels = {
-        gallery: `Ready-to-Cut Gallery • $${CONFIG.pricing.gallery}`,
-        ai: `AI Custom Studio • $${CONFIG.pricing.ai}`,
-        photo: `Custom Photo Portrait • $${CONFIG.pricing.photo}`
+        gallery: `Ready-to-Cut Gallery â€¢ $${CONFIG.pricing.gallery}`,
+        ai: `AI Custom Studio â€¢ $${CONFIG.pricing.ai}`,
+        photo: `Custom Photo Portrait â€¢ $${CONFIG.pricing.photo}`
       };
       document.getElementById('activeTierPill').textContent = modeLabels[state.mode];
       document.getElementById('liveItemTotal').textContent = `$${basePrice + shipCost}`;
@@ -1124,8 +1053,7 @@
       renderCart();
     });
 
-    // Boot Studio
-    // Boot Studio — auto-discover all SVGs from svgs/list.php
+        // Boot Studio — auto-discover all SVGs from svgs/list.php
     async function syncGalleryFromServer() {
       try {
         const res = await fetch('svgs/list.php', { cache: 'no-store' });
@@ -1133,26 +1061,27 @@
         const files = await res.json();
         if (!Array.isArray(files) || files.length === 0) return;
 
-        const existingUrls = new Set(CONFIG.galleryDesigns.map(d => d.svgUrl.toLowerCase()));
-        files.forEach(fileName => {
-          const url = `svgs/${fileName}`;
-          if (existingUrls.has(url.toLowerCase())) return;
+        CONFIG.galleryDesigns = files.map(fileName => {
           const cleanName = fileName
             .replace(/\.svg$/i, '')
             .replace(/_?xTool_200x250/i, '')
             .replace(/[_-]+/g, ' ')
             .trim()
             .replace(/\b\w/g, c => c.toUpperCase());
-          CONFIG.galleryDesigns.push({
+          return {
             id: fileName.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
             name: cleanName || fileName,
             category: 'Ready-to-Cut',
-            svgUrl: url,
+            svgUrl: `svgs/${fileName}`,
             defaultColors: ['#E9B44C', '#C86D2D', '#3D6B52', '#264436', '#1E1B18']
-          });
+          };
         });
 
+        state.designId = CONFIG.galleryDesigns[0].id;
+        state.layerColors = [...CONFIG.galleryDesigns[0].defaultColors];
         renderGalleryGrid();
+        renderLayerControls();
+        renderShadowboxPreview();
       } catch (err) {
         console.warn('Auto-scan skipped:', err);
       }
@@ -1165,7 +1094,6 @@
     renderCart();
     renderShadowboxPreview();
     syncGalleryFromServer();
-
   </script>
 </body>
 </html>
