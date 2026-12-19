@@ -93,7 +93,7 @@
         </div>
         <div>
           <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso block leading-none"> Custom Keepsakes</span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-walnut/70 block mt-0.5">Studio v1.04</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-walnut/70 block mt-0.5">Studio v1.05</span>
         </div>
       </a>
 
@@ -716,6 +716,30 @@
     // =========================================================================
     // 4. UI RENDERERS (GALLERY, LAYER TABS, SWATCHES, FRAMES, BAG)
     // =========================================================================
+        async function hydrateGalleryThumbnails() {
+      const thumbs = document.querySelectorAll('[data-thumb-svg]');
+      for (const el of thumbs) {
+        const design = CONFIG.galleryDesigns.find(d => d.id === el.dataset.thumbId);
+        if (!design) continue;
+        try {
+          const { layerSvgs } = await fetchAndSplitSvg(design.svgUrl);
+          if (!Array.isArray(layerSvgs) || layerSvgs.length === 0) continue;
+          const colors = design.defaultColors || [];
+          const styledLayers = layerSvgs.map((svgStr, idx) => {
+            const hex = colors[idx] || '#181512';
+            const tinted = svgStr
+              .replace(/fill="(?!none)[^"]*"/gi, `fill="${hex}"`)
+              .replace(/stroke="(?!none)[^"]*"/gi, `stroke="${hex}"`)
+              .replace(/fill:\s*(?!none)[^;"}]+/gi, `fill:${hex}`)
+              .replace(/stroke:\s*(?!none)[^;"}]+/gi, `stroke:${hex}`);
+            return `<div class="absolute inset-0 w-full h-full">${tinted}</div>`;
+          }).join('');
+          el.innerHTML = `<div class="relative w-full h-full">${styledLayers}</div>`;
+        } catch (err) {
+          // Leave fallback <img> in place if fetch/split fails
+        }
+      }
+    }
     function renderGalleryGrid() {
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = CONFIG.galleryDesigns.map(design => {
@@ -741,7 +765,7 @@
           state.useNativeColors = true;
           state.designId = picked.id;
           state.layerColors = [...picked.defaultColors];
-          const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid();
+          const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid(); hydrateGalleryThumbnails();
           renderLayerControls();
           renderShadowboxPreview();
         });
@@ -1109,7 +1133,7 @@
 
         state.designId = CONFIG.galleryDesigns[0].id;
         state.layerColors = [...CONFIG.galleryDesigns[0].defaultColors];
-        const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid();
+        const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid(); hydrateGalleryThumbnails();
         renderLayerControls();
         renderShadowboxPreview();
       } catch (err) {
@@ -1117,7 +1141,7 @@
       }
     }
 
-    const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid();
+    const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid(); hydrateGalleryThumbnails();
     renderLayerControls();
     renderFrameSelector();
     updatePricingAndModeUI();
