@@ -93,7 +93,7 @@
         </div>
         <div>
           <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso block leading-none"> Custom Keepsakes</span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-walnut/70 block mt-0.5">Studio v1.05</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-walnut/70 block mt-0.5">Studio v1.06</span>
         </div>
       </a>
 
@@ -727,7 +727,7 @@
           const colors = design.defaultColors || [];
           const styledLayers = layerSvgs.map((svgStr, idx) => {
             const hex = colors[idx] || '#181512';
-            const tinted = svgStr
+            const tinted = svgStr.replace(/<svg\b/i, '<svg class="w-full h-full block"')
               .replace(/fill="(?!none)[^"]*"/gi, `fill="${hex}"`)
               .replace(/stroke="(?!none)[^"]*"/gi, `stroke="${hex}"`)
               .replace(/fill:\s*(?!none)[^;"}]+/gi, `fill:${hex}`)
@@ -748,7 +748,7 @@
           <button type="button" data-design-id="${design.id}"
             class="gallery-item group text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5 ${active ? 'border-2 border-espresso bg-cream shadow-xs' : 'border-espresso/15 bg-white hover:border-espresso/40'}">
             <div class="w-11 h-14 rounded-lg overflow-hidden bg-parchment shrink-0 border border-espresso/10 flex items-center justify-center">
-              <img src="${encodeURI(design.svgUrl)}" alt="${design.name}" class="w-full h-full object-cover" loading="lazy" />
+              <div data-thumb-svg="1" data-thumb-id="${design.id}" class="w-full h-full relative"><img src="${encodeURI(design.svgUrl)}" alt="${design.name}" class="w-full h-full object-cover" loading="lazy" /></div>
             </div>
             <div class="min-w-0">
               <span class="block text-xs font-bold text-espresso truncate">${design.name}</span>
