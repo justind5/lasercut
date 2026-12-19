@@ -554,8 +554,8 @@
     // =========================================================================
     const state = {
       mode: 'gallery',
-      designId: CONFIG.galleryDesigns[0].id,
-      layerColors: [...CONFIG.galleryDesigns[0].defaultColors],
+      designId: (CONFIG.galleryDesigns[0] && CONFIG.galleryDesigns[0].id) || '',
+      layerColors: CONFIG.galleryDesigns[0] ? [...CONFIG.galleryDesigns[0].defaultColors] : ['#E9B44C', '#C86D2D', '#3D6B52', '#264436', '#1E1B18'],
       activeLayerIndex: 4, // 0 = Layer 1 (Back), 4 = Layer 5 (Front)
       frameId: 'walnut',
       fulfillment: 'pickup',
