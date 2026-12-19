@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -223,10 +223,10 @@
           <!-- Dynamic Mode Sub-Panel: Gallery Picker -->
           <div id="panelGallery" class="mt-5 pt-5 border-t border-espresso/10">
             <div class="flex items-center justify-between mb-3">
-              <label class="text-sm font-semibold text-espresso">Select a Studio Design (10 Ready-to-Cut)</label>
+              <label class="text-sm font-semibold text-espresso">Select a Studio Design (<span id="galleryCountLabel">24</span> Ready-to-Cut)</label>
               <span class="text-xs text-walnut/70">Loaded from <code class="bg-parchment px-1.5 py-0.5 rounded">svgs/</code></span>
             </div>
-            <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-60 overflow-y-auto pr-1.5"></div>
           </div>
 
           <!-- Dynamic Mode Sub-Panel: AI Concept Prompt -->
@@ -723,7 +723,7 @@
           if (!picked) return;
           state.designId = picked.id;
           state.layerColors = [...picked.defaultColors];
-          renderGalleryGrid();
+          const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid();
           renderLayerControls();
           renderShadowboxPreview();
         });
@@ -825,9 +825,9 @@
 
       // Stage pill & total
       const modeLabels = {
-        gallery: `Ready-to-Cut Gallery â€¢ $${CONFIG.pricing.gallery}`,
-        ai: `AI Custom Studio â€¢ $${CONFIG.pricing.ai}`,
-        photo: `Custom Photo Portrait â€¢ $${CONFIG.pricing.photo}`
+        gallery: `Ready-to-Cut Gallery &bull; $${CONFIG.pricing.gallery}`,
+        ai: `AI Custom Studio &bull; $${CONFIG.pricing.ai}`,
+        photo: `Custom Photo Portrait &bull; $${CONFIG.pricing.photo}`
       };
       document.getElementById('activeTierPill').textContent = modeLabels[state.mode];
       document.getElementById('liveItemTotal').textContent = `$${basePrice + shipCost}`;
@@ -1079,7 +1079,7 @@
 
         state.designId = CONFIG.galleryDesigns[0].id;
         state.layerColors = [...CONFIG.galleryDesigns[0].defaultColors];
-        renderGalleryGrid();
+        const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid();
         renderLayerControls();
         renderShadowboxPreview();
       } catch (err) {
@@ -1087,7 +1087,7 @@
       }
     }
 
-    renderGalleryGrid();
+    const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid();
     renderLayerControls();
     renderFrameSelector();
     updatePricingAndModeUI();
