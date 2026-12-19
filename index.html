@@ -93,7 +93,7 @@
         </div>
         <div>
           <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso block leading-none"> Custom Keepsakes</span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-walnut/70 block mt-0.5">Studio v01.02</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-walnut/70 block mt-0.5">Studio v1.03</span>
         </div>
       </a>
 
@@ -676,7 +676,7 @@
 
       try {
         const { layerSvgs, nativeColors } = await fetchAndSplitSvg(design.svgUrl);
-        if (state.useNativeColors && Array.isArray(nativeColors) && !/highland|\bowl\b/i.test(design.svgUrl)) {
+        if (state.useNativeColors && Array.isArray(nativeColors) && !/highland|\bowl\b|\bbee\b/i.test(design.svgUrl)) {
           nativeColors.forEach((c, idx) => {
             if (c) state.layerColors[idx] = c;
           });
@@ -1091,6 +1091,7 @@
             .replace(/\b\w/g, c => c.toUpperCase());
           const isHighlandCow = /highland/i.test(fileName);
           const isOwl = /\bowl\b/i.test(fileName);
+          const isBee = /\bbee\b/i.test(fileName);
           return {
             id: fileName.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
             name: cleanName || fileName,
@@ -1100,6 +1101,8 @@
               ? ['#F5EFE0', '#E8B931', '#9C865E', '#5C4632', '#1A1816']
               : isOwl
               ? ['#F5B700', '#E67417', '#8CE04E', '#A84D10', '#181512']
+              : isBee
+              ? ['#F4F3EE', '#F2B705', '#3F8A2F', '#224B1E', '#181512']
               : ['#E9B44C', '#C86D2D', '#3D6B52', '#264436', '#1E1B18']
           };
         });
