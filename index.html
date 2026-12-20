@@ -3,1151 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> Custom Keepsakes Studio | Custom 5-Layer Stained-Glass Paper Art</title>
+  <title>Custom Keepsakes • Gallery</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
           colors: {
             cream: '#FAF7F2',
-            parchment: '#F2ECE1',
-            espresso: '#231D18',
-            walnut: '#4A3B31',
-            brass: '#B8894A',
-            sage: '#4F6354',
+            parchment: '#F1EBE1',
+            espresso: '#231C16',
+            walnut: '#5C4A3A'
           }
         }
       }
-    }
+    };
   </script>
-  <style>
-    body {
-      background-color: #FAF7F2;
-      color: #231D18;
-      overflow-x: hidden;
-    }
-    .shadowbox-stage {
-      perspective: 1200px;
-    }
-    .shadowbox-frame {
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
-      transform-style: preserve-3d;
-    }
-    .shadowbox-layer {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.35s ease;
-      transform-style: preserve-3d;
-    }
-    .shadowbox-layer svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    /* Exploded 3D Layer View */
-    .exploded .shadowbox-frame {
-      transform: rotateY(-24deg) rotateX(10deg) scale(0.92);
-    }
-    .exploded .layer-1 { transform: translateZ(-50px) translateX(-18px); }
-    .exploded .layer-2 { transform: translateZ(-25px) translateX(-9px); }
-    .exploded .layer-3 { transform: translateZ(0px) translateX(0px); }
-    .exploded .layer-4 { transform: translateZ(25px) translateX(9px); }
-    .exploded .layer-5 { transform: translateZ(50px) translateX(18px); }
-
-    /* Subtle physical paper cut shadow */
-    .paper-depth-5 { filter: drop-shadow(0 3px 4px rgba(24, 18, 12, 0.45)); }
-    .paper-depth-4 { filter: drop-shadow(0 2px 3px rgba(24, 18, 12, 0.36)); }
-    .paper-depth-3 { filter: drop-shadow(0 2px 3px rgba(24, 18, 12, 0.30)); }
-    .paper-depth-2 { filter: drop-shadow(0 1px 2px rgba(24, 18, 12, 0.25)); }
-    .paper-depth-1 { filter: none; }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F2ECE1; }
-    ::-webkit-scrollbar-thumb { background: #C8BBA8; border-radius: 999px; }
-  </style>
 </head>
-<body class="font-sans antialiased selection:bg-brass/20 selection:text-espresso">
-
-  <!-- Top Announcement Bar -->
-  <div class="bg-espresso text-cream/90 text-xs tracking-wide py-2.5 px-4 text-center">
-    Hand-assembled 8&times;10&Prime; (200&times;250&nbsp;mm) 5-layer cardstock art in real wood frames &bull;
-    <span class="text-amber-300 font-medium">Free local pickup in Parker, CO</span> or $12 insured US shipping
-  </div>
-
+<body class="bg-cream text-espresso min-h-screen antialiased">
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-8 h-8 rounded-lg bg-espresso text-cream flex items-center justify-center shadow-sm group-hover:bg-walnut transition">
-          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <path d="M3 9h18M9 21V9"/>
-          </svg>
+  <header class="border-b border-espresso/10 bg-cream/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-espresso text-cream flex items-center justify-center font-serif font-bold text-lg">
+          CK
         </div>
         <div>
-          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso block leading-none"> Custom Keepsakes</span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-walnut/70 block mt-0.5">Studio v1.06</span>
+          <h1 class="font-serif text-lg sm:text-xl leading-none font-semibold">Custom Keepsakes</h1>
+          <p class="text-[10px] tracking-[0.18em] uppercase text-walnut/70 mt-1">Studio v2.00</p>
         </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-walnut">
-        <a href="#studio" class="hover:text-espresso transition">Interactive Studio</a>
-        <a href="#craft" class="hover:text-espresso transition">5-Layer Craft</a>
-        <a href="#pricing" class="hover:text-espresso transition">Tiers &amp; Pickup</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <button id="openCartBtn" class="relative inline-flex items-center gap-2 bg-espresso text-cream hover:bg-walnut px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-          <span>Bag</span>
-          <span id="cartCountBadge" class="bg-amber-300 text-espresso text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-        </button>
+      </div>
+      <div class="text-right">
+        <span class="text-xs font-medium text-walnut">8&times;10&quot; Framed Art</span>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="pt-10 pb-8 sm:pt-14 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="max-w-3xl">
-      <p class="text-xs uppercase tracking-[0.22em] text-brass font-semibold mb-3">Dimensional Stained-Glass Paper Art</p>
-      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.08] tracking-tight">
-        Five precision-cut cardstock layers, framed in warm solid wood.
-      </h1>
-      <p class="mt-4 text-base sm:text-lg text-walnut/85 max-w-2xl leading-relaxed">
-        Choose from our 10 Ready-to-Cut studio designs or commission a one-of-a-kind piece from your own idea or cherished photo. Customize all five cardstock layer colors live before we cut, hand-glue, and frame your 8&times;10&Prime; shadowbox in Parker, Colorado.
-      </p>
+  <!-- Main Gallery -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-walnut/70 mb-1">Ready-to-Display Collection</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold">Actual Finished Pieces</h2>
+        <p class="text-sm text-walnut mt-2 max-w-xl">
+          Every piece is handcrafted from five precision-cut cardstock layers and framed in 8&times;10&quot;. Photos show the actual finished designs.
+        </p>
+      </div>
+      <div class="text-sm font-medium text-walnut bg-parchment px-4 py-2 rounded-full border border-espresso/10 self-start sm:self-auto">
+        <span id="galleryCount">0</span> Designs &bull; $55 each
+      </div>
     </div>
-  </section>
 
-  <!-- Main Interactive Customizer Studio -->
-  <main id="studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-
-      <!-- Left Column: Live 5-Layer Shadowbox Preview Stage -->
-      <div class="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
-        <div class="bg-parchment/80 border border-espresso/10 rounded-3xl p-5 sm:p-8 shadow-sm">
-          <!-- Stage Controls Header -->
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-            <div>
-              <span id="activeTierPill" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-espresso/10 text-espresso">
-                Ready-to-Cut Gallery \u2022 $55
-              </span>
-              <h2 id="activeDesignTitle" class="font-serif text-2xl font-semibold text-espresso mt-1.5">Grizzly Bear</h2>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button id="toggleExplodeBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border border-espresso/20 bg-cream hover:bg-espresso hover:text-cream transition">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
-                </svg>
-                <span id="explodeBtnText">Explode 5 Layers</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 8x10 (4:5 Ratio) Physical Shadowbox Preview -->
-          <div id="shadowboxStage" class="shadowbox-stage flex items-center justify-center py-3 sm:py-5">
-            <div id="woodFrameOuter" class="shadowbox-frame relative w-full max-w-[360px] aspect-[4/5] rounded-md p-4 sm:p-5 shadow-[0_24px_48px_-12px_rgba(35,29,24,0.42)] transition-colors duration-300" style="background: linear-gradient(145deg, #6E472B, #4A2E1B); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.12), 0 24px 48px -12px rgba(35,29,24,0.45);">
-              <!-- Inner Frame Rabbet Shadow -->
-              <div class="relative w-full h-full bg-[#181411] overflow-hidden shadow-[inset_0_4px_14px_rgba(0,0,0,0.75)]">
-                <!-- 5 Stacked SVG Cardstock Layers -->
-                <div id="layerContainer1" class="shadowbox-layer layer-1 paper-depth-1 absolute inset-0"></div>
-                <div id="layerContainer2" class="shadowbox-layer layer-2 paper-depth-2 absolute inset-0"></div>
-                <div id="layerContainer3" class="shadowbox-layer layer-3 paper-depth-3 absolute inset-0"></div>
-                <div id="layerContainer4" class="shadowbox-layer layer-4 paper-depth-4 absolute inset-0"></div>
-                <div id="layerContainer5" class="shadowbox-layer layer-5 paper-depth-5 absolute inset-0"></div>
-
-                <!-- Subtle Glass Reflection Sheen -->
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.14]"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Live Layer Swatch Legend Bar -->
-          <div class="mt-4 pt-4 border-t border-espresso/10 flex flex-wrap items-center justify-between gap-3 text-xs text-walnut">
-            <div class="flex items-center gap-2">
-              <span class="font-medium">Stack order:</span>
-              <div id="miniStackDots" class="flex items-center gap-1.5"></div>
-              <span class="text-walnut/65">(Back L1 &rarr; Front L5)</span>
-            </div>
-            <span class="font-medium text-espresso">200 &times; 250 mm (8&times;10&Prime;)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: 3-Step Configuration Wizard -->
-      <div class="lg:col-span-6 space-y-6">
-
-        <!-- STEP 1: Choose Creation Mode -->
-        <div class="bg-white border border-espresso/10 rounded-3xl p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-[0.18em] text-brass">Step 1 &bull; Creation Mode</span>
-            <span class="text-xs text-walnut/70">All tiers include 8&times;10&Prime; frame</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="modeSelector">
-            <button type="button" data-mode="gallery" class="mode-card text-left p-3.5 rounded-2xl border-2 border-espresso bg-cream transition">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-espresso">Ready-to-Cut</span>
-                <span class="font-serif text-lg font-bold text-espresso">$55</span>
-              </div>
-              <p class="text-xs text-walnut/80 mt-1.5 leading-snug">Pick from our studio designs &amp; customize all 5 paper colors.</p>
-            </button>
-
-            <button type="button" data-mode="ai" class="mode-card text-left p-3.5 rounded-2xl border border-espresso/15 bg-white hover:border-espresso/40 transition">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-espresso">AI Concept</span>
-                <span class="font-serif text-lg font-bold text-espresso">$75</span>
-              </div>
-              <p class="text-xs text-walnut/80 mt-1.5 leading-snug">Describe any animal, landscape, or idea for a custom 5-layer cut.</p>
-            </button>
-
-            <button type="button" data-mode="photo" class="mode-card text-left p-3.5 rounded-2xl border border-espresso/15 bg-white hover:border-espresso/40 transition">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-espresso">Custom Photo</span>
-                <span class="font-serif text-lg font-bold text-espresso">$95</span>
-              </div>
-              <p class="text-xs text-walnut/80 mt-1.5 leading-snug">Upload a pet, home, or family portrait converted to 5 layers.</p>
-            </button>
-          </div>
-
-          <!-- Dynamic Mode Sub-Panel: Gallery Picker -->
-          <div id="panelGallery" class="mt-5 pt-5 border-t border-espresso/10">
-            <div class="flex items-center justify-between mb-3">
-              <label class="text-sm font-semibold text-espresso">Select a Studio Design (<span id="galleryCountLabel">24</span> Ready-to-Cut)</label>
-              <span class="text-xs text-walnut/70">Loaded from <code class="bg-parchment px-1.5 py-0.5 rounded">svgs/</code></span>
-            </div>
-            <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-60 overflow-y-auto pr-1.5"></div>
-          </div>
-
-          <!-- Dynamic Mode Sub-Panel: AI Concept Prompt -->
-          <div id="panelAi" class="hidden mt-5 pt-5 border-t border-espresso/10 space-y-3">
-            <label for="aiPromptInput" class="block text-sm font-semibold text-espresso">Describe Your Custom Stained-Glass Scene</label>
-            <textarea id="aiPromptInput" rows="3" placeholder="e.g., A majestic bull elk standing in a Colorado pine valley at sunrise with geometric stained-glass rays..." class="w-full rounded-xl border border-espresso/20 bg-cream/60 px-3.5 py-2.5 text-sm text-espresso placeholder:text-walnut/45 focus:outline-none focus:border-espresso"></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" class="ai-chip text-xs bg-parchment hover:bg-espresso hover:text-cream text-walnut px-2.5 py-1 rounded-full transition">Colorado Elk &amp; Pines</button>
-                <button type="button" class="ai-chip text-xs bg-parchment hover:bg-espresso hover:text-cream text-walnut px-2.5 py-1 rounded-full transition">Hummingbird &amp; Hibiscus</button>
-                <button type="button" class="ai-chip text-xs bg-parchment hover:bg-espresso hover:text-cream text-walnut px-2.5 py-1 rounded-full transition">Mountain Wolf Moon</button>
-              </div>
-              <button type="button" id="previewAiConceptBtn" class="text-xs font-semibold bg-espresso text-cream px-3.5 py-2 rounded-full hover:bg-walnut transition">
-                Apply Concept to Preview
-              </button>
-            </div>
-            <p class="text-xs text-walnut/75 bg-parchment/70 rounded-xl p-3">
-              <strong>How it works:</strong> After checkout, our studio generates your 5-layer stained-glass cut file and emails a digital proof for approval before laser cutting.
-            </p>
-          </div>
-
-          <!-- Dynamic Mode Sub-Panel: Custom Photo Upload -->
-          <div id="panelPhoto" class="hidden mt-5 pt-5 border-t border-espresso/10 space-y-3">
-            <label class="block text-sm font-semibold text-espresso">Upload Your Photo (Pet, Portrait, or Landmark)</label>
-            <label for="photoUploadInput" class="flex flex-col items-center justify-center border-2 border-dashed border-espresso/25 hover:border-espresso rounded-2xl p-5 bg-cream/50 cursor-pointer transition text-center">
-              <svg class="w-7 h-7 text-brass mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              <span id="photoFileName" class="text-sm font-medium text-espresso">Click to choose JPG, PNG, or HEIC</span>
-              <span class="text-xs text-walnut/70 mt-0.5">Clear, well-lit subjects produce the crispest 5-layer silhouettes</span>
-              <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
-            </label>
-            <div id="photoPreviewWrap" class="hidden flex items-center gap-3 bg-parchment/70 p-2.5 rounded-xl">
-              <img id="photoThumb" src="" alt="Uploaded reference" class="w-14 h-14 object-cover rounded-lg border border-espresso/15" />
-              <div class="text-xs text-walnut">
-                <p class="font-semibold text-espresso">Photo attached for 5-layer conversion</p>
-                <p>Select your preferred 5 cardstock colors below; we will send a cut-file proof within 24 hours.</p>
-              </div>
-            </div>
-            <div>
-              <label for="photoNotesInput" class="block text-xs font-semibold text-walnut mb-1">Optional Notes (e.g., remove background, add name/date)</label>
-              <input id="photoNotesInput" type="text" placeholder="e.g., Focus on our golden retriever's face with warm amber tones" class="w-full rounded-xl border border-espresso/20 bg-cream/60 px-3 py-2 text-sm text-espresso focus:outline-none focus:border-espresso" />
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 2: Customize All 5 Cardstock Layers -->
-        <div class="bg-white border border-espresso/10 rounded-3xl p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-[0.18em] text-brass">Step 2 &bull; 5-Layer Cardstock Palette</span>
-              <h3 class="font-serif text-xl font-semibold text-espresso mt-0.5">Customize Every Paper Layer</h3>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="resetNativeColorsBtn" class="text-xs font-medium px-2.5 py-1 rounded-full bg-espresso/10 hover:bg-espresso hover:text-cream text-espresso transition">Design Default</button>
-              <button type="button" data-preset="stainedGlass" class="preset-btn text-xs font-medium px-2.5 py-1 rounded-full bg-parchment hover:bg-espresso hover:text-cream text-walnut transition">Stained Glass</button>
-              <button type="button" data-preset="alpine" class="preset-btn text-xs font-medium px-2.5 py-1 rounded-full bg-parchment hover:bg-espresso hover:text-cream text-walnut transition">Alpine</button>
-              <button type="button" data-preset="sunset" class="preset-btn text-xs font-medium px-2.5 py-1 rounded-full bg-parchment hover:bg-espresso hover:text-cream text-walnut transition">Sunset</button>
-            </div>
-          </div>
-
-          <!-- Active Layer Tabs (Layer 1 Back to Layer 5 Front) -->
-          <div id="layerTabs" class="grid grid-cols-5 gap-1.5 bg-parchment/80 p-1.5 rounded-2xl mb-4"></div>
-
-          <!-- Swatch Grid for Currently Selected Layer -->
-          <div class="bg-cream/60 border border-espresso/10 rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-3">
-              <span id="selectedLayerLabel" class="text-xs font-semibold uppercase tracking-wider text-espresso">Layer 5 (Front Lead Frame)</span>
-              <span id="selectedSwatchName" class="text-xs font-medium text-walnut">Obsidian Charcoal</span>
-            </div>
-            <div id="swatchGrid" class="grid grid-cols-6 sm:grid-cols-8 gap-2.5"></div>
-          </div>
-        </div>
-
-        <!-- STEP 3: Frame Finish, Fulfillment & Add to Bag -->
-        <div class="bg-white border border-espresso/10 rounded-3xl p-6 shadow-sm space-y-5">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-[0.18em] text-brass">Step 3 &bull; Frame &amp; Fulfillment</span>
-            <h3 class="font-serif text-xl font-semibold text-espresso mt-0.5">Solid Wood Frame &amp; Delivery</h3>
-          </div>
-
-          <!-- Wood Frame Selector -->
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-walnut mb-2">8&times;10&Prime; Solid Wood Shadowbox Frame</label>
-            <div id="frameSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-          </div>
-
-          <!-- Fulfillment Toggle: Parker Local Pickup vs US Shipping -->
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-walnut mb-2">Pickup or Shipping</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button type="button" data-fulfillment="pickup" class="fulfillment-btn flex items-start gap-3 p-3.5 rounded-2xl border-2 border-espresso bg-cream text-left transition">
-                <div class="w-4 h-4 mt-0.5 rounded-full border-4 border-espresso shrink-0"></div>
-                <div>
-                  <div class="text-sm font-semibold text-espresso flex items-center gap-2">
-                    <span>Parker, CO Local Pickup</span>
-                    <span class="text-xs font-bold text-sage bg-sage/15 px-2 py-0.5 rounded-full">FREE</span>
-                  </div>
-                  <p class="text-xs text-walnut/75 mt-0.5">Ready in 3&ndash;5 business days near Parker, CO</p>
-                </div>
-              </button>
-
-              <button type="button" data-fulfillment="shipping" class="fulfillment-btn flex items-start gap-3 p-3.5 rounded-2xl border border-espresso/15 bg-white hover:border-espresso/40 text-left transition">
-                <div class="w-4 h-4 mt-0.5 rounded-full border border-espresso/40 shrink-0"></div>
-                <div>
-                  <div class="text-sm font-semibold text-espresso flex items-center gap-2">
-                    <span>Insured US Shipping</span>
-                    <span class="text-xs font-bold text-espresso bg-parchment px-2 py-0.5 rounded-full">+$12</span>
-                  </div>
-                  <p class="text-xs text-walnut/75 mt-0.5">Corner-protected shadowbox packaging</p>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Add to Bag CTA -->
-          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-espresso/10">
-            <div>
-              <span class="text-xs text-walnut/75 block">Total for this custom piece</span>
-              <div class="flex items-baseline gap-2">
-                <span id="liveItemTotal" class="font-serif text-3xl font-bold text-espresso">$55</span>
-                <span id="liveFulfillmentNote" class="text-xs text-sage font-medium">+ Free Parker Pickup</span>
-              </div>
-            </div>
-
-            <button type="button" id="addToBagBtn" class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-walnut text-cream font-semibold px-7 py-4 rounded-full shadow-md transition text-sm">
-              <span>Add Custom Shadowbox to Bag</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-      </div>
+    <!-- Photo Grid -->
+    <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p class="text-sm text-walnut/70 col-span-full py-12 text-center">Loading gallery&hellip;</p>
     </div>
   </main>
 
-  <!-- 5-Layer Craft & Studio Story Section -->
-  <section id="craft" class="bg-parchment/70 border-y border-espresso/10 py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="max-w-2xl mb-10">
-        <p class="text-xs uppercase tracking-[0.2em] text-brass font-semibold mb-2">How Each Piece Is Made</p>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Archival 65lb+ cardstock, precision laser-cut &amp; stacked by hand.</h2>
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-espresso/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-espresso/10">
+      <div class="relative bg-parchment flex items-center justify-center p-4 sm:p-6">
+        <img id="lbImg" src="" alt="" class="max-h-[65vh] w-auto rounded-xl shadow-md object-contain" />
+        <button id="lbClose" type="button"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-cream/90 hover:bg-cream text-espresso border border-espresso/15 flex items-center justify-center font-bold text-lg leading-none"
+          aria-label="Close">&times;</button>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-cream rounded-2xl p-6 border border-espresso/10">
-          <div class="w-10 h-10 rounded-xl bg-espresso text-amber-300 flex items-center justify-center font-serif text-xl font-bold mb-4">01</div>
-          <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Five Distinct Depth Planes</h3>
-          <p class="text-sm text-walnut/85 leading-relaxed">Unlike flat prints, every design is engineered into five interlocking silhouette layersâ€”creating real physical shadows and stained-glass radiance as room light shifts.</p>
-        </div>
-
-        <div class="bg-cream rounded-2xl p-6 border border-espresso/10">
-          <div class="w-10 h-10 rounded-xl bg-espresso text-amber-300 flex items-center justify-center font-serif text-xl font-bold mb-4">02</div>
-          <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Clean Laser-Cut Precision</h3>
-          <p class="text-sm text-walnut/85 leading-relaxed">Cut at 200&times;250&nbsp;mm on precision CO2 laser equipment with tuned air-assist so delicate filigree bridges stay crisp, sturdy, and soot-free.</p>
-        </div>
-
-        <div class="bg-cream rounded-2xl p-6 border border-espresso/10">
-          <div class="w-10 h-10 rounded-xl bg-espresso text-amber-300 flex items-center justify-center font-serif text-xl font-bold mb-4">03</div>
-          <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Hand-Glued &amp; Framed in Parker</h3>
-          <p class="text-sm text-walnut/85 leading-relaxed">Each sheet is aligned in custom registration jigs, bonded permanently, and sealed inside an 8&times;10&Prime; real wood shadowbox ready to hang or gift.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Simple Pricing Tiers Overview -->
-  <section id="pricing" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <p class="text-xs uppercase tracking-[0.2em] text-brass font-semibold mb-2">Transparent Studio Pricing</p>
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Three ways to commission your 8&times;10&Prime; shadowbox</h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white border border-espresso/10 rounded-3xl p-7 flex flex-col justify-between">
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brass">Tier 01</span>
-          <h3 class="font-serif text-2xl font-semibold text-espresso mt-1">Ready-to-Cut Gallery</h3>
-          <div class="font-serif text-4xl font-bold text-espresso my-3">$55</div>
-          <p class="text-sm text-walnut/80 mb-5">Choose any of our 10 studio designs and customize all 5 paper colors and wood frame finish.</p>
-          <ul class="space-y-2 text-sm text-walnut">
-            <li>&check; 5 custom-colored cardstock layers</li>
-            <li>&check; 8&times;10&Prime; solid wood shadowbox frame</li>
-            <li>&check; Ready in 3&ndash;5 business days</li>
-          </ul>
+          <h3 id="lbTitle" class="font-serif text-2xl font-semibold"></h3>
+          <p class="text-sm text-walnut mt-0.5">8&times;10&quot; Framed 5-Layer Cardstock Art &bull; <strong class="text-espresso">$55</strong></p>
         </div>
-        <button type="button" onclick="selectModeAndScroll('gallery')" class="mt-6 w-full py-3 rounded-full border border-espresso text-espresso font-semibold text-sm hover:bg-espresso hover:text-cream transition">Customize Gallery Piece</button>
-      </div>
-
-      <div class="bg-espresso text-cream rounded-3xl p-7 flex flex-col justify-between shadow-lg relative">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Tier 02 &bull; Most Popular</span>
-          <h3 class="font-serif text-2xl font-semibold mt-1">AI Custom Studio</h3>
-          <div class="font-serif text-4xl font-bold my-3">$75</div>
-          <p class="text-sm text-cream/80 mb-5">Describe any animal, landscape, hobby, or tribute. We illustrate &amp; engineer a bespoke 5-layer cut file.</p>
-          <ul class="space-y-2 text-sm text-cream/90">
-            <li>&check; Custom 5-layer stained-glass artwork</li>
-            <li>&check; Digital proof sent prior to cutting</li>
-            <li>&check; 8&times;10&Prime; solid wood shadowbox frame</li>
-          </ul>
-        </div>
-        <button type="button" onclick="selectModeAndScroll('ai')" class="mt-6 w-full py-3 rounded-full bg-amber-300 text-espresso font-semibold text-sm hover:bg-amber-200 transition">Start AI Concept</button>
-      </div>
-
-      <div class="bg-white border border-espresso/10 rounded-3xl p-7 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brass">Tier 03</span>
-          <h3 class="font-serif text-2xl font-semibold text-espresso mt-1">Custom Photo Portrait</h3>
-          <div class="font-serif text-4xl font-bold text-espresso my-3">$95</div>
-          <p class="text-sm text-walnut/80 mb-5">Turn a beloved pet, family moment, or favorite place into a hand-layered dimensional heirloom.</p>
-          <ul class="space-y-2 text-sm text-walnut">
-            <li>&check; Artist-traced 5-layer silhouette conversion</li>
-            <li>&check; Digital proof &amp; 1 revision included</li>
-            <li>&check; 8&times;10&Prime; solid wood shadowbox frame</li>
-          </ul>
-        </div>
-        <button type="button" onclick="selectModeAndScroll('photo')" class="mt-6 w-full py-3 rounded-full border border-espresso text-espresso font-semibold text-sm hover:bg-espresso hover:text-cream transition">Upload Your Photo</button>
+        <a id="lbOrder" href="mailto:?subject=Custom%20Keepsakes%20Order"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-espresso text-cream text-sm font-medium hover:bg-espresso/90 transition shrink-0">
+          Inquire / Order
+        </a>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Footer -->
-  <footer class="bg-espresso text-cream/75 py-10 px-4 sm:px-6 lg:px-8 text-sm">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <span class="font-serif text-xl text-cream font-semibold"> Custom Keepsakes Studio</span>
-        <span class="block text-xs text-cream/60 mt-0.5">Handcrafted 5-layer stained-glass paper art &bull; Parker, Colorado</span>
-      </div>
-      <div class="text-xs text-cream/60">
-        Free Parker Local Pickup &bull; $12 Insured US Shipping &bull; 200&times;250&nbsp;mm (8&times;10&Prime;)
-      </div>
-    </div>
+  <footer class="border-t border-espresso/10 py-6 text-center text-xs text-walnut/70">
+    Parker, CO &bull; Local pickup or shipping available
   </footer>
 
-  <!-- Slide-Over Shopping Bag Drawer -->
-  <div id="cartDrawerBackdrop" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-6 border-b border-espresso/10 flex items-center justify-between">
-      <div>
-        <h2 class="font-serif text-2xl font-semibold text-espresso">Your Studio Bag</h2>
-        <p class="text-xs text-walnut/75">Made to order in Parker, Colorado</p>
-      </div>
-      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full bg-parchment hover:bg-espresso hover:text-cream flex items-center justify-center transition">
-        &times;
-      </button>
-    </div>
-
-    <div id="cartItemsList" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-    <div class="p-6 border-t border-espresso/10 bg-parchment/60 space-y-4">
-      <div class="space-y-1.5 text-sm">
-        <div class="flex justify-between text-walnut">
-          <span>Artwork Subtotal</span>
-          <span id="cartSubtotal">$0</span>
-        </div>
-        <div class="flex justify-between text-walnut">
-          <span id="cartShippingLabel">Fulfillment (Parker Pickup)</span>
-          <span id="cartShippingCost">FREE</span>
-        </div>
-        <div class="flex justify-between text-base font-bold text-espresso pt-2 border-t border-espresso/10">
-          <span>Estimated Total</span>
-          <span id="cartGrandTotal">$0</span>
-        </div>
-      </div>
-
-      <form id="checkoutForm" class="space-y-2.5">
-        <input type="text" id="customerName" required placeholder="Your Full Name" class="w-full rounded-xl border border-espresso/20 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-espresso" />
-        <input type="email" id="customerEmail" required placeholder="Email Address (for order updates & proofs)" class="w-full rounded-xl border border-espresso/20 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-espresso" />
-        <button type="submit" id="placeOrderBtn" class="w-full bg-espresso hover:bg-walnut text-cream font-semibold py-3.5 rounded-full text-sm shadow-md transition">
-          Submit Studio Order Request
-        </button>
-      </form>
-      <p id="orderConfirmationMsg" class="hidden text-xs text-sage font-medium bg-sage/15 p-3 rounded-xl"></p>
-    </div>
-  </aside>
-
   <script>
-    // =========================================================================
-    // 1. STUDIO CATALOG & 10 READY-TO-CUT SVGS (svgs/ FOLDER)
-    // =========================================================================
-    const CONFIG = {
-      pricing: {
-        gallery: 55,
-        ai: 75,
-        photo: 95,
-        shipping: 12
-      },
-      // Exact 10 SVGs inside public_html/svgs/
-      galleryDesigns: [],
-      cardstockSwatches: [
-        { name: 'Obsidian Charcoal', hex: '#1E1B18' },
-        { name: 'Espresso Bark', hex: '#3B281E' },
-        { name: 'Midnight Navy', hex: '#1C2E4A' },
-        { name: 'Deep Spruce', hex: '#264436' },
-        { name: 'Sage Meadow', hex: '#4F6354' },
-        { name: 'Teal Lagoon', hex: '#1F6E7A' },
-        { name: 'Cerulean Glass', hex: '#3B8EA5' },
-        { name: 'Sky Mist', hex: '#8ECAE6' },
-        { name: 'Crimson Garnet', hex: '#8C272E' },
-        { name: 'Terracotta Clay', hex: '#B84A27' },
-        { name: 'Burnt Sienna', hex: '#C86D2D' },
-        { name: 'Marigold Amber', hex: '#E9B44C' },
-        { name: 'Sunbeam Gold', hex: '#F3C65F' },
-        { name: 'Warm Ivory', hex: '#F5EFE2' },
-        { name: 'Blush Rose', hex: '#D97B84' },
-        { name: 'Plum Dusk', hex: '#5E4B73' }
-      ],
-      presets: {
-        stainedGlass: ['#F3C65F', '#C86D2D', '#3B8EA5', '#264436', '#1E1B18'],
-        alpine: ['#8ECAE6', '#3B8EA5', '#4F6354', '#264436', '#1E1B18'],
-        sunset: ['#F5EFE2', '#F3C65F', '#E07A2E', '#8C272E', '#1E1B18']
-      },
-      woodFrames: [
-        { id: 'walnut', name: 'Natural Walnut', gradient: 'linear-gradient(145deg, #6E472B, #4A2E1B)' },
-        { id: 'oak', name: 'Warm Honey Oak', gradient: 'linear-gradient(145deg, #B98952, #8B5E30)' },
-        { id: 'ebony', name: 'Matte Black Wood', gradient: 'linear-gradient(145deg, #2D2A27, #171513)' },
-        { id: 'birch', name: 'Whitewashed Birch', gradient: 'linear-gradient(145deg, #EAE2D3, #CFC3AE)' }
-      ]
-    };
+    const PRICE = '$55';
+    const grid = document.getElementById('photoGrid');
+    const countEl = document.getElementById('galleryCount');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbOrder = document.getElementById('lbOrder');
 
-    // =========================================================================
-    // 2. APPLICATION STATE & SVG CACHE
-    // =========================================================================
-    const state = {
-      mode: 'gallery',
-      designId: (CONFIG.galleryDesigns[0] && CONFIG.galleryDesigns[0].id) || '',
-      layerColors: CONFIG.galleryDesigns[0] ? [...CONFIG.galleryDesigns[0].defaultColors] : ['#E9B44C', '#C86D2D', '#3D6B52', '#264436', '#1E1B18'],
-      activeLayerIndex: 4, // 0 = Layer 1 (Back), 4 = Layer 5 (Front)
-      frameId: 'walnut',
-      fulfillment: 'pickup',
-      exploded: false,
-      useNativeColors: true,
-      aiPrompt: '',
-      photoFileName: '',
-      photoDataUrl: '',
-      photoNotes: '',
-      cart: []
-    };
-
-    const svgCache = new Map();
-
-    // =========================================================================
-    // 3. SVG LOADING, LAYER EXTRACTION & RECOLORING
-    // =========================================================================
-    function makeResponsiveSvg(svgEl) {
-      if (!svgEl.getAttribute('viewBox')) {
-        const w = parseFloat(svgEl.getAttribute('width')) || 200;
-        const h = parseFloat(svgEl.getAttribute('height')) || 250;
-        svgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      }
-      svgEl.removeAttribute('width');
-      svgEl.removeAttribute('height');
-      svgEl.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-      return svgEl;
+    function formatTitle(fileName) {
+      return fileName
+        .replace(/\.[^/.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase())
+        .trim();
     }
 
-    function applyColorToSvgNode(node, hexColor) {
-      const shapes = node.matches && node.matches('path, polygon, rect, circle, ellipse')
-        ? [node]
-        : Array.from(node.querySelectorAll('path, polygon, rect, circle, ellipse'));
-
-      shapes.forEach(el => {
-        const currentFill = (el.getAttribute('fill') || el.style.fill || '').toLowerCase();
-        const currentStroke = (el.getAttribute('stroke') || el.style.stroke || '').toLowerCase();
-        if (currentFill !== 'none') {
-          el.setAttribute('fill', hexColor);
-          el.style.fill = hexColor;
-        }
-        if (currentStroke && currentStroke !== 'none') {
-          el.setAttribute('stroke', hexColor);
-          el.style.stroke = hexColor;
-        }
-      });
+    function openLightbox(src, title) {
+      lbImg.src = src;
+      lbImg.alt = title;
+      lbTitle.textContent = title;
+      lbOrder.href = `mailto:?subject=${encodeURIComponent('Order Inquiry: ' + title + ' (8x10 Framed)')}`;
+      lb.classList.remove('hidden');
     }
 
-    async function fetchAndSplitSvg(url) {
-      if (svgCache.has(url)) return svgCache.get(url);
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.add('hidden'));
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) lb.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lb.classList.add('hidden');
+    });
 
-      const response = await fetch(encodeURI(url));
-      if (!response.ok) throw new Error(`HTTP ${response.status} loading ${url}`);
-      const rawText = await response.text();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(rawText, 'image/svg+xml');
-      const rootSvg = doc.querySelector('svg');
-      if (!rootSvg) throw new Error('Invalid SVG root');
-
-      makeResponsiveSvg(rootSvg);
-
-      // Inkscape / xTool files either contain 5 top-level <g> layers or color-grouped shapes
-      let layerGroups = Array.from(rootSvg.children).filter(el => el.tagName.toLowerCase() === 'g');
-
-      if (layerGroups.length < 2) {
-        const shapes = Array.from(rootSvg.querySelectorAll('path, polygon, rect, circle, ellipse'));
-        const buckets = new Map();
-        shapes.forEach(shape => {
-          const fill = (shape.getAttribute('fill') || shape.style.fill || '#1E1B18').trim().toLowerCase();
-          if (fill === 'none') return;
-          if (!buckets.has(fill)) buckets.set(fill, []);
-          buckets.get(fill).push(shape.cloneNode(true));
-        });
-        layerGroups = Array.from(buckets.values()).map(list => {
-          const g = doc.createElementNS('http://www.w3.org/2000/svg', 'g');
-          list.forEach(item => g.appendChild(item));
-          return g;
-        });
-      }
-
-      // Normalize to 5 distinct layer SVG strings (Back L1 -> Front L5)
-      const layerSvgs = [];
-      for (let i = 0; i < 5; i++) {
-        const cloneRoot = rootSvg.cloneNode(false);
-        const sourceGroup = layerGroups[i];
-        if (sourceGroup) {
-          cloneRoot.appendChild(sourceGroup.cloneNode(true));
-        }
-        layerSvgs.push(new XMLSerializer().serializeToString(cloneRoot));
-      }
-
-            const nativeColors = layerSvgs.map(svgStr => {
-        const hexMatch = svgStr.match(/(?:fill|stroke)\s*[:=]\s*["']?\s*(#[0-9a-fA-F]{3,6})/i);
-        if (hexMatch) return hexMatch[1].toUpperCase();
-        const rgbMatch = svgStr.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/i);
-        if (rgbMatch) {
-          const toHex = n => Number(n).toString(16).padStart(2, '0').toUpperCase();
-          return `#${toHex(rgbMatch[1])}${toHex(rgbMatch[2])}${toHex(rgbMatch[3])}`;
-        }
-        return null;
-      });
-      const result = { fullSvgText: new XMLSerializer().serializeToString(rootSvg), layerSvgs, nativeColors };
-      svgCache.set(url, result);
-      return result;
-    }
-
-    async function renderShadowboxPreview() {
-      const design = CONFIG.galleryDesigns.find(d => d.id === state.designId) || CONFIG.galleryDesigns[0];
-      const titleEl = document.getElementById('activeDesignTitle');
-
-      if (state.mode === 'gallery') {
-        titleEl.textContent = design.name;
-      } else if (state.mode === 'ai') {
-        titleEl.textContent = state.aiPrompt.trim() ? `Custom AI: "${state.aiPrompt.trim().slice(0, 36)}${state.aiPrompt.trim().length > 36 ? '...' : ''}"` : 'AI Custom Concept Preview';
-      } else {
-        titleEl.textContent = state.photoFileName ? `Portrait: ${state.photoFileName}` : 'Custom Photo Portrait Preview';
-      }
-
+    async function loadGallery() {
       try {
-        const { layerSvgs, nativeColors } = await fetchAndSplitSvg(design.svgUrl);
-        if (state.useNativeColors && Array.isArray(nativeColors) && !/highland|\bowl\b|\bbee\b/i.test(design.svgUrl)) {
-          nativeColors.forEach((c, idx) => {
-            if (c) state.layerColors[idx] = c;
-          });
-          if (typeof renderLayerControls === 'function') renderLayerControls();
-        }
-        for (let i = 0; i < 5; i++) {
-          const container = document.getElementById(`layerContainer${i + 1}`);
-          container.innerHTML = layerSvgs[i] || '';
-          const svgEl = container.querySelector('svg');
-          if (svgEl) {
-            applyColorToSvgNode(svgEl, state.layerColors[i]);
-          }
-        }
-      } catch (err) {
-        console.warn('Preview SVG fallback:', err);
-        for (let i = 0; i < 5; i++) {
-          const container = document.getElementById(`layerContainer${i + 1}`);
-          const inset = i * 8;
-          container.innerHTML = `
-            <svg viewBox="0 0 200 250" preserveAspectRatio="none">
-              <rect x="${inset}" y="${inset}" width="${200 - inset * 2}" height="${250 - inset * 2}" fill="${state.layerColors[i]}" />
-            </svg>`;
-        }
-      }
-
-      // Update Wood Frame Finish
-      const frame = CONFIG.woodFrames.find(f => f.id === state.frameId) || CONFIG.woodFrames[0];
-      document.getElementById('woodFrameOuter').style.background = frame.gradient;
-
-      // Update Mini Stack Dots
-      const dotsEl = document.getElementById('miniStackDots');
-      dotsEl.innerHTML = state.layerColors.map((hex, idx) =>
-        `<span title="Layer ${idx + 1}" class="w-3.5 h-3.5 rounded-full border border-espresso/25 inline-block" style="background:${hex}"></span>`
-      ).join('');
-    }
-
-    // =========================================================================
-    // 4. UI RENDERERS (GALLERY, LAYER TABS, SWATCHES, FRAMES, BAG)
-    // =========================================================================
-        async function hydrateGalleryThumbnails() {
-      const thumbs = document.querySelectorAll('[data-thumb-svg]');
-      for (const el of thumbs) {
-        const design = CONFIG.galleryDesigns.find(d => d.id === el.dataset.thumbId);
-        if (!design) continue;
-        try {
-          const { layerSvgs } = await fetchAndSplitSvg(design.svgUrl);
-          if (!Array.isArray(layerSvgs) || layerSvgs.length === 0) continue;
-          const colors = design.defaultColors || [];
-          const styledLayers = layerSvgs.map((svgStr, idx) => {
-            const hex = colors[idx] || '#181512';
-            const tinted = svgStr.replace(/<svg\b/i, '<svg class="w-full h-full block"')
-              .replace(/fill="(?!none)[^"]*"/gi, `fill="${hex}"`)
-              .replace(/stroke="(?!none)[^"]*"/gi, `stroke="${hex}"`)
-              .replace(/fill:\s*(?!none)[^;"}]+/gi, `fill:${hex}`)
-              .replace(/stroke:\s*(?!none)[^;"}]+/gi, `stroke:${hex}`);
-            return `<div class="absolute inset-0 w-full h-full">${tinted}</div>`;
-          }).join('');
-          el.innerHTML = `<div class="relative w-full h-full">${styledLayers}</div>`;
-        } catch (err) {
-          // Leave fallback <img> in place if fetch/split fails
-        }
-      }
-    }
-    function renderGalleryGrid() {
-      const grid = document.getElementById('galleryGrid');
-      grid.innerHTML = CONFIG.galleryDesigns.map(design => {
-        const active = design.id === state.designId;
-        return `
-          <button type="button" data-design-id="${design.id}"
-            class="gallery-item group text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5 ${active ? 'border-2 border-espresso bg-cream shadow-xs' : 'border-espresso/15 bg-white hover:border-espresso/40'}">
-            <div class="w-11 h-14 rounded-lg overflow-hidden bg-parchment shrink-0 border border-espresso/10 flex items-center justify-center">
-              <div data-thumb-svg="1" data-thumb-id="${design.id}" class="w-full h-full relative"><img src="${encodeURI(design.svgUrl)}" alt="${design.name}" class="w-full h-full object-cover" loading="lazy" /></div>
-            </div>
-            <div class="min-w-0">
-              <span class="block text-xs font-bold text-espresso truncate">${design.name}</span>
-              <span class="block text-[11px] text-walnut/70 truncate">${design.category}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('.gallery-item').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const picked = CONFIG.galleryDesigns.find(d => d.id === btn.dataset.designId);
-          if (!picked) return;
-          state.useNativeColors = true;
-          state.designId = picked.id;
-          state.layerColors = [...picked.defaultColors];
-          const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid(); hydrateGalleryThumbnails();
-          renderLayerControls();
-          renderShadowboxPreview();
-        });
-      });
-    }
-
-    function renderLayerControls() {
-      const layerNames = ['L1 Back', 'L2 Sky', 'L3 Mid', 'L4 Detail', 'L5 Front'];
-      const fullLayerTitles = [
-        'Layer 1 (Back Glow Base)',
-        'Layer 2 (Background Depth)',
-        'Layer 3 (Midground Silhouette)',
-        'Layer 4 (Foreground Accents)',
-        'Layer 5 (Front Lead Frame)'
-      ];
-
-      const tabsEl = document.getElementById('layerTabs');
-      tabsEl.innerHTML = state.layerColors.map((hex, idx) => {
-        const isSelected = idx === state.activeLayerIndex;
-        return `
-          <button type="button" data-layer-idx="${idx}"
-            class="layer-tab-btn py-2 px-1 rounded-xl text-center transition flex flex-col items-center gap-1 ${isSelected ? 'bg-white shadow-xs ring-1 ring-espresso/20' : 'hover:bg-white/50'}">
-            <span class="w-5 h-5 rounded-full border border-espresso/25 shadow-2xs" style="background:${hex}"></span>
-            <span class="text-[11px] font-semibold ${isSelected ? 'text-espresso' : 'text-walnut/75'}">${layerNames[idx]}</span>
-          </button>
-        `;
-      }).join('');
-
-      tabsEl.querySelectorAll('.layer-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeLayerIndex = Number(btn.dataset.layerIdx);
-          renderLayerControls();
-        });
-      });
-
-      const activeHex = state.layerColors[state.activeLayerIndex];
-      const matchedSwatch = CONFIG.cardstockSwatches.find(s => s.hex.toLowerCase() === activeHex.toLowerCase());
-      document.getElementById('selectedLayerLabel').textContent = fullLayerTitles[state.activeLayerIndex];
-      document.getElementById('selectedSwatchName').textContent = matchedSwatch ? matchedSwatch.name : activeHex;
-
-      const swatchGrid = document.getElementById('swatchGrid');
-      swatchGrid.innerHTML = CONFIG.cardstockSwatches.map(swatch => {
-        const selected = swatch.hex.toLowerCase() === activeHex.toLowerCase();
-        return `
-          <button type="button" data-hex="${swatch.hex}" title="${swatch.name}"
-            class="swatch-btn w-8 h-8 rounded-full border transition transform hover:scale-110 ${selected ? 'ring-2 ring-offset-2 ring-espresso border-espresso scale-105' : 'border-espresso/25'}"
-            style="background:${swatch.hex}">
-          </button>
-        `;
-      }).join('');
-
-      swatchGrid.querySelectorAll('.swatch-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.useNativeColors = false;
-          state.layerColors[state.activeLayerIndex] = btn.dataset.hex;
-          renderLayerControls();
-          renderShadowboxPreview();
-        });
-      });
-    }
-
-    function renderFrameSelector() {
-      const container = document.getElementById('frameSelector');
-      container.innerHTML = CONFIG.woodFrames.map(frame => {
-        const active = frame.id === state.frameId;
-        return `
-          <button type="button" data-frame-id="${frame.id}"
-            class="frame-btn p-2.5 rounded-2xl border text-left transition flex items-center gap-2.5 ${active ? 'border-2 border-espresso bg-cream' : 'border-espresso/15 bg-white hover:border-espresso/40'}">
-            <span class="w-6 h-6 rounded-md shrink-0 border border-black/20" style="background:${frame.gradient}"></span>
-            <span class="text-xs font-semibold text-espresso leading-tight">${frame.name}</span>
-          </button>
-        `;
-      }).join('');
-
-      container.querySelectorAll('.frame-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.frameId = btn.dataset.frameId;
-          renderFrameSelector();
-          renderShadowboxPreview();
-        });
-      });
-    }
-
-    function updatePricingAndModeUI() {
-      const basePrice = CONFIG.pricing[state.mode];
-      const shipCost = state.fulfillment === 'shipping' ? CONFIG.pricing.shipping : 0;
-
-      // Mode cards styling
-      document.querySelectorAll('.mode-card').forEach(card => {
-        const active = card.dataset.mode === state.mode;
-        card.className = active
-          ? 'mode-card text-left p-3.5 rounded-2xl border-2 border-espresso bg-cream transition'
-          : 'mode-card text-left p-3.5 rounded-2xl border border-espresso/15 bg-white hover:border-espresso/40 transition';
-      });
-
-      // Sub-panels
-      document.getElementById('panelGallery').classList.toggle('hidden', state.mode !== 'gallery');
-      document.getElementById('panelAi').classList.toggle('hidden', state.mode !== 'ai');
-      document.getElementById('panelPhoto').classList.toggle('hidden', state.mode !== 'photo');
-
-      // Stage pill & total
-      const modeLabels = {
-        gallery: `Ready-to-Cut Gallery \u2022 $${CONFIG.pricing.gallery}`,
-        ai: `AI Custom Studio \u2022 $${CONFIG.pricing.ai}`,
-        photo: `Custom Photo Portrait \u2022 $${CONFIG.pricing.photo}`
-      };
-      document.getElementById('activeTierPill').textContent = modeLabels[state.mode];
-      document.getElementById('liveItemTotal').textContent = `$${basePrice + shipCost}`;
-      document.getElementById('liveFulfillmentNote').textContent = shipCost > 0
-        ? `Includes $${shipCost} Insured US Shipping`
-        : '+ Free Parker, CO Local Pickup';
-
-      // Fulfillment radio buttons
-      document.querySelectorAll('.fulfillment-btn').forEach(btn => {
-        const active = btn.dataset.fulfillment === state.fulfillment;
-        const dot = btn.firstElementChild;
-        btn.className = active
-          ? 'fulfillment-btn flex items-start gap-3 p-3.5 rounded-2xl border-2 border-espresso bg-cream text-left transition'
-          : 'fulfillment-btn flex items-start gap-3 p-3.5 rounded-2xl border border-espresso/15 bg-white hover:border-espresso/40 text-left transition';
-        dot.className = active
-          ? 'w-4 h-4 mt-0.5 rounded-full border-4 border-espresso shrink-0'
-          : 'w-4 h-4 mt-0.5 rounded-full border border-espresso/40 shrink-0';
-      });
-    }
-
-    function selectModeAndScroll(mode) {
-      state.mode = mode;
-      updatePricingAndModeUI();
-      renderShadowboxPreview();
-      document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // =========================================================================
-    // 5. SHOPPING BAG & ORDER SUBMISSION
-    // =========================================================================
-    function openCart() {
-      const backdrop = document.getElementById('cartDrawerBackdrop');
-      const drawer = document.getElementById('cartDrawer');
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        backdrop.classList.remove('opacity-0');
-        drawer.classList.remove('translate-x-full');
-      });
-    }
-
-    function closeCart() {
-      const backdrop = document.getElementById('cartDrawerBackdrop');
-      const drawer = document.getElementById('cartDrawer');
-      backdrop.classList.add('opacity-0');
-      drawer.classList.add('translate-x-full');
-      setTimeout(() => backdrop.classList.add('hidden'), 300);
-    }
-
-    function renderCart() {
-      const listEl = document.getElementById('cartItemsList');
-      document.getElementById('cartCountBadge').textContent = state.cart.length;
-
-      if (state.cart.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-12 text-walnut/70">
-            <p class="font-serif text-xl text-espresso mb-1">Your studio bag is empty</p>
-            <p class="text-xs">Customize any 5-layer shadowbox and add it here to reserve your build slot.</p>
-          </div>`;
-        document.getElementById('cartSubtotal').textContent = '$0';
-        document.getElementById('cartShippingCost').textContent = 'FREE';
-        document.getElementById('cartGrandTotal').textContent = '$0';
-        return;
-      }
-
-      let subtotal = 0;
-      listEl.innerHTML = state.cart.map((item, idx) => {
-        subtotal += item.price;
-        const swatchesHtml = item.colors.map(c =>
-          `<span class="w-3 h-3 rounded-full border border-black/20 inline-block" style="background:${c}"></span>`
-        ).join('');
-        return `
-          <div class="bg-white border border-espresso/10 rounded-2xl p-4 flex items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-brass">${item.tierLabel}</div>
-              <div class="font-serif text-lg font-semibold text-espresso leading-tight">${item.title}</div>
-              <div class="text-xs text-walnut/80">Frame: ${item.frameName} &bull; 8&times;10&Prime;</div>
-              ${item.details ? `<div class="text-xs text-walnut/75 italic">"${item.details}"</div>` : ''}
-              <div class="flex items-center gap-1 pt-1">${swatchesHtml}</div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="font-serif text-lg font-bold text-espresso">$${item.price}</div>
-              <button type="button" data-remove-idx="${idx}" class="remove-cart-item text-xs text-walnut/60 hover:text-red-700 mt-2 underline">Remove</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      listEl.querySelectorAll('.remove-cart-item').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.cart.splice(Number(btn.dataset.removeIdx), 1);
-          renderCart();
-        });
-      });
-
-      const shipCost = state.fulfillment === 'shipping' ? CONFIG.pricing.shipping : 0;
-      document.getElementById('cartSubtotal').textContent = `$${subtotal}`;
-      document.getElementById('cartShippingLabel').textContent = shipCost > 0
-        ? 'Fulfillment (Insured US Shipping)'
-        : 'Fulfillment (Parker, CO Local Pickup)';
-      document.getElementById('cartShippingCost').textContent = shipCost > 0 ? `$${shipCost}` : 'FREE';
-      document.getElementById('cartGrandTotal').textContent = `$${subtotal + shipCost}`;
-    }
-
-    // =========================================================================
-    // 6. EVENT WIRING & INITIALIZATION
-    // =========================================================================
-    document.querySelectorAll('.mode-card').forEach(card => {
-      card.addEventListener('click', () => {
-        state.mode = card.dataset.mode;
-        updatePricingAndModeUI();
-        renderShadowboxPreview();
-      });
-    });
-
-    document.querySelectorAll('.fulfillment-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.fulfillment = btn.dataset.fulfillment;
-        updatePricingAndModeUI();
-        renderCart();
-      });
-    });
-
-    document.getElementById('toggleExplodeBtn').addEventListener('click', () => {
-      state.exploded = !state.exploded;
-      document.getElementById('shadowboxStage').classList.toggle('exploded', state.exploded);
-      document.getElementById('explodeBtnText').textContent = state.exploded ? 'Flatten Frame' : 'Explode 5 Layers';
-    });
-
-    document.getElementById('resetNativeColorsBtn').addEventListener('click', () => {
-      const design = CONFIG.galleryDesigns.find(d => d.id === state.designId) || CONFIG.galleryDesigns[0];
-      state.useNativeColors = true;
-      state.layerColors = [...design.defaultColors];
-      renderLayerControls();
-      renderShadowboxPreview();
-    });
-
-    document.querySelectorAll('.preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const preset = CONFIG.presets[btn.dataset.preset];
-        if (!preset) return;
-        state.useNativeColors = false;
-        state.layerColors = [...preset];
-        renderLayerControls();
-        renderShadowboxPreview();
-      });
-    });
-
-    // AI Prompt Chips & Apply
-    document.querySelectorAll('.ai-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const input = document.getElementById('aiPromptInput');
-        input.value = chip.textContent.trim();
-        state.aiPrompt = input.value;
-        renderShadowboxPreview();
-      });
-    });
-
-    document.getElementById('previewAiConceptBtn').addEventListener('click', () => {
-      state.aiPrompt = document.getElementById('aiPromptInput').value;
-      renderShadowboxPreview();
-    });
-
-    // Photo Upload Preview
-    document.getElementById('photoUploadInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      state.photoFileName = file.name;
-      document.getElementById('photoFileName').textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.photoDataUrl = reader.result;
-        document.getElementById('photoThumb').src = reader.result;
-        document.getElementById('photoPreviewWrap').classList.remove('hidden');
-        renderShadowboxPreview();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Add to Bag
-    document.getElementById('addToBagBtn').addEventListener('click', () => {
-      const design = CONFIG.galleryDesigns.find(d => d.id === state.designId) || CONFIG.galleryDesigns[0];
-      const frame = CONFIG.woodFrames.find(f => f.id === state.frameId) || CONFIG.woodFrames[0];
-
-      let title = design.name;
-      let tierLabel = 'Ready-to-Cut Gallery';
-      let details = '';
-
-      if (state.mode === 'ai') {
-        tierLabel = 'AI Custom Studio';
-        title = 'Bespoke AI 5-Layer Design';
-        details = document.getElementById('aiPromptInput').value.trim() || 'Custom AI concept requested';
-      } else if (state.mode === 'photo') {
-        tierLabel = 'Custom Photo Portrait';
-        title = state.photoFileName ? `Photo Portrait (${state.photoFileName})` : 'Custom Photo Portrait';
-        details = document.getElementById('photoNotesInput').value.trim();
-      }
-
-      state.cart.push({
-        mode: state.mode,
-        tierLabel,
-        title,
-        details,
-        price: CONFIG.pricing[state.mode],
-        frameName: frame.name,
-        colors: [...state.layerColors]
-      });
-
-      renderCart();
-      openCart();
-    });
-
-    document.getElementById('openCartBtn').addEventListener('click', openCart);
-    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
-    document.getElementById('cartDrawerBackdrop').addEventListener('click', closeCart);
-
-    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (state.cart.length === 0) return;
-      const name = document.getElementById('customerName').value.trim();
-      const email = document.getElementById('customerEmail').value.trim();
-      const msgEl = document.getElementById('orderConfirmationMsg');
-      msgEl.textContent = `Thank you, ${name}! Your studio order request has been logged. We will reach out to ${email} shortly with your build timeline${state.fulfillment === 'pickup' ? ' and Parker pickup details' : ' and shipping confirmation'}.`;
-      msgEl.classList.remove('hidden');
-      state.cart = [];
-      renderCart();
-    });
-
-        // Boot Studio — auto-discover all SVGs from svgs/list.php
-    async function syncGalleryFromServer() {
-      try {
-        const res = await fetch('svgs/list.php', { cache: 'no-store' });
-        if (!res.ok) return;
+        const res = await fetch(`photos/list.php?v=${Date.now()}`);
         const files = await res.json();
-        if (!Array.isArray(files) || files.length === 0) return;
+        if (!Array.isArray(files) || files.length === 0) {
+          countEl.textContent = '0';
+          grid.innerHTML = '<p class="text-sm text-walnut/70 col-span-full py-12 text-center">No photos added yet. Upload finished-frame photos to the <code>photos/</code> folder.</p>';
+          return;
+        }
 
-        CONFIG.galleryDesigns = files.map(fileName => {
-          const cleanName = fileName
-            .replace(/\.svg$/i, '')
-            .replace(/_?xTool_200x250/i, '')
-            .replace(/[_-]+/g, ' ')
-            .trim()
-            .replace(/\b\w/g, c => c.toUpperCase());
-          const isHighlandCow = /highland/i.test(fileName);
-          const isOwl = /\bowl\b/i.test(fileName);
-          const isBee = /\bbee\b/i.test(fileName);
-          return {
-            id: fileName.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
-            name: cleanName || fileName,
-            category: 'Ready-to-Cut',
-            svgUrl: `svgs/${fileName}`,
-            defaultColors: isHighlandCow
-              ? ['#F5EFE0', '#E8B931', '#9C865E', '#5C4632', '#1A1816']
-              : isOwl
-              ? ['#F5B700', '#E67417', '#8CE04E', '#A84D10', '#181512']
-              : isBee
-              ? ['#F4F3EE', '#F4F3EE', '#F2B705', '#3F8A2F', '#181512']
-              : ['#E9B44C', '#C86D2D', '#3D6B52', '#264436', '#1E1B18']
-          };
+        countEl.textContent = files.length;
+        grid.innerHTML = files.map(file => {
+          const title = formatTitle(file);
+          const url = `photos/${encodeURIComponent(file)}`;
+          return `
+            <button type="button" data-src="${url}" data-title="${title}"
+              class="group text-left bg-white rounded-3xl overflow-hidden border border-espresso/10 hover:border-espresso/30 hover:shadow-lg transition flex flex-col">
+              <div class="aspect-[4/5] w-full bg-parchment overflow-hidden">
+                <img src="${url}" alt="${title}" loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2 w-full">
+                <span class="font-serif text-lg font-semibold text-espresso truncate">${title}</span>
+                <span class="text-xs font-semibold bg-parchment text-espresso px-2.5 py-1 rounded-full shrink-0">${PRICE}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => openLightbox(btn.dataset.src, btn.dataset.title));
         });
-
-        state.designId = CONFIG.galleryDesigns[0].id;
-        state.layerColors = [...CONFIG.galleryDesigns[0].defaultColors];
-        const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid(); hydrateGalleryThumbnails();
-        renderLayerControls();
-        renderShadowboxPreview();
       } catch (err) {
-        console.warn('Auto-scan skipped:', err);
+        grid.innerHTML = '<p class="text-sm text-walnut/70 col-span-full py-12 text-center">Unable to load gallery photos right now.</p>';
       }
     }
 
-    const gc = document.getElementById("galleryCountLabel"); if (gc) gc.textContent = CONFIG.galleryDesigns.length; renderGalleryGrid(); hydrateGalleryThumbnails();
-    renderLayerControls();
-    renderFrameSelector();
-    updatePricingAndModeUI();
-    renderCart();
-    renderShadowboxPreview();
-    syncGalleryFromServer();
+    loadGallery();
   </script>
 </body>
 </html>
