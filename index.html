@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Colorado Artwork — Layered Stained-Glass Shadowboxes</title>
+  <title>Colorado Artwork — Layered Stained-Glass Paper Art</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +46,7 @@
       <nav class="flex items-center gap-5 text-sm font-medium">
         <a href="#gallery" class="hidden sm:inline hover:text-[#d8c79d] transition">Gallery</a>
         <a href="#about" class="hidden sm:inline hover:text-[#d8c79d] transition">The Craft</a>
-        <a href="mailto:info@coloradoartwork.com?subject=Shadowbox%20Artwork%20Inquiry"
+        <a href="mailto:info@coloradoartwork.com?subject=Layered Paper Art%20Artwork%20Inquiry"
            class="border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-4 py-1.5 rounded text-xs sm:text-sm transition">
           Inquire / Order
         </a>
@@ -56,24 +56,46 @@
 
   <!-- Hero Section -->
   <section class="max-w-4xl mx-auto px-4 pt-12 pb-8 text-center">
-    <!-- Subtle Mountain Silhouette -->
-    <svg class="w-40 h-10 mx-auto mb-2 text-[#163a2a]/40" viewBox="0 0 240 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M10 44 L65 18 L92 34 L125 6 L160 32 L188 18 L230 44" />
-      <path d="M110 18 L125 6 L138 19" stroke-width="1.2" />
-    </svg>
+    <!-- Detailed Rocky Mountain Range -->
+    <svg class="w-72 sm:w-96 h-16 mx-auto mb-1 text-[#2c3e33]" viewBox="0 0 420 75" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="co-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#6b7a70" stroke-width="0.9" stroke-opacity="0.45" />
+    </pattern>
+  </defs>
+  <!-- Shaded Right Slopes -->
+  <path d="M126 30 L146 66 L180 66 L156 44 Z" fill="url(#co-hatch)" />
+  <path d="M214 10 L226 42 L254 66 L292 66 L250 34 Z" fill="url(#co-hatch)" />
+  <path d="M300 26 L316 54 L348 66 L378 66 L338 44 Z" fill="url(#co-hatch)" />
+  <!-- Sunlit Left Slopes (Cream Fill for Crisp Overlap) -->
+  <path d="M40 66 L86 44 L126 30 L146 66 Z" fill="#f6f3ec" fill-opacity="0.65" />
+  <path d="M140 66 L178 36 L214 10 L226 42 L210 66 Z" fill="#f6f3ec" fill-opacity="0.7" />
+  <path d="M262 66 L282 40 L300 26 L316 54 L304 66 Z" fill="#f6f3ec" fill-opacity="0.65" />
+  <!-- Outer Mountain Silhouettes -->
+  <path d="M20 66 Q56 54 88 39 L126 30 L152 44 L178 36 L214 10 L250 34 L274 42 L300 26 L338 44 Q370 56 400 66"
+        stroke="#4f5f55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Inner Ridge Lines -->
+  <path d="M126 30 L118 48 L134 62" stroke="#4f5f55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M214 10 L206 31 L219 43 L208 62" stroke="#4f5f55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M214 10 L228 29 L246 46" stroke="#4f5f55" stroke-width="1" stroke-opacity="0.75" stroke-linecap="round" />
+  <path d="M300 26 L292 44 L306 58" stroke="#4f5f55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M88 39 L84 54" stroke="#4f5f55" stroke-width="1" stroke-opacity="0.7" stroke-linecap="round" />
+  <path d="M178 36 L172 52" stroke="#4f5f55" stroke-width="1" stroke-opacity="0.7" stroke-linecap="round" />
+  <path d="M338 44 L344 58" stroke="#4f5f55" stroke-width="1" stroke-opacity="0.7" stroke-linecap="round" />
+</svg>
     <h1 class="font-serif-brand text-4xl sm:text-6xl font-bold tracking-wide text-pine">
       COLORADO ARTWORK
     </h1>
     <p class="mt-2 text-base sm:text-lg font-medium text-[#2f4538]">
-      Handcrafted in Parker, CO &mdash; 5-Layer Stained-Glass Shadowboxes
+      Handcrafted in Parker, CO &mdash; 5-Layer Stained-Glass Paper Art
     </p>
     <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-[#4a5d52]">
-      Every piece is precision laser-cut from 5 vibrant cardstock layers, framed in 8&times;10&Prime; glass shadowboxes capturing Colorado wildlife, mountain landscapes, and nature.
+      Every piece is precision laser-cut from 5 vibrant cardstock layers, framed in 8&times;10&Prime; glass Paper Art capturing Colorado wildlife, mountain landscapes, and nature.
     </p>
     <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[#ebe6da] border border-[#d7d0bf] text-[#283c30] text-xs sm:text-sm px-5 py-2 rounded-full">
       <span>Ready to Display</span>
       <span class="opacity-40">&bull;</span>
-      <span>8&times;10&Prime; Framed Shadowboxes</span>
+      <span>8&times;10&Prime; Framed Paper Art</span>
       <span class="opacity-40">&bull;</span>
       <span>$55</span>
       <span class="opacity-40">&bull;</span>
@@ -111,7 +133,7 @@
   <footer class="bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
     <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com</p>
     <p class="mt-1">
-      <a href="mailto:info@coloradoartwork.com?subject=Shadowbox%20Artwork%20Inquiry" class="underline hover:text-[#f6f3ec]">
+      <a href="mailto:info@coloradoartwork.com?subject=Layered Paper Art%20Artwork%20Inquiry" class="underline hover:text-[#f6f3ec]">
         info@coloradoartwork.com
       </a>
     </p>
@@ -129,7 +151,7 @@
             <h3 id="lb-title" class="font-serif-brand text-3xl font-bold text-pine"></h3>
             <button type="button" onclick="closeLightbox()" class="text-[#4a5d52] hover:text-pine text-2xl leading-none px-1">&times;</button>
           </div>
-          <p class="mt-1 text-sm text-[#4a5d52]">8&times;10&Prime; Framed Shadowbox &bull; 5-Layer Cardstock</p>
+          <p class="mt-1 text-sm text-[#4a5d52]">8&times;10&Prime; Framed Layered Paper Art &bull; 5-Layer Cardstock</p>
           <p class="mt-4 text-2xl font-semibold text-pine">$55</p>
           <p class="mt-3 text-sm text-[#2f4538]">
             Handcrafted in Parker, CO using 5 precision laser-cut layers mounted in a protective glass frame. Available for local pickup or shipping.
@@ -205,7 +227,7 @@
             <div class="p-4 flex flex-col flex-1 justify-between">
               <div>
                 <h3 class="font-semibold text-[#163a2a] text-base leading-snug">${title}</h3>
-                <p class="text-xs text-[#5b6d62] mt-0.5">8&times;10&Prime; Framed Shadowbox &bull; 5-Layer Cardstock</p>
+                <p class="text-xs text-[#5b6d62] mt-0.5">8&times;10&Prime; Framed Layered Paper Art &bull; 5-Layer Cardstock</p>
               </div>
               <div class="mt-3 pt-2 border-t border-[#ece6d9] flex items-center justify-between text-sm">
                 <span class="font-semibold text-pine">$55</span>
