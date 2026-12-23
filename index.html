@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom Keepsakes • Gallery</title>
+  <title>Colorado Artwork — Layered Stained-Glass Shadowboxes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -30,7 +30,7 @@
         </div>
         <div>
           <h1 class="font-serif text-lg sm:text-xl leading-none font-semibold">Custom Keepsakes</h1>
-          <p class="text-[10px] tracking-[0.18em] uppercase text-walnut/70 mt-1">Studio v2.00</p>
+          <p class="text-[10px] tracking-[0.18em] uppercase text-walnut/70 mt-1">Colorado Artwork</p>
         </div>
       </div>
       <div class="text-right">
@@ -158,5 +158,62 @@
 
     loadGallery();
   </script>
+<style id="co-theme-styles">
+  /* Theme 1: Alpine Pine & Cream */
+  body.theme-1 { background-color: #f6f3ec !important; color: #1f2e24 !important; }
+  body.theme-1 header, body.theme-1 nav { background-color: #163a2a !important; color: #ffffff !important; }
+  body.theme-1 header *, body.theme-1 nav * { color: #f6f3ec !important; }
+  body.theme-1 main, body.theme-1 section { background-color: transparent !important; }
+  body.theme-1 footer { background-color: #163a2a !important; color: #e2e8f0 !important; }
+
+  /* Theme 2: Colorado Flag Navy, Gold & Red */
+  body.theme-2 { background-color: #ffffff !important; color: #002868 !important; }
+  body.theme-2 header, body.theme-2 nav { background-color: #002868 !important; border-bottom: 4px solid #ffd700 !important; color: #ffffff !important; }
+  body.theme-2 header *, body.theme-2 nav * { color: #ffffff !important; }
+  body.theme-2 footer { background-color: #002868 !important; border-top: 3px solid #bf0a30 !important; color: #ffffff !important; }
+
+  /* Theme 3: Dark Charcoal Slate & Gold */
+  body.theme-3 { background-color: #121619 !important; color: #f3f4f6 !important; }
+  body.theme-3 header, body.theme-3 nav { background-color: #1a2026 !important; border-bottom: 1px solid #d4af37 !important; color: #f3f4f6 !important; }
+  body.theme-3 header *, body.theme-3 nav * { color: #f3f4f6 !important; }
+  body.theme-3 main, body.theme-3 section { background-color: transparent !important; }
+  body.theme-3 h1, body.theme-3 h2, body.theme-3 h3 { color: #f9fafb !important; }
+  body.theme-3 footer { background-color: #1a2026 !important; border-top: 1px solid #d4af37 !important; color: #d1d5db !important; }
+
+  #co-theme-bar {
+    position: fixed; bottom: 16px; right: 16px; z-index: 9999;
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(17, 24, 39, 0.92); color: #fff;
+    padding: 6px 10px; border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    font-family: system-ui, sans-serif; font-size: 13px;
+  }
+  #co-theme-bar button {
+    border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer; font-weight: 600;
+  }
+  #co-theme-bar button.active { background: #ffd700; color: #111827; border-color: #ffd700; }
+</style>
+<div id="co-theme-bar">
+  <span style="opacity:.75;margin-right:2px;">Theme:</span>
+  <button type="button" onclick="setCoTheme('theme-1', this)" class="active">1</button>
+  <button type="button" onclick="setCoTheme('theme-2', this)">2</button>
+  <button type="button" onclick="setCoTheme('theme-3', this)">3</button>
+</div>
+<script>
+  function setCoTheme(cls, btn) {
+    document.body.classList.remove('theme-1', 'theme-2', 'theme-3');
+    document.body.classList.add(cls);
+    document.querySelectorAll('#co-theme-bar button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    localStorage.setItem('coTheme', cls);
+  }
+  (function() {
+    var saved = localStorage.getItem('coTheme') || 'theme-1';
+    var idx = saved === 'theme-2' ? 1 : (saved === 'theme-3' ? 2 : 0);
+    var btns = document.querySelectorAll('#co-theme-bar button');
+    if (btns[idx]) setCoTheme(saved, btns[idx]);
+  })();
+</script>
 </body>
 </html>
