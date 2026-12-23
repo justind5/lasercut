@@ -5,215 +5,224 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Colorado Artwork — Layered Stained-Glass Shadowboxes</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF7F2',
-            parchment: '#F1EBE1',
-            espresso: '#231C16',
-            walnut: '#5C4A3A'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f6f3ec;
+      color: #1f2e24;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .bg-pine {
+      background-color: #163a2a;
+    }
+    .text-pine {
+      color: #163a2a;
+    }
+    .border-pine {
+      border-color: #163a2a;
+    }
+  </style>
 </head>
-<body class="bg-cream text-espresso min-h-screen antialiased">
-  <!-- Header -->
-  <header class="border-b border-espresso/10 bg-cream/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-espresso text-cream flex items-center justify-center font-serif font-bold text-lg">
-          CK
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-pine text-[#f6f3ec] shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <svg class="w-7 h-7 text-[#f6f3ec]" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 26L14 11l6 9 4-5 8 11H4z" />
+          <path d="M18 11v-5" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-wide block">COLORADO ARTWORK</span>
+          <span class="text-[10px] tracking-[0.2em] uppercase text-[#c7d4cb] block">Handcrafted in Parker, CO</span>
         </div>
-        <div>
-          <h1 class="font-serif text-lg sm:text-xl leading-none font-semibold">Custom Keepsakes</h1>
-          <p class="text-[10px] tracking-[0.18em] uppercase text-walnut/70 mt-1">Colorado Artwork</p>
-        </div>
-      </div>
-      <div class="text-right">
-        <span class="text-xs font-medium text-walnut">8&times;10&quot; Framed Art</span>
-      </div>
+      </a>
+      <nav class="flex items-center gap-5 text-sm font-medium">
+        <a href="#gallery" class="hidden sm:inline hover:text-[#d8c79d] transition">Gallery</a>
+        <a href="#about" class="hidden sm:inline hover:text-[#d8c79d] transition">The Craft</a>
+        <a href="mailto:info@coloradoartwork.com?subject=Shadowbox%20Artwork%20Inquiry"
+           class="border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-4 py-1.5 rounded text-xs sm:text-sm transition">
+          Inquire / Order
+        </a>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Gallery -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-walnut/70 mb-1">Ready-to-Display Collection</p>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold">Actual Finished Pieces</h2>
-        <p class="text-sm text-walnut mt-2 max-w-xl">
-          Every piece is handcrafted from five precision-cut cardstock layers and framed in 8&times;10&quot;. Photos show the actual finished designs.
-        </p>
-      </div>
-      <div class="text-sm font-medium text-walnut bg-parchment px-4 py-2 rounded-full border border-espresso/10 self-start sm:self-auto">
-        <span id="galleryCount">0</span> Designs &bull; $55 each
-      </div>
+  <!-- Hero Section -->
+  <section class="max-w-4xl mx-auto px-4 pt-12 pb-8 text-center">
+    <!-- Subtle Mountain Silhouette -->
+    <svg class="w-40 h-10 mx-auto mb-2 text-[#163a2a]/40" viewBox="0 0 240 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 44 L65 18 L92 34 L125 6 L160 32 L188 18 L230 44" />
+      <path d="M110 18 L125 6 L138 19" stroke-width="1.2" />
+    </svg>
+    <h1 class="font-serif-brand text-4xl sm:text-6xl font-bold tracking-wide text-pine">
+      COLORADO ARTWORK
+    </h1>
+    <p class="mt-2 text-base sm:text-lg font-medium text-[#2f4538]">
+      Handcrafted in Parker, CO &mdash; 5-Layer Stained-Glass Shadowboxes
+    </p>
+    <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-[#4a5d52]">
+      Every piece is precision laser-cut from 5 vibrant cardstock layers, framed in 8&times;10&Prime; glass shadowboxes capturing Colorado wildlife, mountain landscapes, and nature.
+    </p>
+    <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[#ebe6da] border border-[#d7d0bf] text-[#283c30] text-xs sm:text-sm px-5 py-2 rounded-full">
+      <span>Ready to Display</span>
+      <span class="opacity-40">&bull;</span>
+      <span>8&times;10&Prime; Framed Shadowboxes</span>
+      <span class="opacity-40">&bull;</span>
+      <span>$55</span>
+      <span class="opacity-40">&bull;</span>
+      <span>Local Parker Pickup &amp; Shipping</span>
     </div>
+  </section>
 
-    <!-- Photo Grid -->
-    <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <p class="text-sm text-walnut/70 col-span-full py-12 text-center">Loading gallery&hellip;</p>
+  <!-- Gallery Grid -->
+  <main id="gallery" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div id="gallery-status" class="text-center text-sm text-[#4a5d52] py-10">
+      Loading gallery&hellip;
     </div>
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 hidden"></div>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-espresso/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-espresso/10">
-      <div class="relative bg-parchment flex items-center justify-center p-4 sm:p-6">
-        <img id="lbImg" src="" alt="" class="max-h-[65vh] w-auto rounded-xl shadow-md object-contain" />
-        <button id="lbClose" type="button"
-          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-cream/90 hover:bg-cream text-espresso border border-espresso/15 flex items-center justify-center font-bold text-lg leading-none"
-          aria-label="Close">&times;</button>
+  <!-- Craft Info Strip -->
+  <section id="about" class="bg-[#ebe6da]/70 border-t border-[#d7d0bf] py-10 px-4">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-sm text-[#2f4538]">
+      <div>
+        <h2 class="font-serif-brand text-xl font-bold text-pine mb-1">5 Precision Layers</h2>
+        <p>Built from rich, solid-core cardstock with bold mosaic borders for crisp depth.</p>
       </div>
-      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="font-serif-brand text-xl font-bold text-pine mb-1">8&times;10&Prime; Glass Frame</h2>
+        <p>Arrives assembled and ready to hang or display on a shelf or desk.</p>
+      </div>
+      <div>
+        <h2 class="font-serif-brand text-xl font-bold text-pine mb-1">Local &amp; Shipped</h2>
+        <p>Free pickup in Parker, CO or flat-rate shipping anywhere in the U.S.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
+    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com</p>
+    <p class="mt-1">
+      <a href="mailto:info@coloradoartwork.com?subject=Shadowbox%20Artwork%20Inquiry" class="underline hover:text-[#f6f3ec]">
+        info@coloradoartwork.com
+      </a>
+    </p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="bg-[#f6f3ec] rounded-lg max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2" onclick="event.stopPropagation()">
+      <div class="bg-[#e8e3d6] flex items-center justify-center p-4">
+        <img id="lb-img" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded shadow" />
+      </div>
+      <div class="p-6 flex flex-col justify-between">
         <div>
-          <h3 id="lbTitle" class="font-serif text-2xl font-semibold"></h3>
-          <p class="text-sm text-walnut mt-0.5">8&times;10&quot; Framed 5-Layer Cardstock Art &bull; <strong class="text-espresso">$55</strong></p>
+          <div class="flex items-start justify-between gap-2">
+            <h3 id="lb-title" class="font-serif-brand text-3xl font-bold text-pine"></h3>
+            <button type="button" onclick="closeLightbox()" class="text-[#4a5d52] hover:text-pine text-2xl leading-none px-1">&times;</button>
+          </div>
+          <p class="mt-1 text-sm text-[#4a5d52]">8&times;10&Prime; Framed Shadowbox &bull; 5-Layer Cardstock</p>
+          <p class="mt-4 text-2xl font-semibold text-pine">$55</p>
+          <p class="mt-3 text-sm text-[#2f4538]">
+            Handcrafted in Parker, CO using 5 precision laser-cut layers mounted in a protective glass frame. Available for local pickup or shipping.
+          </p>
         </div>
-        <a id="lbOrder" href="mailto:?subject=Custom%20Keepsakes%20Order"
-          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-espresso text-cream text-sm font-medium hover:bg-espresso/90 transition shrink-0">
-          Inquire / Order
-        </a>
+        <div class="mt-6 flex flex-col gap-2">
+          <a id="lb-inquire" href="#"
+             class="w-full text-center bg-pine text-[#f6f3ec] hover:bg-[#1f4f3a] font-medium py-2.5 px-4 rounded transition">
+            Inquire / Order This Piece
+          </a>
+          <button type="button" onclick="closeLightbox()"
+                  class="w-full text-center border border-[#c8c0ae] text-[#2f4538] hover:bg-[#ebe6da] py-2 px-4 rounded text-sm transition">
+            Back to Gallery
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <footer class="border-t border-espresso/10 py-6 text-center text-xs text-walnut/70">
-    Parker, CO &bull; Local pickup or shipping available
-  </footer>
-
   <script>
-    const PRICE = '$55';
-    const grid = document.getElementById('photoGrid');
-    const countEl = document.getElementById('galleryCount');
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbTitle = document.getElementById('lbTitle');
-    const lbOrder = document.getElementById('lbOrder');
-
-    function formatTitle(fileName) {
-      return fileName
+    function formatTitle(filename) {
+      return filename
         .replace(/\.[^/.]+$/, '')
         .replace(/[-_]+/g, ' ')
-        .replace(/\b\w/g, c => c.toUpperCase())
-        .trim();
+        .replace(/\b\w/g, c => c.toUpperCase());
     }
 
     function openLightbox(src, title) {
-      lbImg.src = src;
-      lbImg.alt = title;
-      lbTitle.textContent = title;
-      lbOrder.href = `mailto:?subject=${encodeURIComponent('Order Inquiry: ' + title + ' (8x10 Framed)')}`;
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-img').alt = title;
+      document.getElementById('lb-title').textContent = title;
+      const subject = encodeURIComponent('Order Inquiry: ' + title);
+      document.getElementById('lb-inquire').href = 'mailto:info@coloradoartwork.com?subject=' + subject;
+      const lb = document.getElementById('lightbox');
       lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
 
-    document.getElementById('lbClose').addEventListener('click', () => lb.classList.add('hidden'));
-    lb.addEventListener('click', (e) => {
-      if (e.target === lb) lb.classList.add('hidden');
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') lb.classList.add('hidden');
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
     });
 
     async function loadGallery() {
+      const status = document.getElementById('gallery-status');
+      const grid = document.getElementById('gallery-grid');
       try {
-        const res = await fetch(`photos/list.php?v=${Date.now()}`);
+        const res = await fetch('photos/list.php');
+        if (!res.ok) throw new Error('Could not load photos/list.php');
         const files = await res.json();
         if (!Array.isArray(files) || files.length === 0) {
-          countEl.textContent = '0';
-          grid.innerHTML = '<p class="text-sm text-walnut/70 col-span-full py-12 text-center">No photos added yet. Upload finished-frame photos to the <code>photos/</code> folder.</p>';
+          status.textContent = 'New designs coming soon — check back shortly!';
           return;
         }
-
-        countEl.textContent = files.length;
-        grid.innerHTML = files.map(file => {
+        grid.innerHTML = '';
+        files.forEach(file => {
+          const src = 'photos/' + encodeURIComponent(file);
           const title = formatTitle(file);
-          const url = `photos/${encodeURIComponent(file)}`;
-          return `
-            <button type="button" data-src="${url}" data-title="${title}"
-              class="group text-left bg-white rounded-3xl overflow-hidden border border-espresso/10 hover:border-espresso/30 hover:shadow-lg transition flex flex-col">
-              <div class="aspect-[4/5] w-full bg-parchment overflow-hidden">
-                <img src="${url}" alt="${title}" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+          const card = document.createElement('article');
+          card.className = 'bg-[#fbf9f4] border border-[#dfd8c8] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col';
+          card.onclick = () => openLightbox(src, title);
+          card.innerHTML = `
+            <div class="aspect-[4/5] bg-[#ebe6da] overflow-hidden">
+              <img src="${src}" alt="${title}" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between">
+              <div>
+                <h3 class="font-semibold text-[#163a2a] text-base leading-snug">${title}</h3>
+                <p class="text-xs text-[#5b6d62] mt-0.5">8&times;10&Prime; Framed Shadowbox &bull; 5-Layer Cardstock</p>
               </div>
-              <div class="p-4 flex items-center justify-between gap-2 w-full">
-                <span class="font-serif text-lg font-semibold text-espresso truncate">${title}</span>
-                <span class="text-xs font-semibold bg-parchment text-espresso px-2.5 py-1 rounded-full shrink-0">${PRICE}</span>
+              <div class="mt-3 pt-2 border-t border-[#ece6d9] flex items-center justify-between text-sm">
+                <span class="font-semibold text-pine">$55</span>
+                <span class="text-xs text-[#3b5748] font-medium">View Details &rarr;</span>
               </div>
-            </button>
+            </div>
           `;
-        }).join('');
-
-        grid.querySelectorAll('button').forEach(btn => {
-          btn.addEventListener('click', () => openLightbox(btn.dataset.src, btn.dataset.title));
+          grid.appendChild(card);
         });
+        status.classList.add('hidden');
+        grid.classList.remove('hidden');
       } catch (err) {
-        grid.innerHTML = '<p class="text-sm text-walnut/70 col-span-full py-12 text-center">Unable to load gallery photos right now.</p>';
+        status.textContent = 'Upload finished 8×10" photos into the photos/ folder to display them here.';
       }
     }
 
     loadGallery();
   </script>
-<style id="co-theme-styles">
-  /* Theme 1: Alpine Pine & Cream */
-  body.theme-1 { background-color: #f6f3ec !important; color: #1f2e24 !important; }
-  body.theme-1 header, body.theme-1 nav { background-color: #163a2a !important; color: #ffffff !important; }
-  body.theme-1 header *, body.theme-1 nav * { color: #f6f3ec !important; }
-  body.theme-1 main, body.theme-1 section { background-color: transparent !important; }
-  body.theme-1 footer { background-color: #163a2a !important; color: #e2e8f0 !important; }
-
-  /* Theme 2: Colorado Flag Navy, Gold & Red */
-  body.theme-2 { background-color: #ffffff !important; color: #002868 !important; }
-  body.theme-2 header, body.theme-2 nav { background-color: #002868 !important; border-bottom: 4px solid #ffd700 !important; color: #ffffff !important; }
-  body.theme-2 header *, body.theme-2 nav * { color: #ffffff !important; }
-  body.theme-2 footer { background-color: #002868 !important; border-top: 3px solid #bf0a30 !important; color: #ffffff !important; }
-
-  /* Theme 3: Dark Charcoal Slate & Gold */
-  body.theme-3 { background-color: #121619 !important; color: #f3f4f6 !important; }
-  body.theme-3 header, body.theme-3 nav { background-color: #1a2026 !important; border-bottom: 1px solid #d4af37 !important; color: #f3f4f6 !important; }
-  body.theme-3 header *, body.theme-3 nav * { color: #f3f4f6 !important; }
-  body.theme-3 main, body.theme-3 section { background-color: transparent !important; }
-  body.theme-3 h1, body.theme-3 h2, body.theme-3 h3 { color: #f9fafb !important; }
-  body.theme-3 footer { background-color: #1a2026 !important; border-top: 1px solid #d4af37 !important; color: #d1d5db !important; }
-
-  #co-theme-bar {
-    position: fixed; bottom: 16px; right: 16px; z-index: 9999;
-    display: flex; align-items: center; gap: 6px;
-    background: rgba(17, 24, 39, 0.92); color: #fff;
-    padding: 6px 10px; border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-    font-family: system-ui, sans-serif; font-size: 13px;
-  }
-  #co-theme-bar button {
-    border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff;
-    padding: 4px 10px; border-radius: 999px; cursor: pointer; font-weight: 600;
-  }
-  #co-theme-bar button.active { background: #ffd700; color: #111827; border-color: #ffd700; }
-</style>
-<div id="co-theme-bar">
-  <span style="opacity:.75;margin-right:2px;">Theme:</span>
-  <button type="button" onclick="setCoTheme('theme-1', this)" class="active">1</button>
-  <button type="button" onclick="setCoTheme('theme-2', this)">2</button>
-  <button type="button" onclick="setCoTheme('theme-3', this)">3</button>
-</div>
-<script>
-  function setCoTheme(cls, btn) {
-    document.body.classList.remove('theme-1', 'theme-2', 'theme-3');
-    document.body.classList.add(cls);
-    document.querySelectorAll('#co-theme-bar button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    localStorage.setItem('coTheme', cls);
-  }
-  (function() {
-    var saved = localStorage.getItem('coTheme') || 'theme-1';
-    var idx = saved === 'theme-2' ? 1 : (saved === 'theme-3' ? 2 : 0);
-    var btns = document.querySelectorAll('#co-theme-bar button');
-    if (btns[idx]) setCoTheme(saved, btns[idx]);
-  })();
-</script>
 </body>
 </html>
