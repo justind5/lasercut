@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Colorado Artwork — Layered Stained-Glass Paper Art</title>
+  <title>Colorado Artwork ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Layered Stained-Glass Paper Art</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,19 +26,8 @@
   <!-- Top Navigation: Mountains & Pines Layered Behind COLORADO ARTWORK -->
   <header class="bg-pine text-[#f6f3ec] shadow-sm sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="relative inline-flex flex-col items-center justify-center px-3 py-1">
-        <!-- Layered Background SVG -->
-        <svg class="absolute inset-0 w-full h-full text-[#f6f3ec]/25 pointer-events-none" viewBox="0 0 260 65" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <!-- Left Pine -->
-          <path d="M18 58V28M18 22l-8 12M18 22l8 12M18 32l-9 13M18 32l9 13" />
-          <!-- Right Pine -->
-          <path d="M242 58V28M242 22l-8 12M242 22l8 12M242 32l-9 13M242 32l9 13" />
-          <!-- Peaks -->
-          <path d="M32 58L78 16l28 24L132 6l36 38 26-20 34 34" />
-          <path d="M132 6l-10 26 14 16" stroke-width="1.6" />
-        </svg>
-        <span class="relative z-10 font-serif-brand text-xl sm:text-2xl font-bold tracking-wider leading-none drop-shadow-[0_1px_2px_rgba(22,58,42,0.9)]">COLORADO ARTWORK</span>
-        <span class="relative z-10 text-[9px] tracking-[0.22em] uppercase text-[#d8e3db] mt-1">Handcrafted in Parker, CO</span>
+            <a href="#" class="inline-flex items-center">
+        <img src="=2" alt="Colorado Artwork" class="h-14 w-auto rounded shadow-sm border border-[#f6f3ec]/20" />
       </a>
       <nav class="flex items-center gap-5 text-sm font-medium">
         <a href="#gallery" class="hidden sm:inline hover:text-[#d8c79d] transition">Gallery</a>
@@ -53,28 +42,8 @@
 
   <!-- Hero Section: Full-Width Blended Mountain & Pine Emblem Behind Headline -->
   <section class="max-w-5xl mx-auto px-4 pt-14 pb-10 text-center">
-    <div class="relative inline-block w-full max-w-2xl mx-auto py-8 sm:py-10">
-      <!-- Oversized Blended Background SVG -->
-      <svg class="absolute inset-0 w-full h-full text-[#163a2a]/15 pointer-events-none" viewBox="0 0 600 180" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <!-- Left Pine -->
-        <path d="M46 164V76M46 58l-22 34M46 58l22 34M46 84l-26 38M46 84l26 38M46 112l-30 40M46 112l30 40" stroke-width="2.4" />
-        <!-- Right Pine -->
-        <path d="M554 164V76M554 58l-22 34M554 58l22 34M554 84l-26 38M554 84l26 38M554 112l-30 40M554 112l30 40" stroke-width="2.4" />
-        <!-- Peaks -->
-        <path d="M84 162L192 64l62 52L304 16l72 96 58-46 82 96" />
-        <!-- Inner Ridge Details -->
-        <path d="M192 64l-20 52 24 32" stroke-width="1.8" />
-        <path d="M304 16l-18 68 30 44-22 34" stroke-width="2" />
-        <path d="M304 16l38 58 42 50" stroke-width="1.6" />
-        <path d="M434 66l-18 58 26 38" stroke-width="1.8" />
-      </svg>
-
-      <h1 class="relative z-10 font-serif-brand text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider text-pine">
-        COLORADO ARTWORK
-      </h1>
-      <p class="relative z-10 mt-2 text-base sm:text-lg font-medium text-[#2f4538]">
-        Handcrafted in Parker, CO &mdash; 5-Layer Stained-Glass Paper Art
-      </p>
+        <div class="max-w-3xl mx-auto mb-4">
+      <img src="=2" alt="Colorado Artwork Ã¢â‚¬â€ Handcrafted Layered Paper Art" class="w-full h-auto mx-auto rounded-lg shadow-md border border-[#d7d0bf]" />
     </div>
 
     <p class="mt-2 max-w-2xl mx-auto text-sm sm:text-base text-[#4a5d52]">
@@ -197,7 +166,7 @@
         if (!res.ok) throw new Error('Could not load photos/list.php');
         const files = await res.json();
         if (!Array.isArray(files) || files.length === 0) {
-          status.textContent = 'New designs coming soon — check back shortly!';
+          status.textContent = 'New designs coming soon ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â check back shortly!';
           return;
         }
         grid.innerHTML = '';
@@ -227,7 +196,7 @@
         status.classList.add('hidden');
         grid.classList.remove('hidden');
       } catch (err) {
-        status.textContent = 'Upload finished 8×10" photos into the photos/ folder to display them here.';
+        status.textContent = 'Upload finished 8ÃƒÆ’Ã¢â‚¬â€10" photos into the photos/ folder to display them here.';
       }
     }
 
