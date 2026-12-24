@@ -15,21 +15,7 @@ $apiUrl = $isSandbox
   ? 'https://connect.squareupsandbox.com/v2/online-checkout/payment-links'
   : 'https://connect.squareup.com/v2/online-checkout/payment-links';
 
-if (isset($_GET['debug'])) {
-  $token = (string)($config['access_token'] ?? '');
-  $loc   = (string)($config['location_id'] ?? '');
-  echo json_encode([
-    'environment'      => $isSandbox ? 'sandbox' : 'production',
-    'api_url'          => $apiUrl,
-    'token_loaded'     => $token !== '',
-    'token_length'     => strlen($token),
-    'token_prefix'     => substr($token, 0, 4), // e.g. "EAAA"
-    'token_whitespace' => ($token !== trim($token)),
-    'location_loaded'  => $loc !== '',
-    'location_prefix'  => substr($loc, 0, 4),
-  ], JSON_PRETTY_PRINT);
-  exit;
-}
+
 
 $raw = file_get_contents('php://input');
 $data = json_decode($raw, true);
