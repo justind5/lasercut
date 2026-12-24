@@ -40,7 +40,7 @@ foreach ($items as $item) {
   $subtotalCents += $unitCents * $qty;
 
   $lineItems[] = [
-    'name' => $title . ($framed ? ' (8x10" Glass Frame)' : ' (8x10" Unframed)'),
+    'name' => $title . ($framed ? ' (8x10" Picture Frame)' : ' (8x10" Unframed)'),
     'quantity' => (string)$qty,
     'base_price_money' => [
       'amount' => $unitCents,

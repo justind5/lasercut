@@ -71,7 +71,7 @@
       Every piece is precision laser-cut from 5 vibrant cardstock layers at 8&times;10&Prime;, capturing Colorado wildlife, mountain landscapes, and nature.
     </p>
     <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[#ebe6da] text-[#283c30] text-xs sm:text-sm px-4 py-1.5 rounded-full">
-      <span class="font-semibold text-pine">$25 Unframed &bull; +$10 Glass Frame</span>
+      <span class="font-semibold text-pine">$25 Unframed &bull; +$10 Picture Frame</span>
       <span class="opacity-40">&bull;</span>
       <span>$15 Shipping (Free Over $75)</span>
       <span class="opacity-40">&bull;</span>
@@ -96,7 +96,7 @@
       </div>
       <div>
         <h2 class="font-serif-brand text-xl font-bold text-pine mb-1">8&times;10&Prime; Ready to Frame</h2>
-        <p>Standard $25 print ships flat (no frame). Add an 8&times;10&Prime; glass frame for +$10 — ready to hang or display.</p>
+        <p>Standard $25 print ships flat (no frame). Add an 8&times;10&Prime; picture frame for +$10 — ready to hang or display.</p>
       </div>
       <div>
         <h2 class="font-serif-brand text-xl font-bold text-pine mb-1">$25 &bull; Easy Shipping</h2>
@@ -107,7 +107,7 @@
 
   <!-- Footer -->
   <footer class="bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
-    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com &bull; <span id="site-version">v0.57</span></p>
+    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com &bull; <span id="site-version">v0.58</span></p>
     <p class="mt-1">
       <a href="mailto:info@coloradoartwork.com?subject=Layered%20Paper%20Art%20Inquiry" class="underline hover:text-[#f6f3ec]">
         info@coloradoartwork.com
@@ -141,7 +141,7 @@
             <label class="flex items-center justify-between border border-[#d7d0bf] bg-[#fbf9f4] rounded px-3 py-2 cursor-pointer hover:border-[#163a2a]">
               <span class="flex items-center gap-2">
                 <input type="radio" name="lb-frame" value="framed" onchange="updateLbPrice()" class="accent-[#163a2a]" />
-                <span>With 8&times;10&Prime; Glass Frame</span>
+                <span>With 8&times;10&Prime; Picture Frame</span>
               </span>
               <span class="font-semibold text-pine">$35</span>
             </label>
@@ -384,7 +384,7 @@
                 <h4 class="text-sm font-semibold text-pine truncate">${item.title}</h4>
                 <span class="text-sm font-semibold text-pine">$${unit * item.qty}</span>
               </div>
-              <p class="text-xs text-[#5b6d62]">${item.framed ? '8&times;10&Prime; Glass Frame' : '8&times;10&Prime; Unframed'}</p>
+              <p class="text-xs text-[#5b6d62]">${item.framed ? '8&times;10&Prime; Picture Frame' : '8&times;10&Prime; Unframed'}</p>
               <div class="mt-2 inline-flex items-center border border-[#c8c0ae] rounded text-xs">
                 <button type="button" onclick="updateQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-[#ebe6da]">&minus;</button>
                 <span class="px-2.5 font-medium">${item.qty}</span>
