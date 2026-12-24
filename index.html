@@ -24,44 +24,45 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation: Mountains & Pines Layered Behind COLORADO ARTWORK -->
+  <!-- Top Navigation: Mountains & Pines Emblem Beside Brand Title (No Overlap) -->
   <header class="bg-pine text-[#f6f3ec] shadow-sm sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                        <a href="#" class="relative inline-flex flex-col items-center justify-center px-3 py-1">
-        <!-- Layered Background SVG -->
-        <svg class="absolute inset-0 w-full h-full text-[#f6f3ec]/25 pointer-events-none" viewBox="0 0 260 65" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+        <svg class="w-11 h-7 sm:w-14 sm:h-9 text-[#d8c79d] shrink-0 transition group-hover:text-[#f6f3ec]" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <!-- Left Pine -->
-          <path d="M18 58V28M18 22l-8 12M18 22l8 12M18 32l-9 13M18 32l9 13" />
+          <path d="M12 52V28M12 24l-7 10M12 24l7 10M12 33l-8 11M12 33l8 11" />
           <!-- Right Pine -->
-          <path d="M242 58V28M242 22l-8 12M242 22l8 12M242 32l-9 13M242 32l9 13" />
+          <path d="M108 52V28M108 24l-7 10M108 24l7 10M108 33l-8 11M108 33l8 11" />
           <!-- Peaks -->
-          <path d="M32 58L78 16l28 24L132 6l36 38 26-20 34 34" />
-          <path d="M132 6l-10 26 14 16" stroke-width="1.6" />
+          <path d="M22 52L46 18l16 18L76 10l22 42" />
+          <path d="M76 10l-7 19 9 12" stroke-width="1.8" />
         </svg>
-        <span class="relative z-10 font-serif-brand text-xl sm:text-2xl font-bold tracking-wider leading-none drop-shadow-[0_1px_2px_rgba(22,58,42,0.9)]">COLORADO ARTWORK</span>
-        <span class="relative z-10 text-[9px] tracking-[0.22em] uppercase text-[#d8e3db] mt-1">Handcrafted in Parker, CO</span>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-wider text-[#f6f3ec] whitespace-nowrap">COLORADO ARTWORK</span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#d8e3db] mt-0.5 whitespace-nowrap">Handcrafted in Parker, CO</span>
+        </div>
       </a>
-      <nav class="flex items-center gap-5 text-sm font-medium">
+      <nav class="flex items-center gap-5 text-sm font-medium shrink-0">
         <a href="#gallery" class="hidden sm:inline hover:text-[#d8c79d] transition">Gallery</a>
         <a href="#about" class="hidden sm:inline hover:text-[#d8c79d] transition">The Craft</a>
         <a href="mailto:info@coloradoartwork.com?subject=Layered%20Paper%20Art%20Inquiry"
-           class="border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-4 py-1.5 rounded text-xs sm:text-sm transition">
+           class="border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-3.5 sm:px-4 py-1.5 rounded text-xs sm:text-sm transition whitespace-nowrap">
           Inquire / Order
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section: Full-Width Blended Mountain & Pine Emblem Behind Headline -->
-  <section class="max-w-5xl mx-auto px-4 pt-14 pb-10 text-center">
-        <div class="max-w-3xl mx-auto mb-4">
-      <img src="logo.jpeg?v=6" alt="Colorado Artwork — Handcrafted Layered Paper Art" class="w-full h-auto mx-auto rounded-lg shadow-md " />
+  <!-- Hero Section: Compact Banner So First Gallery Row Sits Above the Fold -->
+  <section class="max-w-5xl mx-auto px-4 pt-5 pb-6 text-center">
+    <div class="flex justify-center mb-3">
+      <img src="logo.jpeg?v=6" alt="Colorado Artwork — Handcrafted Layered Paper Art" class="max-h-[200px] sm:max-h-[240px] w-auto h-auto rounded-lg shadow-md" />
     </div>
 
-    <p class="mt-2 max-w-2xl mx-auto text-sm sm:text-base text-[#4a5d52]">
+    <p class="max-w-3xl mx-auto text-xs sm:text-sm text-[#4a5d52]">
       Every piece is precision laser-cut from 5 vibrant cardstock layers and framed in 8&times;10&Prime; glass, capturing Colorado wildlife, mountain landscapes, and nature.
     </p>
-    <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[#ebe6da]  text-[#283c30] text-xs sm:text-sm px-5 py-2.5 rounded-full">
+    <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[#ebe6da] text-[#283c30] text-xs sm:text-sm px-4 py-1.5 rounded-full">
       <span class="font-semibold text-pine">$30 Each</span>
       <span class="opacity-40">&bull;</span>
       <span>$15 Shipping (Free Over $75)</span>
@@ -178,7 +179,7 @@
         if (!res.ok) throw new Error('Could not load photos/list.php');
         const files = await res.json();
         if (!Array.isArray(files) || files.length === 0) {
-          status.textContent = 'New designs coming soon ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â check back shortly!';
+          status.textContent = 'New designs coming soon \u2014 check back shortly!';
           return;
         }
         grid.innerHTML = '';
@@ -208,7 +209,7 @@
         status.classList.add('hidden');
         grid.classList.remove('hidden');
       } catch (err) {
-        status.textContent = 'Upload finished 8ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â10" photos into the photos/ folder to display them here.';
+        status.textContent = 'Upload finished 8\u00d710" photos into the photos/ folder to display them here.';
       }
     }
 
