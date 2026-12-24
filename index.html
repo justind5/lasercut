@@ -171,11 +171,11 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
-    async function loadGallery() {
+        async function loadGallery() {
       const status = document.getElementById('gallery-status');
       const grid = document.getElementById('gallery-grid');
       try {
-        const res = await fetch('photos/list.php');
+        const res = await fetch('photos/list.php?v=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('Could not load photos/list.php');
         const files = await res.json();
         if (!Array.isArray(files) || files.length === 0) {
@@ -183,8 +183,10 @@
           return;
         }
         grid.innerHTML = '';
-        files.forEach(file => {
-          const src = 'photos/' + encodeURIComponent(file);
+        files.forEach(item => {
+          const file = typeof item === 'string' ? item : item.file;
+          const ver = typeof item === 'object' && item.v ? '?v=' + encodeURIComponent(item.v) : '';
+          const src = 'photos/' + encodeURIComponent(file) + ver;
           const title = formatTitle(file);
           const card = document.createElement('article');
           card.className = 'bg-[#fbf9f4] border border-[#dfd8c8] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col';
