@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Colorado Artwork ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Layered Stained-Glass Paper Art</title>
+  <title>Colorado Artwork — Layered Stained-Glass Paper Art</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,8 +26,8 @@
   <!-- Top Navigation: Mountains & Pines Layered Behind COLORADO ARTWORK -->
   <header class="bg-pine text-[#f6f3ec] shadow-sm sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="inline-flex items-center">
-        <img src="=2" alt="Colorado Artwork" class="h-14 w-auto rounded shadow-sm border border-[#f6f3ec]/20" />
+                  <a href="#" class="inline-flex items-center">
+        <img src="logo.jpg?v=3" alt="Colorado Artwork" class="h-14 w-auto rounded shadow-sm border border-[#f6f3ec]/20" />
       </a>
       <nav class="flex items-center gap-5 text-sm font-medium">
         <a href="#gallery" class="hidden sm:inline hover:text-[#d8c79d] transition">Gallery</a>
@@ -43,7 +43,7 @@
   <!-- Hero Section: Full-Width Blended Mountain & Pine Emblem Behind Headline -->
   <section class="max-w-5xl mx-auto px-4 pt-14 pb-10 text-center">
         <div class="max-w-3xl mx-auto mb-4">
-      <img src="=2" alt="Colorado Artwork Ã¢â‚¬â€ Handcrafted Layered Paper Art" class="w-full h-auto mx-auto rounded-lg shadow-md border border-[#d7d0bf]" />
+      <img src="logo.jpg?v=3" alt="Colorado Artwork — Handcrafted Layered Paper Art" class="w-full h-auto mx-auto rounded-lg shadow-md border border-[#d7d0bf]" />
     </div>
 
     <p class="mt-2 max-w-2xl mx-auto text-sm sm:text-base text-[#4a5d52]">
@@ -166,7 +166,7 @@
         if (!res.ok) throw new Error('Could not load photos/list.php');
         const files = await res.json();
         if (!Array.isArray(files) || files.length === 0) {
-          status.textContent = 'New designs coming soon ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â check back shortly!';
+          status.textContent = 'New designs coming soon ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â check back shortly!';
           return;
         }
         grid.innerHTML = '';
@@ -196,7 +196,7 @@
         status.classList.add('hidden');
         grid.classList.remove('hidden');
       } catch (err) {
-        status.textContent = 'Upload finished 8ÃƒÆ’Ã¢â‚¬â€10" photos into the photos/ folder to display them here.';
+        status.textContent = 'Upload finished 8ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â10" photos into the photos/ folder to display them here.';
       }
     }
 
