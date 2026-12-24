@@ -190,7 +190,7 @@
           card.onclick = () => openLightbox(src, title);
           card.innerHTML = `
             <div class="aspect-[4/5] bg-[#ebe6da] overflow-hidden">
-              <img src="${src}" alt="${title}" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300" />
+              <img src="${src}" alt="${title}" loading="lazy" class="w-full h-full object-contain hover:scale-[1.02] transition duration-300" />
             </div>
             <div class="p-4 flex flex-col flex-1 justify-between">
               <div>
