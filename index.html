@@ -100,7 +100,7 @@
 
   <!-- Footer -->
   <footer class="bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
-    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com &bull; <span id="site-version">v0.51</span></p>
+    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com &bull; <span id="site-version">v0.52</span></p>
     <p class="mt-1">
       <a href="mailto:info@coloradoartwork.com?subject=Layered%20Paper%20Art%20Inquiry" class="underline hover:text-[#f6f3ec]">
         info@coloradoartwork.com
@@ -173,11 +173,11 @@
 
       <div class="border-t border-[#d7d0bf] bg-[#fbf9f4] p-5 space-y-3">
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <label class="flex items-center justify-center gap-1.5 border border-[#c8c0ae] rounded py-2 cursor-pointer has-[:checked]:bg-pine has-[:checked]:text-[#f6f3ec] has-[:checked]:border-pine">
+          <label id="lbl-shipping" class="flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition">
             <input type="radio" name="cart-fulfillment" value="shipping" checked onchange="renderCart()" class="hidden" />
             <span>Shipping ($15)</span>
           </label>
-          <label class="flex items-center justify-center gap-1.5 border border-[#c8c0ae] rounded py-2 cursor-pointer has-[:checked]:bg-pine has-[:checked]:text-[#f6f3ec] has-[:checked]:border-pine">
+          <label id="lbl-pickup" class="flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition">
             <input type="radio" name="cart-fulfillment" value="pickup" onchange="renderCart()" class="hidden" />
             <span>Parker Pickup (Free)</span>
           </label>
@@ -388,6 +388,14 @@
       }).join('');
 
       const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || 'shipping';
+      const lblShip = document.getElementById('lbl-shipping');
+      const lblPick = document.getElementById('lbl-pickup');
+      if (lblShip && lblPick) {
+        const activeCls = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#163a2a] text-[#f6f3ec] border-[#163a2a]';
+        const idleCls   = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+        lblShip.className = fulfillment === 'shipping' ? activeCls : idleCls;
+        lblPick.className = fulfillment === 'pickup'   ? activeCls : idleCls;
+      }
       const shipping = (fulfillment === 'pickup' || subtotal >= 75) ? 0 : 15;
       if (fulfillment === 'pickup') {
         banner.textContent = 'Free local pickup in Parker, CO selected.';
@@ -406,6 +414,14 @@
       const btn = document.getElementById('cart-checkout-btn');
       const errEl = document.getElementById('cart-error');
       const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || 'shipping';
+      const lblShip = document.getElementById('lbl-shipping');
+      const lblPick = document.getElementById('lbl-pickup');
+      if (lblShip && lblPick) {
+        const activeCls = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#163a2a] text-[#f6f3ec] border-[#163a2a]';
+        const idleCls   = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+        lblShip.className = fulfillment === 'shipping' ? activeCls : idleCls;
+        lblPick.className = fulfillment === 'pickup'   ? activeCls : idleCls;
+      }
       btn.disabled = true;
       btn.textContent = 'Redirecting to Square\u2026';
       errEl.classList.add('hidden');
@@ -420,7 +436,7 @@
         if (data.url) {
           window.location.href = data.url;
         } else {
-          throw new Error(data.error || 'Checkout failed.');
+          throw new Error((data.error || 'Checkout failed.') + (data.details ? ' — ' + JSON.stringify(data.details) : ''));
         }
       } catch (err) {
         errEl.textContent = err.message || 'Could not start Square checkout.';
