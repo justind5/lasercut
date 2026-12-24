@@ -1,0 +1,50 @@
+[33m3e4deac[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Add automatic git commit version badge to footer
+[33m841cdec[m Add slide-out cart drawer and Square Checkout integration
+[33m178bad5[m Add Square checkout.php supporting sandbox and production
+[33m349b146[m Remove parenthetical frame text from hero description
+[33m0353ea0[m Update hero description and craft strip to clarify optional  glass frame
+[33mfd62e47[m Update pricing to  unframed, + glass frame, free shipping over
+[33mcee6c04[m diff forest
+[33m142386e[m Add filemtime cache-busting to gallery and lightbox images
+[33m114df38[m Update gallery photos
+[33m8ea3ce2[m Apply updated header layout, compact hero banner, and 4:5 gallery cards
+[33m753c09a[m Use object-contain so gallery images are not cropped
+[33m7e1d56f[m Rename image to denver
+[33ma0c3687[m Update favicon to transparent Colorado flag C
+[33m87b1e28[m Update favicon to Colorado flag C
+[33m84f2232[m Add custom stained-glass mountain favicon
+[33m12ab44b[m Restore SVG header logo, rename banner to logo.jpeg, and remove hero border
+[33md8f7bbe[m Fix broken hero logo src and title encoding
+[33mef5ed5f[m Add rectangular stained-glass logo banner to header and hero
+[33m1887e4b[m Remove highland cow image
+[33m8d7b793[m added cow
+[33m7970876[m Rename forest image to landscape
+[33m11aafbc[m Update bison, eagle, and ram with borderless Eclipse Black frames
+[33mad04687[m Update shipping to , layer header/hero mountain logos behind text, and push new photos
+[33md6ba106[m Add concept design renders to photos folder
+[33m6fb2e1b[m Add Logo #7, fix hero spacing, update pricing to  +  shipping (free over  / Parker pickup)
+[33m2f8edd1[m Upgrade mountain illustration and update wording to Layered Paper Art
+[33mba79637[m Launch Alpine Pine & Cream theme for coloradoartwork.com
+[33m86cd1b8[m Add 1/2/3 Colorado theme switcher preview
+[33me9dc5f8[m Add Highland Cow photo
+[33mb1edd66[m v2.00: switch to photo-only gallery with no AI or custom builder
+[33ma65b3e5[m v1.06: wire gallery thumbnails to calibrated layer palettes
+[33m659f2b9[m v1.05: render mini gallery thumbnails using calibrated layer palettes
+[33me631901[m v1.04: match Bee yellow honeycomb/stripes and green foliage to physical print
+[33md3ddf40[m v1.03: add Bee print palette override
+[33md41a6ed[m v01.02: remove duplicate Studio text and map Owl lime green to sky layer
+[33m4058399[m Replace Paper & Wood subtitle with Studio v01.01
+[33m97aff33[m Calibrate Owl palette to match Ann's actual printed artwork
+[33m3509a1e[m Match Owl default colors to Ann's actual print
+[33m5d41e80[m Match Highland Cow default colors to Ann's actual print
+[33m8de4bb3[m Fix literal &bull; text and broaden SVG native color extraction
+[33maa5795c[m Auto-detect native SVG layer colors for default preview
+[33m89321bb[m Compact scrollable gallery, dynamic count, fix bullet encoding
+[33m5b5f424[m Remove SVG from gallery
+[33m8fe7ada[m Fix empty galleryDesigns crash on boot
+[33mf6de9df[m Remove demo SVGs and auto-load from svgs/list.php
+[33m8352e74[m Add 26 SVGs and auto-scanning svgs/list.php
+[33m6a229a5[m Rename brand to Custom Keepsakes
+[33md88ce12[m Update index.html to latest storefront build
+[33m762c39d[m Rename folder to svgs and design-01 to bear.svg
+[33m453a64e[m Initial 10-design storefront
