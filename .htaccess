@@ -1,0 +1,19 @@
+# Hide PHP version header
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Long-lived immutable cache for images (safe since ?v=<mtime> handles updates)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Block direct access to config file
+<Files "square-config.php">
+  Require all denied
+</Files>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /square-config.php
+Disallow: /checkout.php
+
+Sitemap: https://coloradoartwork.com/sitemap.xml
