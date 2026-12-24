@@ -3,8 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Colorado Artwork — Layered Stained-Glass Paper Art</title>
+  <title>Colorado Artwork &mdash; Layered Stained-Glass Paper Art</title>
+  <meta name="description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art precision laser-cut in Parker, Colorado. $25 unframed or $35 with picture frame. Free local pickup or $15 shipping (free over $75)." />
+  <link rel="canonical" href="https://coloradoartwork.com/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://coloradoartwork.com/" />
+  <meta property="og:title" content="Colorado Artwork &mdash; Layered Stained-Glass Paper Art" />
+  <meta property="og:description" content="Precision laser-cut 8x10&quot; 5-layer cardstock wildlife and mountain art handcrafted in Parker, CO. $25 unframed, +$10 picture frame." />
+  <meta property="og:image" content="https://coloradoartwork.com/logo.jpeg?v=6" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Colorado Artwork &mdash; Layered Stained-Glass Paper Art" />
+  <meta name="twitter:description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art from Parker, CO." />
+  <meta name="twitter:image" content="https://coloradoartwork.com/logo.jpeg?v=6" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="logo.jpeg?v=6" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Colorado Artwork",
+    "url": "https://coloradoartwork.com/",
+    "image": "https://coloradoartwork.com/logo.jpeg?v=6",
+    "email": "info@coloradoartwork.com",
+    "description": "Handcrafted 8x10 inch 5-layer stained-glass-style laser-cut cardstock art.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Parker",
+      "addressRegion": "CO",
+      "postalCode": "80138",
+      "addressCountry": "US"
+    },
+    "priceRange": "$25-$35"
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,36 +62,33 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="order-thanks-banner" class="hidden bg-[#163a2a] text-[#f6f3ec] border-b border-[#d8c79d]/40">
-    <div class="relative max-w-6xl mx-auto px-10 py-3 text-center text-sm">
+    <div class="relative max-w-6xl mx-auto px-12 py-3 text-center text-sm">
       <p>
         <strong class="font-semibold text-[#d8c79d]">Thank you for your order!</strong>
         Square has emailed your receipt, and we&rsquo;ll follow up shortly with shipping or Parker pickup details.
       </p>
-      <button type="button" onclick="dismissOrderBanner()" class="absolute right-4 top-1/2 -translate-y-1/2 text-xl leading-none px-1.5 hover:text-[#d8c79d]" aria-label="Dismiss">&times;</button>
+      <button type="button" onclick="dismissOrderBanner()" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-xl leading-none hover:text-[#d8c79d]" aria-label="Dismiss order confirmation banner">&times;</button>
     </div>
   </div>
 
-  <!-- Top Navigation: Mountains & Pines Emblem Beside Brand Title (No Overlap) -->
+  <!-- Top Navigation -->
   <header class="bg-pine text-[#f6f3ec] shadow-sm sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 group">
-        <svg class="w-11 h-7 sm:w-14 sm:h-9 text-[#d8c79d] shrink-0 transition group-hover:text-[#f6f3ec]" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <!-- Left Pine -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="inline-flex items-center gap-2 sm:gap-3 shrink-0 group">
+        <svg class="w-9 h-6 sm:w-14 sm:h-9 text-[#d8c79d] shrink-0 transition group-hover:text-[#f6f3ec]" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 52V28M12 24l-7 10M12 24l7 10M12 33l-8 11M12 33l8 11" />
-          <!-- Right Pine -->
           <path d="M108 52V28M108 24l-7 10M108 24l7 10M108 33l-8 11M108 33l8 11" />
-          <!-- Peaks -->
           <path d="M22 52L46 18l16 18L76 10l22 42" />
           <path d="M76 10l-7 19 9 12" stroke-width="1.8" />
         </svg>
         <div class="flex flex-col leading-none">
-          <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-wider text-[#f6f3ec] whitespace-nowrap">COLORADO ARTWORK</span>
-          <span class="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#d8e3db] mt-0.5 whitespace-nowrap">Handcrafted in Parker, CO</span>
+          <span class="font-serif-brand text-lg sm:text-2xl font-bold tracking-wider text-[#f6f3ec] whitespace-nowrap">COLORADO ARTWORK</span>
+          <span class="text-[8.5px] sm:text-[10px] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#d8e3db] mt-0.5 whitespace-nowrap">Handcrafted in Parker, CO</span>
         </div>
       </a>
-      <nav class="flex items-center gap-5 text-sm font-medium shrink-0">
-        <button type="button" onclick="openCart()"
-                class="relative border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-3.5 sm:px-4 py-1.5 rounded text-xs sm:text-sm transition whitespace-nowrap inline-flex items-center gap-1.5">
+      <nav class="flex items-center gap-4 text-sm font-medium shrink-0">
+        <button type="button" onclick="openCart()" aria-label="Open shopping cart"
+                class="relative border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-3 sm:px-4 py-1.5 rounded text-xs sm:text-sm transition whitespace-nowrap inline-flex items-center gap-1.5 min-h-[36px]">
           <span>Cart</span>
           <span id="cart-badge" class="hidden bg-[#d8c79d] text-[#163a2a] font-semibold text-[11px] px-1.5 py-0.5 rounded-full leading-none">0</span>
         </button>
@@ -61,12 +96,14 @@
     </div>
   </header>
 
-  <!-- Hero Section: Compact Banner So First Gallery Row Sits Above the Fold -->
+  <!-- Hero Section -->
   <section class="max-w-5xl mx-auto px-4 pt-5 pb-6 text-center">
     <div class="flex justify-center mb-3">
-      <img src="logo.jpeg?v=6" alt="Colorado Artwork — Handcrafted Layered Paper Art" class="max-h-[200px] sm:max-h-[240px] w-auto h-auto rounded-lg shadow-md" />
+      <img src="logo.jpeg?v=6" alt="Colorado Artwork &mdash; Handcrafted 5-Layer Stained-Glass Paper Art" class="max-h-[200px] sm:max-h-[240px] w-auto h-auto rounded-lg shadow-md" />
     </div>
-
+    <h1 class="font-serif-brand text-2xl sm:text-3xl font-bold text-pine mb-1.5">
+      Handcrafted 8&times;10&Prime; Layered Paper Art
+    </h1>
     <p class="max-w-3xl mx-auto text-xs sm:text-sm text-[#4a5d52]">
       Every piece is precision laser-cut from 5 vibrant cardstock layers at 8&times;10&Prime;, capturing Colorado wildlife, mountain landscapes, and nature.
     </p>
@@ -96,7 +133,7 @@
       </div>
       <div>
         <h2 class="font-serif-brand text-xl font-bold text-pine mb-1">8&times;10&Prime; Ready to Frame</h2>
-        <p>Standard $25 print ships flat (no frame). Add an 8&times;10&Prime; picture frame for +$10 — ready to hang or display.</p>
+        <p>Standard $25 print ships flat (no frame). Add an 8&times;10&Prime; picture frame for +$10 &mdash; ready to hang or display.</p>
       </div>
       <div>
         <h2 class="font-serif-brand text-xl font-bold text-pine mb-1">$25 &bull; Easy Shipping</h2>
@@ -107,7 +144,7 @@
 
   <!-- Footer -->
   <footer class="bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
-    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com &bull; <span id="site-version">v0.59</span></p>
+    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com &bull; <span id="site-version">v0.60</span></p>
     <p class="mt-1">
       <a href="mailto:info@coloradoartwork.com?subject=Layered%20Paper%20Art%20Inquiry" class="underline hover:text-[#f6f3ec]">
         info@coloradoartwork.com
@@ -116,16 +153,22 @@
   </footer>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title"
+       class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4" onclick="closeLightbox(event)">
     <div class="bg-[#f6f3ec] rounded-lg max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2" onclick="event.stopPropagation()">
-      <div class="bg-[#e8e3d6] flex items-center justify-center p-4">
+      <div class="relative bg-[#e8e3d6] flex items-center justify-center p-4">
+        <button type="button" onclick="navigateLightbox(-1)" aria-label="Previous artwork"
+                class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#f6f3ec]/90 hover:bg-[#f6f3ec] text-pine shadow flex items-center justify-center text-xl leading-none">&lsaquo;</button>
         <img id="lb-img" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded shadow" />
+        <button type="button" onclick="navigateLightbox(1)" aria-label="Next artwork"
+                class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#f6f3ec]/90 hover:bg-[#f6f3ec] text-pine shadow flex items-center justify-center text-xl leading-none">&rsaquo;</button>
       </div>
       <div class="p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-start justify-between gap-2">
             <h3 id="lb-title" class="font-serif-brand text-3xl font-bold text-pine"></h3>
-            <button type="button" onclick="closeLightbox()" class="text-[#4a5d52] hover:text-pine text-2xl leading-none px-1">&times;</button>
+            <button type="button" onclick="closeLightbox()" aria-label="Close artwork details"
+                    class="w-10 h-10 -mr-2 -mt-2 flex items-center justify-center text-[#4a5d52] hover:text-pine text-2xl leading-none">&times;</button>
           </div>
           <p class="mt-1 text-sm text-[#4a5d52]">8&times;10&Prime; &bull; 5-Layer Stained-Glass Paper Art</p>
           <p id="lb-price" class="mt-4 text-2xl font-semibold text-pine">$25</p>
@@ -165,11 +208,13 @@
   </div>
 
   <!-- Slide-Out Cart Drawer -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 hidden justify-end" onclick="closeCart(event)">
+  <div id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading"
+       class="fixed inset-0 z-50 bg-black/50 hidden justify-end" onclick="closeCart(event)">
     <div class="bg-[#f6f3ec] w-full max-w-md h-full shadow-2xl flex flex-col" onclick="event.stopPropagation()">
-      <div class="bg-pine text-[#f6f3ec] px-5 py-4 flex items-center justify-between">
-        <h3 class="font-serif-brand text-2xl font-bold tracking-wide">Your Cart</h3>
-        <button type="button" onclick="closeCart()" class="text-2xl leading-none px-1 hover:text-[#d8c79d]">&times;</button>
+      <div class="bg-pine text-[#f6f3ec] px-5 py-3 flex items-center justify-between">
+        <h3 id="cart-heading" class="font-serif-brand text-2xl font-bold tracking-wide">Your Cart</h3>
+        <button type="button" onclick="closeCart()" aria-label="Close cart"
+                class="w-10 h-10 -mr-2 flex items-center justify-center text-2xl leading-none hover:text-[#d8c79d]">&times;</button>
       </div>
 
       <div id="cart-shipping-banner" class="bg-[#ebe6da] text-[#283c30] text-xs px-5 py-2.5 text-center border-b border-[#d7d0bf]">
@@ -209,6 +254,16 @@
   </div>
 
   <script>
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
     function formatTitle(filename) {
       return filename
         .replace(/\.[^/.]+$/, '')
@@ -216,17 +271,11 @@
         .replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    function openLightbox(src, title) {
-      document.getElementById('lb-img').src = src;
-      document.getElementById('lb-img').alt = title;
-      document.getElementById('lb-title').textContent = title;
-      const subject = encodeURIComponent('Order Inquiry: ' + title);
-      document.getElementById('lb-inquire').href = 'mailto:info@coloradoartwork.com?subject=' + subject;
-      const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
+    let galleryItems = [];
+    let currentIndex = -1;
+    let currentItem = { src: '', title: '' };
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { cart = []; }
 
     function closeLightbox() {
       const lb = document.getElementById('lightbox');
@@ -235,37 +284,98 @@
       document.body.style.overflow = '';
     }
 
+    function closeCart() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateLbPrice() {
+      const framed = document.querySelector('input[name="lb-frame"]:checked')?.value === 'framed';
+      const el = document.getElementById('lb-price');
+      if (el) el.textContent = framed ? '$35' : '$25';
+    }
+
+    function openLightbox(src, title, index = -1) {
+      currentIndex = index;
+      currentItem = { src, title };
+      const img = document.getElementById('lb-img');
+      img.src = src;
+      img.alt = title + ' 8\u00d710 layered stained-glass paper art';
+      document.getElementById('lb-title').textContent = title;
+      const unframedRadio = document.querySelector('input[name="lb-frame"][value="unframed"]');
+      if (unframedRadio) unframedRadio.checked = true;
+      updateLbPrice();
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function navigateLightbox(delta) {
+      if (!galleryItems.length || currentIndex < 0) return;
+      const next = (currentIndex + delta + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[next];
+      openLightbox(item.src, item.title, next);
+    }
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
+      const lbOpen = !document.getElementById('lightbox').classList.contains('hidden');
+      const cartOpen = !document.getElementById('cart-drawer').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (lbOpen) closeLightbox();
+        if (cartOpen) closeCart();
+      } else if (lbOpen && e.key === 'ArrowLeft') {
+        navigateLightbox(-1);
+      } else if (lbOpen && e.key === 'ArrowRight') {
+        navigateLightbox(1);
+      }
     });
 
-        async function loadGallery() {
+    async function loadGallery() {
       const status = document.getElementById('gallery-status');
       const grid = document.getElementById('gallery-grid');
       try {
         const res = await fetch('photos/list.php?v=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('Could not load photos/list.php');
+        if (!res.ok) throw new Error('Gallery unavailable');
         const files = await res.json();
         if (!Array.isArray(files) || files.length === 0) {
           status.textContent = 'New designs coming soon \u2014 check back shortly!';
           return;
         }
-        grid.innerHTML = '';
-        files.forEach(item => {
+        galleryItems = files.map(item => {
           const file = typeof item === 'string' ? item : item.file;
           const ver = typeof item === 'object' && item.v ? '?v=' + encodeURIComponent(item.v) : '';
-          const src = 'photos/' + encodeURIComponent(file) + ver;
-          const title = formatTitle(file);
+          return {
+            src: 'photos/' + encodeURIComponent(file) + ver,
+            title: formatTitle(file)
+          };
+        });
+
+        grid.innerHTML = '';
+        galleryItems.forEach((item, idx) => {
+          const safeSrc = escapeHtml(item.src);
+          const safeTitle = escapeHtml(item.title);
           const card = document.createElement('article');
-          card.className = 'bg-[#fbf9f4] border border-[#dfd8c8] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col';
-          card.onclick = () => openLightbox(src, title);
+          card.className = 'bg-[#fbf9f4] border border-[#dfd8c8] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col focus:outline-none focus:ring-2 focus:ring-[#163a2a]';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', 'View details for ' + item.title);
+          card.onclick = () => openLightbox(item.src, item.title, idx);
+          card.onkeydown = e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(item.src, item.title, idx);
+            }
+          };
           card.innerHTML = `
             <div class="aspect-[4/5] bg-[#ebe6da] overflow-hidden">
-              <img src="${src}" alt="${title}" loading="lazy" class="w-full h-full object-contain hover:scale-[1.02] transition duration-300" />
+              <img src="${safeSrc}" alt="${safeTitle} 8&times;10 layered stained-glass paper art" loading="lazy" class="w-full h-full object-contain hover:scale-[1.02] transition duration-300" />
             </div>
             <div class="p-4 flex flex-col flex-1 justify-between">
               <div>
-                <h3 class="font-semibold text-[#163a2a] text-base leading-snug">${title}</h3>
+                <h3 class="font-semibold text-[#163a2a] text-base leading-snug">${safeTitle}</h3>
                 <p class="text-xs text-[#5b6d62] mt-0.5">8&times;10&Prime; &bull; 5-Layer Paper Art</p>
               </div>
               <div class="mt-3 pt-2 border-t border-[#ece6d9] flex items-center justify-between text-sm">
@@ -279,15 +389,11 @@
         status.classList.add('hidden');
         grid.classList.remove('hidden');
       } catch (err) {
-        status.textContent = 'Upload finished 8\u00d710" photos into the photos/ folder to display them here.';
+        status.textContent = 'We couldn\u2019t load the gallery right now. Please refresh the page or check back shortly.';
       }
     }
 
     loadGallery();
-
-    let currentItem = { src: '', title: '' };
-    let cart = [];
-    try { cart = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { cart = []; }
 
     function saveCart() {
       try { localStorage.setItem('coart_cart', JSON.stringify(cart)); } catch (e) {}
@@ -297,26 +403,6 @@
         badge.textContent = count;
         badge.classList.toggle('hidden', count === 0);
       }
-    }
-
-    function updateLbPrice() {
-      const framed = document.querySelector('input[name="lb-frame"]:checked')?.value === 'framed';
-      const el = document.getElementById('lb-price');
-      if (el) el.textContent = framed ? '$35' : '$25';
-    }
-
-    function openLightbox(src, title) {
-      currentItem = { src, title };
-      document.getElementById('lb-img').src = src;
-      document.getElementById('lb-img').alt = title;
-      document.getElementById('lb-title').textContent = title;
-      const unframedRadio = document.querySelector('input[name="lb-frame"][value="unframed"]');
-      if (unframedRadio) unframedRadio.checked = true;
-      updateLbPrice();
-      const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-      document.body.style.overflow = 'hidden';
     }
 
     function addCurrentToCart() {
@@ -338,13 +424,6 @@
       drawer.classList.remove('hidden');
       drawer.classList.add('flex');
       document.body.style.overflow = 'hidden';
-    }
-
-    function closeCart() {
-      const drawer = document.getElementById('cart-drawer');
-      drawer.classList.add('hidden');
-      drawer.classList.remove('flex');
-      document.body.style.overflow = '';
     }
 
     function updateQty(index, delta) {
@@ -376,19 +455,21 @@
       container.innerHTML = cart.map((item, idx) => {
         const unit = item.framed ? 35 : 25;
         subtotal += unit * item.qty;
+        const safeSrc = escapeHtml(item.src);
+        const safeTitle = escapeHtml(item.title);
         return `
           <div class="flex gap-3 bg-[#fbf9f4] border border-[#dfd8c8] rounded p-2.5">
-            <img src="${item.src}" alt="${item.title}" class="w-14 h-[70px] object-contain bg-[#ebe6da] rounded shrink-0" />
+            <img src="${safeSrc}" alt="${safeTitle}" class="w-14 h-[70px] object-contain bg-[#ebe6da] rounded shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex justify-between gap-2">
-                <h4 class="text-sm font-semibold text-pine truncate">${item.title}</h4>
+                <h4 class="text-sm font-semibold text-pine truncate">${safeTitle}</h4>
                 <span class="text-sm font-semibold text-pine">$${unit * item.qty}</span>
               </div>
               <p class="text-xs text-[#5b6d62]">${item.framed ? '8&times;10&Prime; Picture Frame' : '8&times;10&Prime; Unframed'}</p>
               <div class="mt-2 inline-flex items-center border border-[#c8c0ae] rounded text-xs">
-                <button type="button" onclick="updateQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-[#ebe6da]">&minus;</button>
-                <span class="px-2.5 font-medium">${item.qty}</span>
-                <button type="button" onclick="updateQty(${idx}, 1)" class="px-2 py-0.5 hover:bg-[#ebe6da]">+</button>
+                <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Decrease quantity for ${safeTitle}" class="w-8 h-8 flex items-center justify-center hover:bg-[#ebe6da]">&minus;</button>
+                <span class="px-2.5 font-medium">${Number(item.qty) || 1}</span>
+                <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Increase quantity for ${safeTitle}" class="w-8 h-8 flex items-center justify-center hover:bg-[#ebe6da]">+</button>
               </div>
             </div>
           </div>`;
@@ -421,14 +502,6 @@
       const btn = document.getElementById('cart-checkout-btn');
       const errEl = document.getElementById('cart-error');
       const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || 'shipping';
-      const lblShip = document.getElementById('lbl-shipping');
-      const lblPick = document.getElementById('lbl-pickup');
-      if (lblShip && lblPick) {
-        const activeCls = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#163a2a] text-[#f6f3ec] border-[#163a2a]';
-        const idleCls   = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
-        lblShip.className = fulfillment === 'shipping' ? activeCls : idleCls;
-        lblPick.className = fulfillment === 'pickup'   ? activeCls : idleCls;
-      }
       btn.disabled = true;
       btn.textContent = 'Redirecting to Square\u2026';
       errEl.classList.add('hidden');
@@ -443,10 +516,10 @@
         if (data.url) {
           window.location.href = data.url;
         } else {
-          throw new Error((data.error || 'Checkout failed.') + (data.details ? ' — ' + JSON.stringify(data.details) : ''));
+          throw new Error(data.error || 'Could not start Square checkout. Please try again or email info@coloradoartwork.com.');
         }
       } catch (err) {
-        errEl.textContent = err.message || 'Could not start Square checkout.';
+        errEl.textContent = err.message || 'Could not start Square checkout. Please try again.';
         errEl.classList.remove('hidden');
         btn.disabled = false;
         btn.textContent = 'Checkout with Square';
@@ -454,6 +527,7 @@
     }
 
     saveCart();
+
     function dismissOrderBanner() {
       const b = document.getElementById('order-thanks-banner');
       if (b) b.classList.add('hidden');
