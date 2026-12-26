@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>v.120 Colorado Artwork</title>
-  <meta name="description" content="Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35 unframed or $45 framed.">
+  <title>v.121 Colorado Artwork</title>
+  <meta name="description" content="Preview how real cut cardstock shifts across the studio cardstock colors. Custom pieces are $35 unframed or $45 framed.">
   <link rel="canonical" href="https://coloradoartwork.com/custom.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://coloradoartwork.com/custom.html">
   <meta property="og:title" content="Custom Colors | Colorado Artwork">
-  <meta property="og:description" content="Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35 unframed or $45 framed.">
+  <meta property="og:description" content="Preview how real cut cardstock shifts across the studio cardstock colors. Custom pieces are $35 unframed or $45 framed.">
   <meta property="og:image" content="https://coloradoartwork.com/photos/custom/custom-bison.jpg">
   <meta property="og:site_name" content="Colorado Artwork">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Custom Colors | Colorado Artwork">
-  <meta name="twitter:description" content="Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35 unframed or $45 framed.">
+  <meta name="twitter:description" content="Preview how real cut cardstock shifts across the studio cardstock colors. Custom pieces are $35 unframed or $45 framed.">
   <meta name="twitter:image" content="https://coloradoartwork.com/photos/custom/custom-bison.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.jpeg">
   <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Custom Color Layered Paper Art","image":"https://coloradoartwork.com/photos/custom/custom-bison.jpg","description":"Custom 8x10 inch 5-layer cardstock art with studio-previewed Astrobrights colors.","brand":{"@type":"Brand","name":"Colorado Artwork"},"sku":"COART-CUSTOM","offers":[{"@type":"Offer","name":"Unframed custom 8x10 print","price":"35.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"},{"@type":"Offer","name":"Framed custom 8x10 print","price":"45.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Custom Color Layered Paper Art","image":"https://coloradoartwork.com/photos/custom/custom-bison.jpg","description":"Custom 8x10 inch 5-layer cardstock art with studio-previewed cardstock colors.","brand":{"@type":"Brand","name":"Colorado Artwork"},"sku":"COART-CUSTOM","offers":[{"@type":"Offer","name":"Unframed custom 8x10 print","price":"35.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"},{"@type":"Offer","name":"Framed custom 8x10 print","price":"45.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"}]}</script>
 </head>
 <body>
 
@@ -40,7 +40,7 @@
       </a>
       <p class="header-note"><strong>Free Parker pickup</strong> · Free shipping over $75</p>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a href="/#gallery">Shop Art</a>
+          <a href="/#gallery">Shop</a>
           <a href="/custom/" aria-current="page">Custom Colors</a>
           <a href="/about/">Our Craft</a>
           <a href="/shipping-pickup/">Pickup & Shipping</a>
@@ -61,17 +61,12 @@
       <div class="wrap">
         <span class="eyebrow">Made to order · $35 unframed · $45 framed</span>
         <h1>Custom Colors</h1>
-        <p class="lede">Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35.</p>
+        <p class="lede">Preview how real cut cardstock shifts across the studio cardstock colors. Custom pieces are $35.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap custom-layout">
         <div class="panel">
-          <div class="design-picker" id="design-picker">
-            <span class="meta" style="align-self:center;font-weight:600;">Design:</span>
-            <button type="button" class="design-btn is-active" data-design="dog">Golden Retriever</button>
-            <button type="button" class="design-btn" data-design="bison">Colorado Bison</button>
-          </div>
           <div class="canvas-frame">
             <canvas id="preview-canvas" width="720" height="900" aria-label="Custom color preview canvas"></canvas>
           </div>
@@ -86,9 +81,16 @@
           </div>
         </div>
         <div>
+                    <div class="panel" style="margin-bottom:16px;">
+            <h2>1. Pick a Design</h2>
+            <div class="design-picker" id="design-picker" style="margin-top:10px;margin-bottom:0;">
+              <button type="button" class="design-btn is-active" data-design="dog">Golden Retriever</button>
+              <button type="button" class="design-btn" data-design="bison">Colorado Bison</button>
+            </div>
+          </div>
           <div class="panel">
             <div class="toolbar" style="justify-content:space-between;margin-bottom:12px;">
-              <h2>1. Select Layer</h2>
+              <h2>2. Select Layer</h2>
             </div>
             <div id="layer-buttons" class="layer-grid"></div>
             <div class="locked-layer">
@@ -97,7 +99,7 @@
             </div>
           </div>
           <div class="panel" style="margin-top:16px;">
-            <h2>2. Pick Astrobrights Color</h2>
+            <h2>3. Pick Color</h2>
             <p class="meta">Studio cardstock shades used for custom layers</p>
             <div id="swatch-grid" class="swatch-grid"></div>
             <p style="margin-top:12px;">Active layer: <strong id="active-layer-label">Layer 1</strong></p>
@@ -128,7 +130,7 @@
       <div>
         <h2>Visit</h2>
         <div class="footer-links">
-          <a href="/#gallery">Shop Art</a>
+          <a href="/#gallery">Shop</a>
           <a href="/custom/">Custom Colors</a>
           <a href="/about/">Our Craft</a>
           <a href="/shipping-pickup/">Pickup &amp; Shipping</a>
