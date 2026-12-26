@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.104 Colorado Artwork</title>
+  <title>v.105 Colorado Artwork</title>
   <meta name="description" content="Preview custom 5-layer cardstock color combinations on real photographs of handcrafted Colorado Artwork pieces using the 25 Astrobrights Spectrum colors." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -491,121 +491,7 @@ const DESIGNS = {
       if (typeof renderSummary === 'function') renderSummary();
       recolorCanvas();
     });
-    function applySwatch(colorName) {
-      const color = ASTRO_COLORS.find(c => c.name === colorName);
-      if (!color) return;
-      layers[activeLayer].target = color;
-      document.getElementById('high-contrast-btn').addEventListener('click', () => {
-      const testColors = [
-        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
-        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
-        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
-        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
-          // Layer 5 (Frame/Lines)
-      ];
-      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
-      const ts = document.getElementById('tolerance-slider');
-      const tv = document.getElementById('tolerance-val');
-      if (ts) ts.value = 90;
-      if (tv) tv.textContent = '90';
-      if (typeof renderLayerButtons === 'function') renderLayerButtons();
-      if (typeof renderSummary === 'function') renderSummary();
-      recolorCanvas();
-    });
-
-
-    function recolorCanvas() {
-      if (!originalImageData) return;
-      const src = originalImageData.data;
-      const out = ctx.createImageData(originalImageData.width, originalImageData.height);
-      const dst = out.data;
-      const tol = Number(tolSlider.value);
-
-      for (let i = 0; i < src.length; i += 4) {
-        const r = src[i], g = src[i+1], b = src[i+2], a = src[i+3];
-        let matched = null;
-        let bestDist = tol;
-
-        for (const l of layers) {
-          if (!l.target) continue;
-          const d = colorDist(r, g, b, l.sourceRgb[0], l.sourceRgb[1], l.sourceRgb[2]);
-          if (d < bestDist) {
-            bestDist = d;
-            matched = l;
-          }
-        }
-
-        if (matched) {
-          const [tr, tg, tb] = hexToRgb(matched.target.hex);
-          // Preserve real paper shading/luminance from the photo
-          const srcLum = (0.299 * r + 0.587 * g + 0.114 * b) || 1;
-          const baseLum = (0.299 * matched.sourceRgb[0] + 0.587 * matched.sourceRgb[1] + 0.114 * matched.sourceRgb[2]) || 1;
-          const shade = Math.max(0.55, Math.min(1.25, srcLum / baseLum));
-          dst[i]   = Math.min(255, tr * shade);
-          dst[i+1] = Math.min(255, tg * shade);
-          dst[i+2] = Math.min(255, tb * shade);
-          dst[i+3] = a;
-        } else {
-          dst[i] = r; dst[i+1] = g; dst[i+2] = b; dst[i+3] = a;
-        }
-      }
-      ctx.putImageData(out, 0, 0);
-    }
-
-    function loadImageOntoCanvas(img) {
-      const maxDim = 900;
-      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      emptyEl.classList.add('hidden');
-      recolorCanvas();
-    }
-
-    function handleFileUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => loadImageOntoCanvas(img);
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    document.getElementById('photo-upload').addEventListener('change', handleFileUpload);
-    document.getElementById('photo-upload-replace').addEventListener('change', handleFileUpload);
-
-    tolSlider.addEventListener('input', () => {
-      tolVal.textContent = tolSlider.value;
-      recolorCanvas();
-    });
-
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      layers.forEach(l => l.target = null);
-      document.getElementById('high-contrast-btn').addEventListener('click', () => {
-      const testColors = [
-        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
-        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
-        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
-        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
-          // Layer 5 (Frame/Lines)
-      ];
-      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
-      const ts = document.getElementById('tolerance-slider');
-      const tv = document.getElementById('tolerance-val');
-      if (ts) ts.value = 90;
-      if (tv) tv.textContent = '90';
-      if (typeof renderLayerButtons === 'function') renderLayerButtons();
-      if (typeof renderSummary === 'function') renderSummary();
-      recolorCanvas();
-    });
-
-
-
-
+    switchDesign('dog');
 
   </script>
   <script src="cart.js?v=2"></script>

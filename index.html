@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.104 Colorado Artwork</title>
+  <title>v.105 Colorado Artwork</title>
   <meta name="description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art precision laser-cut in Parker, Colorado. $25 unframed or $35 with picture frame. Free local pickup or $15 shipping (free over $75)." />
   <link rel="canonical" href="https://coloradoartwork.com/" />
 
@@ -425,9 +425,6 @@
       } else {
         cart.push({ title: currentItem.title, src: currentItem.src, framed, qty: 1 });
       }
-      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
-      openCart();
-    }
     saveCart();
       if (typeof updateCartBadge === 'function') updateCartBadge();
       const lbAddBtn = document.querySelector('#lightbox button[onclick*="addToCart"], #lb-add-btn');
@@ -443,16 +440,8 @@
     function updateQty(index, delta) {
       cart[index].qty += delta;
       if (cart[index].qty <= 0) cart.splice(index, 1);
-      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
-      openCart();
-    }
     saveCart();
       renderCart();
-    }
-
-
-    if (new URLSearchParams(window.location.search).get('openCart') === '1') {
-      openCart();
     }
     saveCart();
 
@@ -463,9 +452,6 @@
 
     if (new URLSearchParams(window.location.search).get('order') === 'thanks') {
       cart = [];
-      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
-      openCart();
-    }
     saveCart();
       const b = document.getElementById('order-thanks-banner');
       if (b) b.classList.remove('hidden');
