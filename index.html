@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.110 Colorado Artwork</title>
+  <title>v.111 Colorado Artwork</title>
   <meta name="description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art precision laser-cut in Parker, Colorado. $25 unframed or $35 with picture frame. Free local pickup or $15 shipping (free over $75)." />
   <link rel="canonical" href="https://coloradoartwork.com/" />
 
@@ -419,15 +419,19 @@
 
     function addCurrentToCart() {
       const framed = document.querySelector('input[name="lb-frame"]:checked')?.value === 'framed';
-      const existing = cart.find(i => i.title === currentItem.title && i.framed === framed);
+      const items = (typeof getCart === 'function') ? getCart() : [];
+      const basePrice = (typeof currentItem !== 'undefined' && currentItem.price) ? Number(currentItem.price) : 55;
+      const price = framed ? (basePrice + 15) : basePrice;
+      const label = framed ? `${currentItem.title} (Framed)` : currentItem.title;
+      const existing = items.find(i => i.title === label);
       if (existing) {
-        existing.qty += 1;
+        existing.qty = (Number(existing.qty) || 1) + 1;
       } else {
-        cart.push({ title: currentItem.title, src: currentItem.src, framed, qty: 1 });
+        items.push({ title: label, src: currentItem.src, price, framed, qty: 1 });
       }
-    saveCart();
+      if (typeof saveCart === 'function') saveCart(items);
       if (typeof updateCartBadge === 'function') updateCartBadge();
-      const lbAddBtn = document.querySelector('#lightbox button[onclick*="addToCart"], #lb-add-btn');
+      const lbAddBtn = document.querySelector('#lightbox button[onclick*="addCurrentToCart"], #lightbox button[onclick*="addToCart"], #lb-add-btn');
       if (lbAddBtn && !lbAddBtn.dataset.origText) lbAddBtn.dataset.origText = lbAddBtn.innerHTML;
       if (lbAddBtn) {
         lbAddBtn.innerHTML = 'Added to Cart! &#10003;';
