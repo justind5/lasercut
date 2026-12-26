@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://coloradoartwork.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://coloradoartwork.com/</loc></url>
+  <url><loc>https://coloradoartwork.com/custom/</loc></url>
+  <url><loc>https://coloradoartwork.com/custom.html</loc></url>
+  <url><loc>https://coloradoartwork.com/about/</loc></url>
+  <url><loc>https://coloradoartwork.com/shipping-pickup/</loc></url>
+  <url><loc>https://coloradoartwork.com/contact/</loc></url>
+  <url><loc>https://coloradoartwork.com/privacy/</loc></url>
+  <url><loc>https://coloradoartwork.com/terms/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/bear/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/bee/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/bison/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/colorado/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/denver/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/eagle/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/elk/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/forest/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/highland/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/hummingbird/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/owl/</loc></url>
+  <url><loc>https://coloradoartwork.com/art/ram/</loc></url>
 </urlset>

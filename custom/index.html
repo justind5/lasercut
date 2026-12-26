@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Colors | Colorado Artwork</title>
+  <meta name="description" content="Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35 unframed or $45 framed.">
+  <link rel="canonical" href="https://coloradoartwork.com/custom/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coloradoartwork.com/custom/">
+  <meta property="og:title" content="Custom Colors | Colorado Artwork">
+  <meta property="og:description" content="Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35 unframed or $45 framed.">
+  <meta property="og:image" content="https://coloradoartwork.com/photos/custom/custom-bison.jpg">
+  <meta property="og:site_name" content="Colorado Artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Custom Colors | Colorado Artwork">
+  <meta name="twitter:description" content="Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35 unframed or $45 framed.">
+  <meta name="twitter:image" content="https://coloradoartwork.com/photos/custom/custom-bison.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.jpeg">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Custom Color Layered Paper Art","image":"https://coloradoartwork.com/photos/custom/custom-bison.jpg","description":"Custom 8x10 inch 5-layer cardstock art with studio-previewed Astrobrights colors.","brand":{"@type":"Brand","name":"Colorado Artwork"},"sku":"COART-CUSTOM","offers":[{"@type":"Offer","name":"Unframed custom 8x10 print","price":"35.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"},{"@type":"Offer","name":"Framed custom 8x10 print","price":"45.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"}]}</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="order-thanks-banner" class="order-banner" hidden>
+    <div class="wrap order-banner-inner">
+      <p><strong>Thank you for your order!</strong> Square has emailed your receipt, and we will follow up shortly with shipping or Parker pickup details.</p>
+      <button type="button" class="cart-close" id="dismiss-order-banner" aria-label="Dismiss order confirmation banner" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);">&times;</button>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">COLORADO ARTWORK</span>
+        <span class="brand-sub">Handcrafted in Parker, CO</span>
+      </a>
+      <p class="header-note"><strong>Free Parker pickup</strong> · Free shipping over $75</p>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="/#gallery">Shop Art</a>
+          <a href="/custom/" aria-current="page">Custom Colors</a>
+          <a href="/about/">Our Craft</a>
+          <a href="/shipping-pickup/">Pickup & Shipping</a>
+          <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <button type="button" class="cart-btn" data-open-cart>
+          <span>Cart</span>
+          <span id="cart-badge" class="cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Made to order · $35 unframed · $45 framed</span>
+        <h1>Custom Colors</h1>
+        <p class="lede">Preview how real cut cardstock shifts across the Astrobrights Spectrum colors used in the studio. Custom pieces are $35.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap custom-layout">
+        <div class="panel">
+          <div class="design-picker" id="design-picker">
+            <span class="meta" style="align-self:center;font-weight:600;">Design:</span>
+            <button type="button" class="design-btn is-active" data-design="dog">Golden Retriever</button>
+            <button type="button" class="design-btn" data-design="bison">Colorado Bison</button>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="preview-canvas" width="720" height="900" aria-label="Custom color preview canvas"></canvas>
+          </div>
+          <div class="toolbar" style="margin-top:12px;justify-content:space-between;">
+            <div class="range-row">
+              <label for="tolerance-slider">Tolerance</label>
+              <input id="tolerance-slider" type="range" min="10" max="120" value="90">
+              <span id="tolerance-val">90</span>
+            </div>
+            <button type="button" class="btn btn-secondary" id="high-contrast-btn">Test High Contrast</button>
+            <button type="button" class="btn btn-secondary" id="reset-btn">Reset to Original</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="toolbar" style="justify-content:space-between;margin-bottom:12px;">
+              <h2>1. Select Layer</h2>
+            </div>
+            <div id="layer-buttons" class="layer-grid"></div>
+            <div class="locked-layer">
+              <span><span class="swatch-dot" style="background:#373634;display:inline-block;vertical-align:middle;margin-right:8px;"></span>Layer 5 — Frame &amp; Lead Lines</span>
+              <span>Eclipse Black (Locked)</span>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:16px;">
+            <h2>2. Pick Astrobrights Color</h2>
+            <p class="meta">Studio cardstock shades used for custom layers</p>
+            <div id="swatch-grid" class="swatch-grid"></div>
+            <p style="margin-top:12px;">Active layer: <strong id="active-layer-label">Layer 1</strong></p>
+          </div>
+          <div class="panel" style="margin-top:16px;">
+            <h3>Your Custom Palette Summary</h3>
+            <ul id="palette-summary" class="plain-list"></ul>
+            <p class="price" id="custom-price">$35</p>
+            <div class="choice-list">
+              <label class="choice"><span><input type="radio" name="custom-frame" value="unframed" checked> 8×10″ unframed custom piece</span><strong>$35</strong></label>
+              <label class="choice"><span><input type="radio" name="custom-frame" value="framed"> With 8×10″ picture frame</span><strong>$45</strong></label>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="add-custom-cart-btn">Add Custom Piece to Cart — $35</button>
+            <p id="custom-color-warning" class="warning" hidden>Please pick at least one custom color before adding to cart.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Colorado Artwork</h2>
+        <p>Handcrafted 8×10″ 5-layer laser-cut cardstock art, made in Parker, Colorado.</p>
+        <p><a href="mailto:info@coloradoartwork.com">info@coloradoartwork.com</a></p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <div class="footer-links">
+          <a href="/#gallery">Shop Art</a>
+          <a href="/custom/">Custom Colors</a>
+          <a href="/about/">Our Craft</a>
+          <a href="/shipping-pickup/">Pickup &amp; Shipping</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h2>Policies</h2>
+        <div class="footer-links">
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms &amp; Returns</a>
+          <a href="/custom.html">Custom Colorizer</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:18px;font-size:0.85rem;">© 2026 Colorado Artwork · Parker, CO · coloradoartwork.com</div>
+  </footer>
+  <script src="/js/cart.js"></script>
+  <script src="/js/site.js"></script>
+  <script src="/js/custom.js"></script>
+</body>
+</html>
