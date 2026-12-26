@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.87 Colorado Artwork</title>
+  <title>v.88 Colorado Artwork</title>
   <meta name="description" content="Preview custom 5-layer cardstock color combinations on real photographs of handcrafted Colorado Artwork pieces using the 25 Astrobrights Spectrum colors." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -151,6 +151,10 @@
                   class="mt-4 w-full text-center bg-pine text-[#f6f3ec] hover:bg-[#1f4f3a] font-medium py-2.5 px-4 rounded transition">
             Add Custom Piece to Cart &mdash; $35
           </button>
+          <a id="view-cart-link" href="index.html?openCart=1"
+             class="hidden mt-2 block w-full text-center border border-[#163a2a] text-pine hover:bg-[#ebe6da] font-medium py-2 px-4 rounded text-sm transition">
+            View Cart &amp; Checkout &rarr;
+          </a>
         </div>
       </div>
     </div>
@@ -363,7 +367,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
@@ -393,7 +401,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
@@ -494,7 +506,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
@@ -524,7 +540,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
@@ -693,7 +713,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
@@ -723,7 +747,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
@@ -879,7 +907,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
@@ -909,7 +941,11 @@ const DESIGNS = {
         });
         try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
         if (typeof updateCartBadge === 'function') updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 2000);
       });
     }
 
