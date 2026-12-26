@@ -105,7 +105,7 @@
         <div class="flex gap-3 p-3 bg-white border border-[#e2dacb] rounded">
           ${thumb}
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium text-[#163a2a] leading-snug break-words">${item.title || 'Artwork'}</p>
+            <p class="text-sm font-medium text-[#163a2a] leading-snug break-words">${(item.title || 'Artwork').replace(/\bLayer\s+(\d+):/gi, '$1:').replace(/\s*\|\s*(?:Layer\s*)?5:\s*Eclipse Black/gi, '')}</p>
             <p class="text-xs text-[#5b6d62] mt-0.5">$${price.toFixed(2)} each</p>
             <div class="flex items-center gap-2 mt-2">
               <button type="button" onclick="updateCartQty(${idx}, -1)"

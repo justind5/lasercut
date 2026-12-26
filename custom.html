@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.98 Colorado Artwork</title>
+  <title>v.99 Colorado Artwork</title>
   <meta name="description" content="Preview custom 5-layer cardstock color combinations on real photographs of handcrafted Colorado Artwork pieces using the 25 Astrobrights Spectrum colors." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -365,7 +365,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
@@ -405,7 +405,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
@@ -516,7 +516,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
@@ -556,7 +556,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
@@ -735,7 +735,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
@@ -775,7 +775,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
@@ -941,7 +941,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
@@ -981,7 +981,7 @@ const DESIGNS = {
         if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
         c.push({
           title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
           src: DESIGNS[activeDesignKey].src,
