@@ -72,7 +72,18 @@
       <!-- Left: Photo Canvas -->
       <div class="lg:col-span-6 bg-[#fbf9f4] border border-[#dfd8c8] rounded-xl p-4 shadow-sm">
         <div class="relative aspect-[4/5] bg-[#ebe6da] rounded-lg overflow-hidden flex items-center justify-center">
-          <canvas id="preview-canvas" class="max-w-full max-h-full w-auto h-auto object-contain cursor-crosshair"></canvas>
+                  <div id="design-picker" class="mb-4 flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-[#5b6d62] mr-1">Design:</span>
+          <button type="button" data-design="dog"
+                  class="design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]">
+            Golden Retriever
+          </button>
+          <button type="button" data-design="bison"
+                  class="design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]">
+            Colorado Bison
+          </button>
+        </div>
+        <canvas id="preview-canvas" class="max-w-full max-h-full w-auto h-auto object-contain cursor-crosshair"></canvas>
           <div id="canvas-empty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-[#4a5d52]">
             <p class="font-semibold text-pine mb-1">Load a finished cut photo to test</p>
             <p class="text-xs max-w-xs mb-4">Use a straight-on, evenly lit photo of one cut piece (4 distinct colored layers + Eclipse Black top).</p>
@@ -146,7 +157,7 @@
   </main>
 
   <footer class="relative bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
-    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com<span id="custom-version" class="absolute bottom-2 right-3 text-[10px] opacity-50">v0.82</span></p>
+    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com<span id="custom-version" class="absolute bottom-2 right-3 text-[10px] opacity-50">v0.83</span></p>
     <p class="mt-1">
       <a href="mailto:info@coloradoartwork.com?subject=Layered%20Paper%20Art%20Inquiry" class="underline hover:text-[#f6f3ec]">
         info@coloradoartwork.com
@@ -300,8 +311,8 @@
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
-          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
-          src: 'photos/custom/custom-dog.webp',
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
           framed: false,
           custom: true,
           price: 35,
@@ -313,6 +324,61 @@
       });
     }
 
+    const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: DESIGNS[activeDesignKey].src,
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null }, // Light Gray (sky/hump/grass)
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null }, // Tan (clouds/rings/fur)
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null }, // Yellow (sun/clouds/accent)
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }  // Red (bison face/chest/legs)
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      // Update active button styling
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      // Reset layers array in place for the selected design
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      // Reload the canvas image with the new photo
+      if (typeof loadPhoto === 'function') {
+        loadPhoto(d.src);
+      } else if (typeof img !== 'undefined') {
+        img.src = d.src + '?v=' + Date.now();
+      }
+
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
     renderLayerButtons();
       renderSwatches();
     }
@@ -358,8 +424,8 @@
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
-          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
-          src: 'photos/custom/custom-dog.webp',
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
           framed: false,
           custom: true,
           price: 35,
@@ -371,6 +437,61 @@
       });
     }
 
+    const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: DESIGNS[activeDesignKey].src,
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null }, // Light Gray (sky/hump/grass)
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null }, // Tan (clouds/rings/fur)
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null }, // Yellow (sun/clouds/accent)
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }  // Red (bison face/chest/legs)
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      // Update active button styling
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      // Reset layers array in place for the selected design
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      // Reload the canvas image with the new photo
+      if (typeof loadPhoto === 'function') {
+        loadPhoto(d.src);
+      } else if (typeof img !== 'undefined') {
+        img.src = d.src + '?v=' + Date.now();
+      }
+
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
     renderLayerButtons();
       renderSwatches();
       recolorCanvas();
@@ -484,8 +605,8 @@
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
-          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
-          src: 'photos/custom/custom-dog.webp',
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
           framed: false,
           custom: true,
           price: 35,
@@ -497,6 +618,61 @@
       });
     }
 
+    const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: DESIGNS[activeDesignKey].src,
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null }, // Light Gray (sky/hump/grass)
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null }, // Tan (clouds/rings/fur)
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null }, // Yellow (sun/clouds/accent)
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }  // Red (bison face/chest/legs)
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      // Update active button styling
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      // Reset layers array in place for the selected design
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      // Reload the canvas image with the new photo
+      if (typeof loadPhoto === 'function') {
+        loadPhoto(d.src);
+      } else if (typeof img !== 'undefined') {
+        img.src = d.src + '?v=' + Date.now();
+      }
+
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
     renderLayerButtons();
       renderSwatches();
       recolorCanvas();
@@ -559,8 +735,8 @@
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
-          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
-          src: 'photos/custom/custom-dog.webp',
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
           framed: false,
           custom: true,
           price: 35,
@@ -572,6 +748,61 @@
       });
     }
 
+    const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: DESIGNS[activeDesignKey].src,
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null }, // Light Gray (sky/hump/grass)
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null }, // Tan (clouds/rings/fur)
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null }, // Yellow (sun/clouds/accent)
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }  // Red (bison face/chest/legs)
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      // Update active button styling
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      // Reset layers array in place for the selected design
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      // Reload the canvas image with the new photo
+      if (typeof loadPhoto === 'function') {
+        loadPhoto(d.src);
+      } else if (typeof img !== 'undefined') {
+        img.src = d.src + '?v=' + Date.now();
+      }
+
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
     renderLayerButtons();
       recolorCanvas();
     });
@@ -618,8 +849,8 @@
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
-          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
-          src: 'photos/custom/custom-dog.webp',
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
           framed: false,
           custom: true,
           price: 35,
@@ -631,6 +862,61 @@
       });
     }
 
+    const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: DESIGNS[activeDesignKey].src,
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null }, // Light Gray (sky/hump/grass)
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null }, // Tan (clouds/rings/fur)
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null }, // Yellow (sun/clouds/accent)
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }  // Red (bison face/chest/legs)
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      // Update active button styling
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      // Reset layers array in place for the selected design
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      // Reload the canvas image with the new photo
+      if (typeof loadPhoto === 'function') {
+        loadPhoto(d.src);
+      } else if (typeof img !== 'undefined') {
+        img.src = d.src + '?v=' + Date.now();
+      }
+
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
     renderLayerButtons();
     renderSwatches();
   </script>
