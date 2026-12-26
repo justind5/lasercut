@@ -137,9 +137,9 @@
   function openCart() {
     injectDrawer();
     renderCart();
-    document.getElementById('cart-backdrop').classList.remove('hidden');
+    const backdrop = document.getElementById('cart-backdrop'); if (backdrop) backdrop.classList.remove('hidden');
     requestAnimationFrame(() => {
-      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+      const drawer = document.getElementById('cart-drawer'); if (drawer) drawer.classList.remove('translate-x-full');
     });
   }
 
