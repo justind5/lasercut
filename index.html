@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.111 Colorado Artwork</title>
+  <title>v.112 Colorado Artwork</title>
   <meta name="description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art precision laser-cut in Parker, Colorado. $25 unframed or $35 with picture frame. Free local pickup or $15 shipping (free over $75)." />
   <link rel="canonical" href="https://coloradoartwork.com/" />
 
@@ -420,8 +420,7 @@
     function addCurrentToCart() {
       const framed = document.querySelector('input[name="lb-frame"]:checked')?.value === 'framed';
       const items = (typeof getCart === 'function') ? getCart() : [];
-      const basePrice = (typeof currentItem !== 'undefined' && currentItem.price) ? Number(currentItem.price) : 55;
-      const price = framed ? (basePrice + 15) : basePrice;
+      const basePrice = (typeof currentItem !== 'undefined' && currentItem.price) ? Number(currentItem.price) : 25; const price = framed ? (basePrice + 10) : basePrice;
       const label = framed ? `${currentItem.title} (Framed)` : currentItem.title;
       const existing = items.find(i => i.title === label);
       if (existing) {
