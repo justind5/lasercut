@@ -33,13 +33,13 @@
     const wrapper = document.createElement('div');
     wrapper.innerHTML = `
       <div id="cart-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity" onclick="closeCart()"></div>
-      <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#fbf9f4] text-[#2f4538] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+      <aside id="cart-drawer" class="fixed top-0 right-0 h-screen max-h-screen w-full max-w-md bg-[#fbf9f4] text-[#2f4538] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
         <div class="flex items-center justify-between px-5 py-4 border-b border-[#d8d0bf]">
           <h2 class="text-lg font-semibold text-[#163a2a]">Your Cart</h2>
           <button type="button" onclick="closeCart()" aria-label="Close cart"
                   class="text-2xl leading-none text-[#5b6d62] hover:text-[#163a2a] px-2">&times;</button>
         </div>
-        <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+        <div id="cart-items" class="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-3"></div>
         <div id="cart-footer" class="border-t border-[#d8d0bf] px-5 py-4 space-y-3 bg-[#f6f3ec]">
           <div class="flex items-center justify-between text-base font-semibold text-[#163a2a]">
             <span>Subtotal</span>
