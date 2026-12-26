@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.101 Colorado Artwork</title>
+  <title>v.102 Colorado Artwork</title>
   <meta name="description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art precision laser-cut in Parker, Colorado. $25 unframed or $35 with picture frame. Free local pickup or $15 shipping (free over $75)." />
   <link rel="canonical" href="https://coloradoartwork.com/" />
 
@@ -301,13 +301,6 @@
       if (lastFocusEl && typeof lastFocusEl.focus === 'function') lastFocusEl.focus();
     }
 
-    function closeCart() {
-      const drawer = document.getElementById('cart-drawer');
-      drawer.classList.add('hidden');
-      drawer.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
     function updateLbPrice() {
       const framed = document.querySelector('input[name="lb-frame"]:checked')?.value === 'framed';
       const el = document.getElementById('lb-price');
@@ -447,21 +440,6 @@
       if (lbVc) lbVc.classList.remove('hidden');
     }
 
-        function clearCart() {
-      cart = [];
-      try { localStorage.setItem('coart_cart', '[]'); } catch (e) {}
-      if (typeof saveCart === 'function') saveCart();
-      if (typeof updateCartBadge === 'function') updateCartBadge();
-      if (typeof renderCart === 'function') renderCart();
-    }
-    function openCart() {
-      renderCart();
-      const drawer = document.getElementById('cart-drawer');
-      drawer.classList.remove('hidden');
-      drawer.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
     function updateQty(index, delta) {
       cart[index].qty += delta;
       if (cart[index].qty <= 0) cart.splice(index, 1);
@@ -471,23 +449,6 @@
     saveCart();
       renderCart();
     }
-
-    function renderCart() {
-      const container = document.getElementById('cart-items');
-      const banner = document.getElementById('cart-shipping-banner');
-      const checkoutBtn = document.getElementById('cart-checkout-btn');
-      const errEl = document.getElementById('cart-error');
-      errEl.classList.add('hidden');
-
-      if (cart.length === 0) {
-        container.innerHTML = '<div class="text-center py-10 space-y-3"><p class="text-sm text-[#5b6d62]">Your cart is empty.</p><button type="button" onclick="closeCart()" class="text-xs font-medium text-pine underline hover:text-[#1f4f3a]">Continue Browsing</button></div>';
-        checkoutBtn.disabled = true;
-        banner.textContent = 'Free shipping on orders $75+ (or Free Local Pickup in Parker, CO)';
-        document.getElementById('cart-subtotal').textContent = '$0';
-        document.getElementById('cart-shipping').textContent = '$0';
-        document.getElementById('cart-total').textContent = '$0';
-        return;
-      }
 
       checkoutBtn.disabled = false;
       let subtotal = 0;
@@ -535,22 +496,7 @@
       document.getElementById('cart-subtotal').textContent = '$' + subtotal;
       document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : '$' + shipping;
       document.getElementById('cart-total').textContent = '$' + (subtotal + shipping);
-    }
-
-    async function checkoutWithSquare() {
-      const btn = document.getElementById('cart-checkout-btn');
-      const errEl = document.getElementById('cart-error');
-      const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || 'shipping';
-      btn.disabled = true;
-      btn.textContent = 'Redirecting to Square\u2026';
-      errEl.classList.add('hidden');
-
-      try {
-        const res = await fetch('checkout.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: cart, fulfillment })
-        });
+    });
         const data = await res.json();
         if (data.url) {
           window.location.href = data.url;
@@ -588,5 +534,6 @@
       }
     }
   </script>
+  <script src="cart.js"></script>
 </body>
 </html>
