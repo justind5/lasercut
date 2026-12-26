@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.103 Colorado Artwork</title>
+  <title>v.104 Colorado Artwork</title>
   <meta name="description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art precision laser-cut in Parker, Colorado. $25 unframed or $35 with picture frame. Free local pickup or $15 shipping (free over $75)." />
   <link rel="canonical" href="https://coloradoartwork.com/" />
 
@@ -450,66 +450,6 @@
       renderCart();
     }
 
-      checkoutBtn.disabled = false;
-      let subtotal = 0;
-      container.innerHTML = cart.map((item, idx) => {
-        const unit = item.price || (item.framed ? 35 : 25);
-        subtotal += unit * item.qty;
-        const safeSrc = escapeHtml(item.src);
-        const safeTitle = escapeHtml(item.title);
-        return `
-          <div class="flex gap-3 bg-[#fbf9f4] border border-[#dfd8c8] rounded p-2.5">
-            <img src="${safeSrc}" alt="${safeTitle}" width="56" height="70" class="w-14 h-[70px] object-contain bg-[#ebe6da] rounded shrink-0" />
-            <div class="flex-1 min-w-0">
-              <div class="flex justify-between gap-2">
-                <h4 class="text-sm font-semibold text-pine truncate">${safeTitle}</h4>
-                <span class="text-sm font-semibold text-pine">$${unit * item.qty}</span>
-              </div>
-              <p class="text-xs text-[#5b6d62]">${item.framed ? '8&times;10&Prime; Picture Frame' : '8&times;10&Prime; Unframed'}</p>
-              <div class="mt-2 inline-flex items-center border border-[#c8c0ae] rounded text-xs">
-                <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Decrease quantity for ${safeTitle}" class="w-8 h-8 flex items-center justify-center hover:bg-[#ebe6da]">&minus;</button>
-                <span class="px-2.5 font-medium">${Number(item.qty) || 1}</span>
-                <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Increase quantity for ${safeTitle}" class="w-8 h-8 flex items-center justify-center hover:bg-[#ebe6da]">+</button>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-
-      const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || 'shipping';
-      const lblShip = document.getElementById('lbl-shipping');
-      const lblPick = document.getElementById('lbl-pickup');
-      if (lblShip && lblPick) {
-        const activeCls = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#163a2a] text-[#f6f3ec] border-[#163a2a]';
-        const idleCls   = 'flex items-center justify-center gap-1.5 border rounded py-2 cursor-pointer font-medium transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
-        lblShip.className = fulfillment === 'shipping' ? activeCls : idleCls;
-        lblPick.className = fulfillment === 'pickup'   ? activeCls : idleCls;
-      }
-      const shipping = (fulfillment === 'pickup' || subtotal >= 75) ? 0 : 15;
-      if (fulfillment === 'pickup') {
-        banner.textContent = 'Free local pickup in Parker, CO selected.';
-      } else if (subtotal >= 75) {
-        banner.textContent = 'You unlocked free shipping!';
-      } else {
-        banner.textContent = `Add $${75 - subtotal} more for free shipping (or choose Parker Pickup).`;
-      }
-
-      document.getElementById('cart-subtotal').textContent = '$' + subtotal;
-      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : '$' + shipping;
-      document.getElementById('cart-total').textContent = '$' + (subtotal + shipping);
-    });
-        const data = await res.json();
-        if (data.url) {
-          window.location.href = data.url;
-        } else {
-          throw new Error(data.error || 'Could not start Square checkout. Please try again or email info@coloradoartwork.com.');
-        }
-      } catch (err) {
-        errEl.textContent = err.message || 'Could not start Square checkout. Please try again.';
-        errEl.classList.remove('hidden');
-        btn.disabled = false;
-        btn.textContent = 'Checkout with Square';
-      }
-    }
 
     if (new URLSearchParams(window.location.search).get('openCart') === '1') {
       openCart();
