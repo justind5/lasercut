@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.86 Colorado Artwork</title>
+  <title>v.87 Colorado Artwork</title>
   <meta name="description" content="Preview custom 5-layer cardstock color combinations on real photographs of handcrafted Colorado Artwork pieces using the 25 Astrobrights Spectrum colors." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -303,27 +303,7 @@
       }
     }
     updateCartBadge();
-
-    const addCustomBtn = document.getElementById('add-custom-cart-btn');
-    if (addCustomBtn) {
-      addCustomBtn.addEventListener('click', () => {
-        let c = [];
-        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
-        c.push({
-          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
-          src: DESIGNS[activeDesignKey].src,
-          framed: false,
-          custom: true,
-          price: 35,
-          qty: 1
-        });
-        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
-        updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
-      });
-    }
-        const DESIGNS = {
+const DESIGNS = {
       dog: {
         name: 'Golden Retriever',
         src: 'photos/custom/custom-dog.webp',
@@ -366,14 +346,56 @@
       nextImg.onload = () => loadImageOntoCanvas(nextImg);
       nextImg.src = d.src + '?v=' + Date.now();
 
-      renderLayerButtons();
-      renderSwatches();
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
       if (typeof renderSummary === 'function') renderSummary();
     }
 
     document.querySelectorAll('.design-btn').forEach(btn => {
       btn.addEventListener('click', () => switchDesign(btn.dataset.design));
     });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
     renderSwatches();
@@ -412,27 +434,7 @@
       }
     }
     updateCartBadge();
-
-    const addCustomBtn = document.getElementById('add-custom-cart-btn');
-    if (addCustomBtn) {
-      addCustomBtn.addEventListener('click', () => {
-        let c = [];
-        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
-        c.push({
-          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
-          src: DESIGNS[activeDesignKey].src,
-          framed: false,
-          custom: true,
-          price: 35,
-          qty: 1
-        });
-        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
-        updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
-      });
-    }
-        const DESIGNS = {
+const DESIGNS = {
       dog: {
         name: 'Golden Retriever',
         src: 'photos/custom/custom-dog.webp',
@@ -475,14 +477,56 @@
       nextImg.onload = () => loadImageOntoCanvas(nextImg);
       nextImg.src = d.src + '?v=' + Date.now();
 
-      renderLayerButtons();
-      renderSwatches();
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
       if (typeof renderSummary === 'function') renderSummary();
     }
 
     document.querySelectorAll('.design-btn').forEach(btn => {
       btn.addEventListener('click', () => switchDesign(btn.dataset.design));
     });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
     renderSwatches();
@@ -589,27 +633,7 @@
       }
     }
     updateCartBadge();
-
-    const addCustomBtn = document.getElementById('add-custom-cart-btn');
-    if (addCustomBtn) {
-      addCustomBtn.addEventListener('click', () => {
-        let c = [];
-        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
-        c.push({
-          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
-          src: DESIGNS[activeDesignKey].src,
-          framed: false,
-          custom: true,
-          price: 35,
-          qty: 1
-        });
-        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
-        updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
-      });
-    }
-        const DESIGNS = {
+const DESIGNS = {
       dog: {
         name: 'Golden Retriever',
         src: 'photos/custom/custom-dog.webp',
@@ -652,14 +676,56 @@
       nextImg.onload = () => loadImageOntoCanvas(nextImg);
       nextImg.src = d.src + '?v=' + Date.now();
 
-      renderLayerButtons();
-      renderSwatches();
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
       if (typeof renderSummary === 'function') renderSummary();
     }
 
     document.querySelectorAll('.design-btn').forEach(btn => {
       btn.addEventListener('click', () => switchDesign(btn.dataset.design));
     });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
     renderSwatches();
@@ -715,27 +781,7 @@
       }
     }
     updateCartBadge();
-
-    const addCustomBtn = document.getElementById('add-custom-cart-btn');
-    if (addCustomBtn) {
-      addCustomBtn.addEventListener('click', () => {
-        let c = [];
-        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
-        c.push({
-          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
-          src: DESIGNS[activeDesignKey].src,
-          framed: false,
-          custom: true,
-          price: 35,
-          qty: 1
-        });
-        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
-        updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
-      });
-    }
-    renderLayerButtons();
+renderLayerButtons();
       recolorCanvas();
     });
 
@@ -773,27 +819,7 @@
       }
     }
     updateCartBadge();
-
-    const addCustomBtn = document.getElementById('add-custom-cart-btn');
-    if (addCustomBtn) {
-      addCustomBtn.addEventListener('click', () => {
-        let c = [];
-        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
-        c.push({
-          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
-          src: DESIGNS[activeDesignKey].src,
-          framed: false,
-          custom: true,
-          price: 35,
-          qty: 1
-        });
-        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
-        updateCartBadge();
-        window.location.href = 'index.html?openCart=1';
-      });
-    }
-        const DESIGNS = {
+const DESIGNS = {
       dog: {
         name: 'Golden Retriever',
         src: 'photos/custom/custom-dog.webp',
@@ -836,14 +862,56 @@
       nextImg.onload = () => loadImageOntoCanvas(nextImg);
       nextImg.src = d.src + '?v=' + Date.now();
 
-      renderLayerButtons();
-      renderSwatches();
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
       if (typeof renderSummary === 'function') renderSummary();
     }
 
     document.querySelectorAll('.design-btn').forEach(btn => {
       btn.addEventListener('click', () => switchDesign(btn.dataset.design));
     });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
     renderSwatches();
