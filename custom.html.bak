@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v.102 Colorado Artwork</title>
+  <meta name="description" content="Preview custom 5-layer cardstock color combinations on real photographs of handcrafted Colorado Artwork pieces using the 25 Astrobrights Spectrum colors." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f6f3ec;
+      color: #1f2e24;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-serif-brand { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .bg-pine { background-color: #163a2a; }
+    .text-pine { color: #163a2a; }
+    .swatch-active {
+      outline: 2.5px solid #163a2a;
+      outline-offset: 2px;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-pine text-[#f6f3ec] shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="https://coloradoartwork.com/" class="inline-flex items-center gap-2 sm:gap-3 shrink-0 group">
+        <svg class="w-9 h-6 sm:w-14 sm:h-9 text-[#d8c79d] shrink-0 transition group-hover:text-[#f6f3ec]" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 52V28M12 24l-7 10M12 24l7 10M12 33l-8 11M12 33l8 11" />
+          <path d="M108 52V28M108 24l-7 10M108 24l7 10M108 33l-8 11M108 33l8 11" />
+          <path d="M22 52L46 18l16 18L76 10l22 42" />
+          <path d="M76 10l-7 19 9 12" stroke-width="1.8" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif-brand text-lg sm:text-2xl font-bold tracking-wider text-[#f6f3ec] whitespace-nowrap">COLORADO ARTWORK</span>
+          <span class="text-[8.5px] sm:text-[10px] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#d8e3db] mt-0.5 whitespace-nowrap">Handcrafted in Parker, CO</span>
+        </div>
+      </a>
+      <p class="hidden md:block text-xs lg:text-sm tracking-wide text-[#d8e3db] whitespace-nowrap">
+        <span class="text-[#d8c79d] font-medium">Free Parker, CO Pickup</span>
+        <span class="mx-2 opacity-40">&bull;</span>
+        <span>Free Shipping Over $75</span>
+      </p>
+      <nav class="flex items-center gap-3 sm:gap-4 text-sm font-medium shrink-0">
+        <a href="index.html" class="text-[#d8e3db] hover:text-[#d8c79d] text-xs sm:text-sm font-medium transition whitespace-nowrap">Gallery</a>
+        <button type="button" onclick="openCart()"
+                class="relative border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-3 sm:px-4 py-1.5 rounded text-xs sm:text-sm transition whitespace-nowrap inline-flex items-center gap-1.5 min-h-[36px]">
+          <span>Cart</span>
+          <span id="cart-badge" class="hidden bg-[#d8c79d] text-[#163a2a] font-semibold text-[11px] px-1.5 py-0.5 rounded-full leading-none">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block text-[11px] uppercase tracking-[0.2em] font-semibold text-[#163a2a] bg-[#ebe6da] px-3 py-1 rounded-full mb-2">Interactive Prototype</span>
+      <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-pine">Custom Layer Color Preview</h1>
+      <p class="mt-2 text-sm text-[#4a5d52]">
+        Preview how real cut cardstock shifts across the 25 Astrobrights Spectrum colors. Layer 5 stays locked in <strong>Eclipse Black</strong>.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Photo Canvas -->
+      <div class="lg:col-span-6 bg-[#fbf9f4] border border-[#dfd8c8] rounded-xl p-4 shadow-sm">
+                <div id="design-picker" class="mb-3 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-[#5b6d62] mr-1">Design:</span>
+          <button type="button" data-design="dog"
+                  class="design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]">
+            Golden Retriever
+          </button>
+          <button type="button" data-design="bison"
+                  class="design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]">
+            Colorado Bison
+          </button>
+        </div>
+        <div class="relative aspect-[4/5] bg-[#ebe6da] rounded-lg overflow-hidden flex items-center justify-center">
+                  <canvas id="preview-canvas" class="max-w-full max-h-full w-auto h-auto object-contain cursor-crosshair"></canvas>
+          <div id="canvas-empty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-[#4a5d52]">
+            <p class="font-semibold text-pine mb-1">Load a finished cut photo to test</p>
+            <p class="text-xs max-w-xs mb-4">Use a straight-on, evenly lit photo of one cut piece (4 distinct colored layers + Eclipse Black top).</p>
+            <label class="cursor-pointer bg-pine text-[#f6f3ec] hover:bg-[#1f4f3a] text-xs font-medium px-4 py-2.5 rounded transition">
+              Choose Local Photo
+              <input id="photo-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4a5d52]">
+          <label class="cursor-pointer underline hover:text-pine">
+            Replace photo
+            <input id="photo-upload-replace" type="file" accept="image/*" class="hidden" />
+          </label>
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5">
+              <span>Tolerance</span>
+              <input id="tolerance-slider" type="range" min="10" max="120" value="90" class="w-24 accent-[#163a2a]" />
+              <span id="tolerance-val" class="w-6 text-right font-mono">90</span>
+            </label>
+            <button type="button" id="high-contrast-btn" class="border border-[#c8c0ae] hover:bg-[#ebe6da] px-2.5 py-1 rounded text-pine font-medium">Test High Contrast</button>
+            <button type="button" id="reset-btn" class="border border-[#c8c0ae] hover:bg-[#ebe6da] px-2.5 py-1 rounded text-pine font-medium">Reset to Original</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Layer Controls & 25 Astrobrights Swatches -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="bg-[#fbf9f4] border border-[#dfd8c8] rounded-xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-serif-brand text-2xl font-bold text-pine">1. Select Layer</h2>
+            <button type="button" id="eyedrop-btn"
+                    class="text-xs border border-[#c8c0ae] px-3 py-1.5 rounded font-medium text-[#2f4538] hover:bg-[#ebe6da] transition">
+              Sample Layer Color from Photo
+            </button>
+          </div>
+          
+
+          <div id="layer-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div class="mt-2.5 flex items-center justify-between border border-[#dfd8c8] bg-[#ebe6da]/60 rounded-lg px-3.5 py-2.5 text-xs">
+            <span class="flex items-center gap-2.5 font-medium text-[#2f4538]">
+              <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style="background:#373634"></span>
+              Layer 5 &mdash; Frame &amp; Lead Lines
+            </span>
+            <span class="text-[#5b6d62]">Eclipse Black (Locked)</span>
+          </div>
+
+          
+        </div>
+
+        <div class="bg-[#fbf9f4] border border-[#dfd8c8] rounded-xl p-5 shadow-sm">
+          <h2 class="font-serif-brand text-2xl font-bold text-pine mb-1">2. Pick Astrobrights Color</h2>
+          <p class="text-xs text-[#5b6d62] mb-4">25 Core Astrobrights Spectrum cardstock shades</p>
+          <div id="swatch-grid" class="grid grid-cols-5 sm:grid-cols-5 gap-2.5"></div>
+          <p id="selected-swatch-info" class="mt-4 text-xs text-[#2f4538] border-t border-[#ece6d9] pt-3">
+            Active layer: <strong id="active-layer-label">Layer 1</strong>
+          </p>
+        </div>
+
+        <div class="bg-[#ebe6da] border border-[#d7d0bf] rounded-xl p-4 text-xs text-[#2f4538]">
+          <p class="font-semibold text-pine mb-1">Your Custom Palette Summary</p>
+          <ul id="palette-summary" class="space-y-1"></ul>
+          <button type="button" id="add-custom-cart-btn"
+                  class="mt-4 w-full text-center bg-pine text-[#f6f3ec] hover:bg-[#1f4f3a] font-medium py-2.5 px-4 rounded transition">
+            Add Custom Piece to Cart &mdash; $35
+          </button>
+          <p id="custom-color-warning" class="hidden mt-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2 text-center">
+            Please pick at least one custom color before adding to cart.
+          </p>
+          <a id="view-cart-link" href="#" onclick="openCart(); return false;"
+             class="hidden mt-2 block w-full text-center border border-[#163a2a] text-pine hover:bg-[#ebe6da] font-medium py-2 px-4 rounded text-sm transition">
+            View Cart &amp; Checkout &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
+    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com</p>
+    <p class="mt-1">
+      <a href="mailto:info@coloradoartwork.com?subject=Layered%20Paper%20Art%20Inquiry" class="underline hover:text-[#f6f3ec]">
+        info@coloradoartwork.com
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    // 25 Astrobrights Spectrum cardstock colors
+    const ASTRO_COLORS = [
+      { name: 'Lunar Blue', hex: '#A8D8EA' },
+      { name: 'Celestial Blue', hex: '#0072CE' },
+      { name: 'Blast-Off Blue', hex: '#009FDF' },
+      { name: 'Gamma Green', hex: '#64A70B' },
+      { name: 'Martian Green', hex: '#97D700' },
+      { name: 'Terra Green', hex: '#009A44' },
+      { name: 'Cosmic Orange', hex: '#FF5800' },
+      { name: 'Orbit Orange', hex: '#FF8F1C' },
+      { name: 'Solar Yellow', hex: '#FFD100' },
+      { name: 'Lift-Off Lemon', hex: '#F3E500' },
+      { name: 'Sunburst Yellow', hex: '#FFC72C' },
+      { name: 'Fireball Fuchsia', hex: '#E10098' },
+      { name: 'Pulsar Pink', hex: '#FF3EB5' },
+      { name: 'Plasma Pink', hex: '#F476B3' },
+      { name: 'Rocket Red', hex: '#DA291C' },
+      { name: 'Re-Entry Red', hex: '#C8102E' },
+      { name: 'Outrageous Orchid', hex: '#9E6EB5' },
+      { name: 'Gravity Grape', hex: '#6A2A82' },
+      { name: 'Planetary Purple', hex: '#5C068C' },
+      { name: 'Vulcan Green', hex: '#006A4E' },
+      { name: 'Venus Violet', hex: '#7A52C7' },
+      { name: 'Galactic Gold', hex: '#D4A017' },
+      ,
+      { name: 'Groovy Gray', hex: '#9EA2A2' },
+      { name: 'Eclipse Black', hex: '#373634' }
+    ];
+
+    const layers = [
+      { id: 0, label: 'Layer 1',    sourceRgb: [108, 178, 206], target: null },
+      { id: 1, label: 'Layer 2', sourceRgb: [46, 158, 114],  target: null },
+      { id: 2, label: 'Layer 3',  sourceRgb: [242, 198, 46],  target: null },
+      { id: 3, label: 'Layer 4',   sourceRgb: [214, 82, 74],   target: null }
+    ];
+
+    let activeLayer = 0;
+    let pickingMode = false;
+    let originalImageData = null;
+
+    const canvas = document.getElementById('preview-canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const emptyEl = document.getElementById('canvas-empty');
+    const tolSlider = document.getElementById('tolerance-slider');
+    const tolVal = document.getElementById('tolerance-val');
+
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+    }
+
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+    }
+
+    function colorDist(r1, g1, b1, r2, g2, b2) {
+      return Math.sqrt((r1-r2)**2 + (g1-g2)**2 + (b1-b2)**2);
+    }
+
+    function renderLayerButtons() {
+      const wrap = document.getElementById('layer-buttons');
+      wrap.innerHTML = layers.map(l => {
+        const isActive = l.id === activeLayer;
+        const swatchHex = l.target ? l.target.hex : rgbToHex(...l.sourceRgb);
+        const sub = l.target ? l.target.name : 'Original photo color';
+        return `
+          <button type="button" onclick="selectLayer(${l.id})"
+                  class="flex items-center gap-2.5 text-left rounded-lg px-3.5 py-2.5 border text-xs transition ${
+                    isActive
+                      ? 'border-[#163a2a] bg-[#163a2a] text-[#f6f3ec]'
+                      : 'border-[#d7d0bf] bg-[#fbf9f4] text-[#2f4538] hover:border-[#163a2a]'
+                  }">
+            <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style="background:${swatchHex}"></span>
+            <span class="min-w-0">
+              <span class="block font-semibold truncate">Layer ${l.id + 1}</span>
+              <span class="block text-[10px] opacity-80 truncate">${sub}</span>
+            </span>
+          </button>`;
+      }).join('');
+      document.getElementById('active-layer-label').textContent = layers[activeLayer].label;
+      renderSummary();
+    }
+
+    function renderSwatches() {
+      const grid = document.getElementById('swatch-grid');
+      const currentTarget = layers[activeLayer].target?.name;
+      grid.innerHTML = ASTRO_COLORS.map(c => {
+        const active = c.name === currentTarget ? 'swatch-active' : '';
+        return `
+          <button type="button" title="${c.name} (${c.hex})" aria-label="${c.name}"
+                  onclick="applySwatch('${c.name}')"
+                  class="group flex flex-col items-center gap-1 focus:outline-none">
+            <span class="w-9 h-9 rounded-full border border-black/15 shadow-sm transition ${active}" style="background:${c.hex}"></span>
+            <span class="text-[9px] leading-tight text-center text-[#4a5d52] line-clamp-1">${c.name.split(' ')[0]}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const list = document.getElementById('palette-summary');
+      list.innerHTML = layers.map(l => {
+        const name = l.target ? `${l.target.name}` : 'Original photo color';
+        return `<li><strong>Layer ${l.id + 1}:</strong> ${name}</li>`;
+      }).join('');
+    }
+
+    function selectLayer(id) {
+      activeLayer = id;
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+          // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: 'photos/custom/custom-dog.webp',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      const nextImg = new Image();
+      nextImg.onload = () => loadImageOntoCanvas(nextImg);
+      nextImg.src = d.src + '?v=' + Date.now();
+
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+    }
+
+    function applySwatch(colorName) {
+      const color = ASTRO_COLORS.find(c => c.name === colorName);
+      if (!color) return;
+      layers[activeLayer].target = color;
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+          // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: 'photos/custom/custom-dog.webp',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      const nextImg = new Image();
+      nextImg.onload = () => loadImageOntoCanvas(nextImg);
+      nextImg.src = d.src + '?v=' + Date.now();
+
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+      recolorCanvas();
+    }
+
+    function recolorCanvas() {
+      if (!originalImageData) return;
+      const src = originalImageData.data;
+      const out = ctx.createImageData(originalImageData.width, originalImageData.height);
+      const dst = out.data;
+      const tol = Number(tolSlider.value);
+
+      for (let i = 0; i < src.length; i += 4) {
+        const r = src[i], g = src[i+1], b = src[i+2], a = src[i+3];
+        let matched = null;
+        let bestDist = tol;
+
+        for (const l of layers) {
+          if (!l.target) continue;
+          const d = colorDist(r, g, b, l.sourceRgb[0], l.sourceRgb[1], l.sourceRgb[2]);
+          if (d < bestDist) {
+            bestDist = d;
+            matched = l;
+          }
+        }
+
+        if (matched) {
+          const [tr, tg, tb] = hexToRgb(matched.target.hex);
+          // Preserve real paper shading/luminance from the photo
+          const srcLum = (0.299 * r + 0.587 * g + 0.114 * b) || 1;
+          const baseLum = (0.299 * matched.sourceRgb[0] + 0.587 * matched.sourceRgb[1] + 0.114 * matched.sourceRgb[2]) || 1;
+          const shade = Math.max(0.55, Math.min(1.25, srcLum / baseLum));
+          dst[i]   = Math.min(255, tr * shade);
+          dst[i+1] = Math.min(255, tg * shade);
+          dst[i+2] = Math.min(255, tb * shade);
+          dst[i+3] = a;
+        } else {
+          dst[i] = r; dst[i+1] = g; dst[i+2] = b; dst[i+3] = a;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+    }
+
+    function loadImageOntoCanvas(img) {
+      const maxDim = 900;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      emptyEl.classList.add('hidden');
+      recolorCanvas();
+    }
+
+    function handleFileUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => loadImageOntoCanvas(img);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('photo-upload').addEventListener('change', handleFileUpload);
+    document.getElementById('photo-upload-replace').addEventListener('change', handleFileUpload);
+
+    tolSlider.addEventListener('input', () => {
+      tolVal.textContent = tolSlider.value;
+      recolorCanvas();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      layers.forEach(l => l.target = null);
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+          // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: 'photos/custom/custom-dog.webp',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      const nextImg = new Image();
+      nextImg.onload = () => loadImageOntoCanvas(nextImg);
+      nextImg.src = d.src + '?v=' + Date.now();
+
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+      recolorCanvas();
+    });
+
+    const eyedropBtn = document.getElementById('eyedrop-btn');
+    const eyedropHint = document.getElementById('eyedrop-hint');
+    eyedropBtn.addEventListener('click', () => {
+      pickingMode = !pickingMode;
+      eyedropHint.classList.toggle('hidden', !pickingMode);
+      eyedropBtn.classList.toggle('bg-[#163a2a]', pickingMode);
+      eyedropBtn.classList.toggle('text-[#f6f3ec]', pickingMode);
+    });
+
+    canvas.addEventListener('click', e => {
+      if (!pickingMode || !originalImageData) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor((e.clientX - rect.left) * (canvas.width / rect.width));
+      const y = Math.floor((e.clientY - rect.top) * (canvas.height / rect.height));
+      const idx = (y * canvas.width + x) * 4;
+      const d = originalImageData.data;
+      layers[activeLayer].sourceRgb = [d[idx], d[idx+1], d[idx+2]];
+      pickingMode = false;
+      eyedropHint.classList.add('hidden');
+      eyedropBtn.classList.remove('bg-[#163a2a]', 'text-[#f6f3ec]');
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+          // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+renderLayerButtons();
+      recolorCanvas();
+    });
+
+    // Optional: auto-load a default sample if you upload photos/custom-bear.jpg later
+    const defaultImg = new Image();
+    defaultImg.onload = () => loadImageOntoCanvas(defaultImg);
+    defaultImg.src = 'photos/custom/custom-dog.webp';
+
+    document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+          // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+const DESIGNS = {
+      dog: {
+        name: 'Golden Retriever',
+        src: 'photos/custom/custom-dog.webp',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [70, 145, 220],  target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [65, 165, 85],   target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [235, 195, 55],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [215, 75, 65],   target: null }
+        ]
+      },
+      bison: {
+        name: 'Colorado Bison',
+        src: 'photos/custom/custom-bison.jpg',
+        layers: [
+          { id: 0, label: 'Layer 1', sourceRgb: [195, 200, 198], target: null },
+          { id: 1, label: 'Layer 2', sourceRgb: [176, 158, 130], target: null },
+          { id: 2, label: 'Layer 3', sourceRgb: [248, 202, 24],  target: null },
+          { id: 3, label: 'Layer 4', sourceRgb: [214, 70, 82],   target: null }
+        ]
+      }
+    };
+    let activeDesignKey = 'dog';
+
+    function switchDesign(key) {
+      if (!DESIGNS[key]) return;
+      activeDesignKey = key;
+      const d = DESIGNS[key];
+
+      document.querySelectorAll('.design-btn').forEach(btn => {
+        const isActive = btn.dataset.design === key;
+        btn.className = isActive
+          ? 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-pine text-[#f6f3ec] border-[#163a2a]'
+          : 'design-btn px-3.5 py-1.5 rounded text-sm font-medium border transition bg-[#fbf9f4] text-[#2f4538] border-[#c8c0ae] hover:border-[#163a2a]';
+      });
+
+      layers.length = 0;
+      d.layers.forEach(l => layers.push({ ...l, target: null }));
+
+      const nextImg = new Image();
+      nextImg.onload = () => loadImageOntoCanvas(nextImg);
+      nextImg.src = d.src + '?v=' + Date.now();
+
+          const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+      if (typeof renderSummary === 'function') renderSummary();
+    }
+
+    document.querySelectorAll('.design-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchDesign(btn.dataset.design));
+    });
+
+        const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn && !addCustomBtn.dataset.bound) {
+      addCustomBtn.dataset.bound = '1';
+      addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ');
+        c.push({
+          title: 'Custom Colored ' + DESIGNS[activeDesignKey].name + ' (' + colorNotes + ')',
+          src: DESIGNS[activeDesignKey].src,
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        const origText = addCustomBtn.innerHTML;
+        addCustomBtn.innerHTML = 'Added to Cart! &#10003;';
+        const vcLink = document.getElementById('view-cart-link');
+        if (vcLink) vcLink.classList.remove('hidden');
+        setTimeout(() => { addCustomBtn.innerHTML = origText; }, 4000);
+      });
+    }
+
+    renderLayerButtons();
+    renderSwatches();
+  </script>
+  <script src="cart.js"></script>
+</body>
+</html>
