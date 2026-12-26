@@ -161,11 +161,11 @@
     ];
 
     const layers = [
-      { id: 0, label: 'Layer 1 (Cream/White)', sourceRgb: [230, 228, 224], target: null },
-      { id: 1, label: 'Layer 2 (Tan/Kraft)',   sourceRgb: [216, 189, 152], target: null },
-      { id: 2, label: 'Layer 3 (Yellow)',      sourceRgb: [250, 230, 50],  target: null },
-      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [244, 96, 86],   target: null },
-      { id: 4, label: 'Layer 5 (Frame/Lines)', sourceRgb: [55, 54, 52],    target: null }
+      { id: 0, label: 'Layer 1 (Sky Blue)',    sourceRgb: [108, 178, 206], target: null },
+      { id: 1, label: 'Layer 2 (Grass Green)', sourceRgb: [46, 158, 114],  target: null },
+      { id: 2, label: 'Layer 3 (Yellow/Dog)',  sourceRgb: [242, 198, 46],  target: null },
+      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [214, 82, 74],   target: null },
+      { id: 4, label: 'Layer 5 (Frame/Lines)', sourceRgb: [28, 30, 30],    target: null }
     ];
 
     let activeLayer = 0;
@@ -356,7 +356,7 @@
     // Optional: auto-load a default sample if you upload photos/custom-bear.jpg later
     const defaultImg = new Image();
     defaultImg.onload = () => loadImageOntoCanvas(defaultImg);
-    defaultImg.src = 'photos/custom/custom-bison.webp';
+    defaultImg.src = 'photos/custom/custom-dog.webp';
 
     renderLayerButtons();
     renderSwatches();
