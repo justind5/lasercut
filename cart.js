@@ -45,7 +45,17 @@
             <span>Subtotal</span>
             <span id="cart-subtotal">$0.00</span>
           </div>
-          <p class="text-xs text-[#5b6d62]">Free Parker, CO pickup or calculated shipping at checkout.</p>
+          <div class="flex items-center gap-4 text-xs text-[#2f4538]">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="cart-fulfillment" value="shipping" checked class="accent-[#163a2a]">
+              <span>Shipping</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="cart-fulfillment" value="pickup" class="accent-[#163a2a]">
+              <span>Free Parker, CO Pickup</span>
+            </label>
+          </div>
+          <p id="cart-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded p-2"></p>
           <button type="button" id="cart-checkout-btn" onclick="proceedToCheckout()"
                   class="w-full bg-[#163a2a] hover:bg-[#1f4f3a] text-[#f6f3ec] font-medium py-2.5 px-4 rounded transition">
             Checkout with Square
@@ -161,14 +171,45 @@
     renderCart();
   }
 
-  function proceedToCheckout() {
+  async function checkoutWithSquare() {
     const items = getCart();
     if (!items.length) return;
-    if (typeof window.startSquareCheckout === 'function') {
-      window.startSquareCheckout(items);
-    } else {
-      window.location.href = 'index.html?openCart=1';
+    const btn = document.getElementById('cart-checkout-btn');
+    const errEl = document.getElementById('cart-error');
+    const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || 'shipping';
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Redirecting to Square\u2026';
     }
+    if (errEl) errEl.classList.add('hidden');
+
+    try {
+      const res = await fetch('checkout.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items, fulfillment })
+      });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        window.location.href = data.url;
+      } else {
+        throw new Error(data.error || 'Could not start Square checkout. Please try again or email info@coloradoartwork.com.');
+      }
+    } catch (err) {
+      if (errEl) {
+        errEl.textContent = err.message || 'Could not start Square checkout. Please try again.';
+        errEl.classList.remove('hidden');
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Checkout with Square';
+      }
+    }
+  }
+
+  function proceedToCheckout() {
+    return checkoutWithSquare();
   }
 
   window.getCart = getCart;
@@ -180,6 +221,7 @@
   window.updateCartQty = updateCartQty;
   window.removeCartItem = removeCartItem;
   window.clearCart = clearCart;
+  window.checkoutWithSquare = checkoutWithSquare;
   window.proceedToCheckout = proceedToCheckout;
 
   document.addEventListener('DOMContentLoaded', () => {
