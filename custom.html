@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.95 Colorado Artwork</title>
+  <title>v.96 Colorado Artwork</title>
   <meta name="description" content="Preview custom 5-layer cardstock color combinations on real photographs of handcrafted Colorado Artwork pieces using the 25 Astrobrights Spectrum colors." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -50,7 +50,7 @@
       </p>
       <nav class="flex items-center gap-3 sm:gap-4 text-sm font-medium shrink-0">
         <a href="index.html" class="text-[#d8e3db] hover:text-[#d8c79d] text-xs sm:text-sm font-medium transition whitespace-nowrap">Gallery</a>
-        <button type="button" onclick="window.location.href='index.html?openCart=1'"
+        <button type="button" onclick="openCart()"
                 class="relative border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-3 sm:px-4 py-1.5 rounded text-xs sm:text-sm transition whitespace-nowrap inline-flex items-center gap-1.5 min-h-[36px]">
           <span>Cart</span>
           <span id="cart-badge" class="hidden bg-[#d8c79d] text-[#163a2a] font-semibold text-[11px] px-1.5 py-0.5 rounded-full leading-none">0</span>
@@ -154,7 +154,7 @@
           <p id="custom-color-warning" class="hidden mt-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2 text-center">
             Please pick at least one custom color before adding to cart.
           </p>
-          <a id="view-cart-link" href="index.html?openCart=1"
+          <a id="view-cart-link" href="#" onclick="openCart(); return false;"
              class="hidden mt-2 block w-full text-center border border-[#163a2a] text-pine hover:bg-[#ebe6da] font-medium py-2 px-4 rounded text-sm transition">
             View Cart &amp; Checkout &rarr;
           </a>
@@ -1003,5 +1003,6 @@ const DESIGNS = {
     renderLayerButtons();
     renderSwatches();
   </script>
+  <script src="cart.js"></script>
 </body>
 </html>
