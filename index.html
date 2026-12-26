@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.92 Colorado Artwork</title>
+  <title>v.93 Colorado Artwork</title>
   <meta name="description" content="Handcrafted 8x10&quot; 5-layer stained-glass-style cardstock art precision laser-cut in Parker, Colorado. $25 unframed or $35 with picture frame. Free local pickup or $15 shipping (free over $75)." />
   <link rel="canonical" href="https://coloradoartwork.com/" />
 
@@ -249,6 +249,10 @@
           <div class="flex justify-between font-semibold text-base text-pine pt-1 border-t border-[#ece6d9]">
             <span>Total</span><span id="cart-total">$0</span>
           </div>
+        <button type="button" id="empty-cart-btn" onclick="clearCart()"
+                class="w-full text-xs text-[#5b6d62] hover:text-red-700 underline py-1 transition">
+          Empty Cart
+        </button>
         </div>
 
         <p id="cart-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded p-2"></p>
@@ -443,6 +447,13 @@
       if (lbVc) lbVc.classList.remove('hidden');
     }
 
+        function clearCart() {
+      cart = [];
+      try { localStorage.setItem('coart_cart', '[]'); } catch (e) {}
+      if (typeof saveCart === 'function') saveCart();
+      if (typeof updateCartBadge === 'function') updateCartBadge();
+      if (typeof renderCart === 'function') renderCart();
+    }
     function openCart() {
       renderCart();
       const drawer = document.getElementById('cart-drawer');
@@ -469,7 +480,7 @@
       errEl.classList.add('hidden');
 
       if (cart.length === 0) {
-        container.innerHTML = '<p class="text-center text-sm text-[#5b6d62] py-10">Your cart is empty.</p>';
+        container.innerHTML = '<div class="text-center py-10 space-y-3"><p class="text-sm text-[#5b6d62]">Your cart is empty.</p><button type="button" onclick="closeCart()" class="text-xs font-medium text-pine underline hover:text-[#1f4f3a]">Continue Browsing</button></div>';
         checkoutBtn.disabled = true;
         banner.textContent = 'Free shipping on orders $75+ (or Free Local Pickup in Parker, CO)';
         document.getElementById('cart-subtotal').textContent = '$0';
