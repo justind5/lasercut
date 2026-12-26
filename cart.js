@@ -83,7 +83,7 @@
         checkoutBtn.disabled = true;
         checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
       }
-      if (emptyBtn) emptyBtn.classList.add('hidden');
+      if (emptyBtn) emptyBtn.classList.remove('hidden');
       return;
     }
 
