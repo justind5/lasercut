@@ -61,7 +61,7 @@
       <span class="inline-block text-[11px] uppercase tracking-[0.2em] font-semibold text-[#163a2a] bg-[#ebe6da] px-3 py-1 rounded-full mb-2">Interactive Prototype</span>
       <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-pine">Custom Layer Color Preview</h1>
       <p class="mt-2 text-sm text-[#4a5d52]">
-        Preview how real cut cardstock shifts across the 25 Astrobrights Spectrum colors. Layer 5 stays locked in <strong>Eclipse Black (#373634)</strong>.
+        Preview how real cut cardstock shifts across the 25 Astrobrights Spectrum colors. Layer 5 stays locked in <strong>Eclipse Black</strong>.
       </p>
     </div>
 
@@ -107,9 +107,7 @@
               Sample Layer Color from Photo
             </button>
           </div>
-          <p id="eyedrop-hint" class="hidden text-xs text-[#163a2a] bg-[#ebe6da] border border-[#d8c79d] rounded px-3 py-2 mb-3">
-            Click directly on the selected layer's cardstock in the photo to lock its base color.
-          </p>
+          
 
           <div id="layer-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           <div class="mt-2.5 flex items-center justify-between border border-[#dfd8c8] bg-[#ebe6da]/60 rounded-lg px-3.5 py-2.5 text-xs">
@@ -135,6 +133,10 @@
         <div class="bg-[#ebe6da] border border-[#d7d0bf] rounded-xl p-4 text-xs text-[#2f4538]">
           <p class="font-semibold text-pine mb-1">Your Custom Palette Summary</p>
           <ul id="palette-summary" class="space-y-1"></ul>
+          <button type="button" id="add-custom-cart-btn"
+                  class="mt-4 w-full text-center bg-pine text-[#f6f3ec] hover:bg-[#1f4f3a] font-medium py-2.5 px-4 rounded transition">
+            Add Custom Piece to Cart &mdash; $35
+          </button>
         </div>
       </div>
     </div>
@@ -142,7 +144,7 @@
 
   <footer class="relative bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm mt-8">
     <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com</p>
-    <div class="mt-2 text-right"><span id="custom-version" class="text-[11px] font-mono text-white/40">v0.77</span></div>
+    <div class="mt-2 text-right"><span id="custom-version" class="text-[11px] font-mono text-white/40">v0.78</span></div>
   </footer>
 
   <script>
@@ -176,10 +178,10 @@
     ];
 
     const layers = [
-      { id: 0, label: 'Layer 1 (Sky Blue)',    sourceRgb: [108, 178, 206], target: null },
-      { id: 1, label: 'Layer 2 (Grass Green)', sourceRgb: [46, 158, 114],  target: null },
-      { id: 2, label: 'Layer 3 (Yellow/Dog)',  sourceRgb: [242, 198, 46],  target: null },
-      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [214, 82, 74],   target: null }
+      { id: 0, label: 'Layer 1',    sourceRgb: [108, 178, 206], target: null },
+      { id: 1, label: 'Layer 2', sourceRgb: [46, 158, 114],  target: null },
+      { id: 2, label: 'Layer 3',  sourceRgb: [242, 198, 46],  target: null },
+      { id: 3, label: 'Layer 4',   sourceRgb: [214, 82, 74],   target: null }
     ];
 
     let activeLayer = 0;
@@ -220,7 +222,7 @@
                   }">
             <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style="background:${swatchHex}"></span>
             <span class="min-w-0">
-              <span class="block font-semibold truncate">${l.label}</span>
+              <span class="block font-semibold truncate">Layer ${l.id + 1}</span>
               <span class="block text-[10px] opacity-80 truncate">${sub}</span>
             </span>
           </button>`;
@@ -247,8 +249,8 @@
     function renderSummary() {
       const list = document.getElementById('palette-summary');
       list.innerHTML = layers.map(l => {
-        const name = l.target ? `${l.target.name} (${l.target.hex})` : 'Original photo color';
-        return `<li><strong>${l.label}:</strong> ${name}</li>`;
+        const name = l.target ? `${l.target.name}` : 'Original photo color';
+        return `<li><strong>Layer ${l.id + 1}:</strong> ${name}</li>`;
       }).join('');
     }
 
@@ -289,7 +291,7 @@
       addCustomBtn.addEventListener('click', () => {
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
           title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
           src: 'photos/custom/custom-dog.webp',
@@ -347,7 +349,7 @@
       addCustomBtn.addEventListener('click', () => {
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
           title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
           src: 'photos/custom/custom-dog.webp',
@@ -473,7 +475,7 @@
       addCustomBtn.addEventListener('click', () => {
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
           title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
           src: 'photos/custom/custom-dog.webp',
@@ -548,7 +550,7 @@
       addCustomBtn.addEventListener('click', () => {
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
           title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
           src: 'photos/custom/custom-dog.webp',
@@ -607,7 +609,7 @@
       addCustomBtn.addEventListener('click', () => {
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
-        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
         c.push({
           title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
           src: 'photos/custom/custom-dog.webp',
