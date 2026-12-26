@@ -151,7 +151,7 @@
 
   <!-- Footer -->
   <footer class="relative bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm">
-    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com<span id="site-version" class="absolute bottom-2 right-3 text-[10px] opacity-50">v0.75</span></p>
+    <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com<span id="site-version" class="absolute bottom-2 right-3 text-[10px] opacity-50">v0.76</span></p>
     <p class="mt-1">
       <a href="mailto:info@coloradoartwork.com?subject=Layered%20Paper%20Art%20Inquiry" class="underline hover:text-[#f6f3ec]">
         info@coloradoartwork.com
@@ -427,7 +427,10 @@
       } else {
         cart.push({ title: currentItem.title, src: currentItem.src, framed, qty: 1 });
       }
-      saveCart();
+      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
+      openCart();
+    }
+    saveCart();
       closeLightbox();
       openCart();
     }
@@ -443,7 +446,10 @@
     function updateQty(index, delta) {
       cart[index].qty += delta;
       if (cart[index].qty <= 0) cart.splice(index, 1);
-      saveCart();
+      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
+      openCart();
+    }
+    saveCart();
       renderCart();
     }
 
@@ -467,7 +473,7 @@
       checkoutBtn.disabled = false;
       let subtotal = 0;
       container.innerHTML = cart.map((item, idx) => {
-        const unit = item.framed ? 35 : 25;
+        const unit = item.price || (item.framed ? 35 : 25);
         subtotal += unit * item.qty;
         const safeSrc = escapeHtml(item.src);
         const safeTitle = escapeHtml(item.title);
@@ -540,6 +546,9 @@
       }
     }
 
+    if (new URLSearchParams(window.location.search).get('openCart') === '1') {
+      openCart();
+    }
     saveCart();
 
     function dismissOrderBanner() {
@@ -549,7 +558,10 @@
 
     if (new URLSearchParams(window.location.search).get('order') === 'thanks') {
       cart = [];
-      saveCart();
+      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
+      openCart();
+    }
+    saveCart();
       const b = document.getElementById('order-thanks-banner');
       if (b) b.classList.remove('hidden');
       if (window.history && window.history.replaceState) {

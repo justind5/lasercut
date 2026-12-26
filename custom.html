@@ -46,6 +46,12 @@
       <nav class="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm font-medium shrink-0">
         <a href="index.html" class="text-[#d8e3db] hover:text-[#f6f3ec] transition whitespace-nowrap">Gallery</a>
         <a href="custom.html" class="text-[#d8c79d] font-semibold border-b border-[#d8c79d] pb-0.5 whitespace-nowrap">Custom</a>
+        <a href="index.html?openCart=1"
+           class="relative border border-[#f6f3ec]/60 hover:bg-[#f6f3ec] hover:text-[#163a2a] px-3 sm:px-4 py-1.5 rounded text-xs sm:text-sm transition whitespace-nowrap inline-flex items-center gap-1.5 min-h-[36px]">
+          <span>Cart</span>
+          <span id="cart-badge" class="hidden bg-[#d8c79d] text-[#163a2a] font-semibold text-[11px] px-1.5 py-0.5 rounded-full leading-none">0</span>
+        </a>
+
       </nav>
     </div>
   </header>
@@ -55,7 +61,7 @@
       <span class="inline-block text-[11px] uppercase tracking-[0.2em] font-semibold text-[#163a2a] bg-[#ebe6da] px-3 py-1 rounded-full mb-2">Interactive Prototype</span>
       <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-pine">Custom Layer Color Preview</h1>
       <p class="mt-2 text-sm text-[#4a5d52]">
-        Preview how real cut cardstock shifts across the 25 Astrobrights Spectrum colors. All 5 layers can be previewed across the 25 Astrobrights Spectrum colors.
+        Preview how real cut cardstock shifts across the 25 Astrobrights Spectrum colors. Layer 5 stays locked in <strong>Eclipse Black (#373634)</strong>.
       </p>
     </div>
 
@@ -106,6 +112,13 @@
           </p>
 
           <div id="layer-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div class="mt-2.5 flex items-center justify-between border border-[#dfd8c8] bg-[#ebe6da]/60 rounded-lg px-3.5 py-2.5 text-xs">
+            <span class="flex items-center gap-2.5 font-medium text-[#2f4538]">
+              <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style="background:#373634"></span>
+              Layer 5 &mdash; Frame &amp; Lead Lines
+            </span>
+            <span class="text-[#5b6d62]">Eclipse Black (Locked)</span>
+          </div>
 
           
         </div>
@@ -129,7 +142,7 @@
 
   <footer class="relative bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm mt-8">
     <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com</p>
-    <div class="mt-2 text-right"><span id="custom-version" class="text-[11px] font-mono text-white/40">v0.75</span></div>
+    <div class="mt-2 text-right"><span id="custom-version" class="text-[11px] font-mono text-white/40">v0.76</span></div>
   </footer>
 
   <script>
@@ -157,7 +170,7 @@
       { name: 'Vulcan Green', hex: '#006A4E' },
       { name: 'Venus Violet', hex: '#7A52C7' },
       { name: 'Galactic Gold', hex: '#D4A017' },
-      { name: 'Stardust White', hex: '#F4F3EF' },
+      ,
       { name: 'Groovy Gray', hex: '#9EA2A2' },
       { name: 'Eclipse Black', hex: '#373634' }
     ];
@@ -166,8 +179,7 @@
       { id: 0, label: 'Layer 1 (Sky Blue)',    sourceRgb: [108, 178, 206], target: null },
       { id: 1, label: 'Layer 2 (Grass Green)', sourceRgb: [46, 158, 114],  target: null },
       { id: 2, label: 'Layer 3 (Yellow/Dog)',  sourceRgb: [242, 198, 46],  target: null },
-      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [214, 82, 74],   target: null },
-      { id: 4, label: 'Layer 5 (Frame/Lines)', sourceRgb: [28, 30, 30],    target: null }
+      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [214, 82, 74],   target: null }
     ];
 
     let activeLayer = 0;
@@ -248,7 +260,7 @@
         { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
         { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
         { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
-        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+          // Layer 5 (Frame/Lines)
       ];
       layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
       const ts = document.getElementById('tolerance-slider');
@@ -259,6 +271,38 @@
       if (typeof renderSummary === 'function') renderSummary();
       recolorCanvas();
     });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+
+    const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn) {
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
+          src: 'photos/custom/custom-dog.webp',
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
       renderSwatches();
@@ -274,7 +318,7 @@
         { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
         { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
         { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
-        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+          // Layer 5 (Frame/Lines)
       ];
       layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
       const ts = document.getElementById('tolerance-slider');
@@ -285,6 +329,38 @@
       if (typeof renderSummary === 'function') renderSummary();
       recolorCanvas();
     });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+
+    const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn) {
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
+          src: 'photos/custom/custom-dog.webp',
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
       renderSwatches();
@@ -368,7 +444,7 @@
         { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
         { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
         { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
-        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+          // Layer 5 (Frame/Lines)
       ];
       layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
       const ts = document.getElementById('tolerance-slider');
@@ -379,6 +455,38 @@
       if (typeof renderSummary === 'function') renderSummary();
       recolorCanvas();
     });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+
+    const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn) {
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
+          src: 'photos/custom/custom-dog.webp',
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
       renderSwatches();
@@ -411,7 +519,7 @@
         { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
         { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
         { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
-        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+          // Layer 5 (Frame/Lines)
       ];
       layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
       const ts = document.getElementById('tolerance-slider');
@@ -422,6 +530,38 @@
       if (typeof renderSummary === 'function') renderSummary();
       recolorCanvas();
     });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+
+    const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn) {
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
+          src: 'photos/custom/custom-dog.webp',
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
       recolorCanvas();
@@ -438,7 +578,7 @@
         { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
         { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
         { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
-        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+          // Layer 5 (Frame/Lines)
       ];
       layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
       const ts = document.getElementById('tolerance-slider');
@@ -449,6 +589,38 @@
       if (typeof renderSummary === 'function') renderSummary();
       recolorCanvas();
     });
+
+    function updateCartBadge() {
+      let c = [];
+      try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+      const count = c.reduce((sum, i) => sum + (i.qty || 1), 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) {
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+    updateCartBadge();
+
+    const addCustomBtn = document.getElementById('add-custom-cart-btn');
+    if (addCustomBtn) {
+      addCustomBtn.addEventListener('click', () => {
+        let c = [];
+        try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
+        const colorNotes = layers.map(l => `${l.label}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
+        c.push({
+          title: 'Custom Colored Golden Retriever (' + colorNotes + ')',
+          src: 'photos/custom/custom-dog.webp',
+          framed: false,
+          custom: true,
+          price: 35,
+          qty: 1
+        });
+        try { localStorage.setItem('coart_cart', JSON.stringify(c)); } catch (e) {}
+        updateCartBadge();
+        window.location.href = 'index.html?openCart=1';
+      });
+    }
 
     renderLayerButtons();
     renderSwatches();
