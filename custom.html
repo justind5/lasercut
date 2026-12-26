@@ -82,9 +82,10 @@
           <div class="flex items-center gap-3">
             <label class="inline-flex items-center gap-1.5">
               <span>Tolerance</span>
-              <input id="tolerance-slider" type="range" min="15" max="90" value="42" class="w-24 accent-[#163a2a]" />
-              <span id="tolerance-val" class="w-6 text-right font-mono">42</span>
+              <input id="tolerance-slider" type="range" min="10" max="120" value="90" class="w-24 accent-[#163a2a]" />
+              <span id="tolerance-val" class="w-6 text-right font-mono">90</span>
             </label>
+            <button type="button" id="high-contrast-btn" class="border border-[#c8c0ae] hover:bg-[#ebe6da] px-2.5 py-1 rounded text-pine font-medium">Test High Contrast</button>
             <button type="button" id="reset-btn" class="border border-[#c8c0ae] hover:bg-[#ebe6da] px-2.5 py-1 rounded text-pine font-medium">Reset to Original</button>
           </div>
         </div>
@@ -128,6 +129,7 @@
 
   <footer class="relative bg-pine text-[#c7d4cb] py-6 px-4 text-center text-xs sm:text-sm mt-8">
     <p>&copy; 2026 Colorado Artwork &bull; Handcrafted in Parker, CO &bull; coloradoartwork.com</p>
+    <div class="mt-2 text-right"><span id="custom-version" class="text-[11px] font-mono text-white/40">v2.1</span></div>
   </footer>
 
   <script>
@@ -240,7 +242,25 @@
 
     function selectLayer(id) {
       activeLayer = id;
-      renderLayerButtons();
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    renderLayerButtons();
       renderSwatches();
     }
 
@@ -248,7 +268,25 @@
       const color = ASTRO_COLORS.find(c => c.name === colorName);
       if (!color) return;
       layers[activeLayer].target = color;
-      renderLayerButtons();
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    renderLayerButtons();
       renderSwatches();
       recolorCanvas();
     }
@@ -324,7 +362,25 @@
 
     document.getElementById('reset-btn').addEventListener('click', () => {
       layers.forEach(l => l.target = null);
-      renderLayerButtons();
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    renderLayerButtons();
       renderSwatches();
       recolorCanvas();
     });
@@ -349,7 +405,25 @@
       pickingMode = false;
       eyedropHint.classList.add('hidden');
       eyedropBtn.classList.remove('bg-[#163a2a]', 'text-[#f6f3ec]');
-      renderLayerButtons();
+      document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
+    renderLayerButtons();
       recolorCanvas();
     });
 
@@ -358,10 +432,26 @@
     defaultImg.onload = () => loadImageOntoCanvas(defaultImg);
     defaultImg.src = 'photos/custom/custom-dog.webp';
 
+    document.getElementById('high-contrast-btn').addEventListener('click', () => {
+      const testColors = [
+        { name: 'Rocket Red',       rgb: [227, 28, 35],  hex: '#E31C23' }, // Layer 1 (Sky)
+        { name: 'Planetary Purple', rgb: [91, 15, 139],  hex: '#5B0F8B' }, // Layer 2 (Grass)
+        { name: 'Blast-Off Blue',   rgb: [0, 149, 200],  hex: '#0095C8' }, // Layer 3 (Dog/Sun)
+        { name: 'Gamma Green',      rgb: [100, 167, 11], hex: '#64A70B' }, // Layer 4 (Flowers/Tongue)
+        { name: 'Stardust White',   rgb: [248, 248, 248],hex: '#F8F8F8' }  // Layer 5 (Frame/Lines)
+      ];
+      layers.forEach((l, i) => { if (testColors[i]) l.target = testColors[i]; });
+      const ts = document.getElementById('tolerance-slider');
+      const tv = document.getElementById('tolerance-val');
+      if (ts) ts.value = 90;
+      if (tv) tv.textContent = '90';
+      if (typeof renderLayerButtons === 'function') renderLayerButtons();
+      if (typeof renderSummary === 'function') renderSummary();
+      recolorCanvas();
+    });
+
     renderLayerButtons();
     renderSwatches();
   </script>
-
-  <div class="max-w-6xl mx-auto px-4 pb-6 text-right"><span id="custom-version" class="text-[11px] font-mono text-[#8b948e]">v2.1</span></div>
 </body>
 </html>
