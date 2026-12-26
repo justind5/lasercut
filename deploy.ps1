@@ -12,13 +12,8 @@ foreach ($file in @("index.html", "custom.html")) {
   $path = Join-Path (Get-Location) $file
   if (-not (Test-Path $path)) { continue }
   $html = [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
-
-  if ($html -match '<title>.*?Colorado Artwork.*?</title>') {
-    $html = $html -replace '(<title>.*?)(?:v\.?\d+\s+)?(Colorado Artwork.*?</title>)', "`${1}$verTag `${2}"
-    [System.IO.File]::WriteAllText($path, $html, $utf8NoBom)
-  } else {
-    Write-Warning "Could not find <title> containing 'Colorado Artwork' in $file"
-  }
+  $html = $html -replace '<title>.*?</title>', "<title>$verTag Colorado Artwork</title>"
+  [System.IO.File]::WriteAllText($path, $html, $utf8NoBom)
 }
 
 git add -A
