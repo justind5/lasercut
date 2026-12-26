@@ -167,10 +167,10 @@
     ];
 
     const layers = [
-      { id: 0, label: 'Layer 1 (Back)', sourceRgb: [168, 216, 234], target: null },
-      { id: 1, label: 'Layer 2',        sourceRgb: [100, 167, 11],  target: null },
-      { id: 2, label: 'Layer 3',        sourceRgb: [255, 199, 44],  target: null },
-      { id: 3, label: 'Layer 4 (Front)',sourceRgb: [255, 88, 0],    target: null }
+      { id: 0, label: 'Layer 1 (Cream/White)', sourceRgb: [230, 228, 224], target: null },
+      { id: 1, label: 'Layer 2 (Tan/Kraft)',   sourceRgb: [216, 189, 152], target: null },
+      { id: 2, label: 'Layer 3 (Yellow)',      sourceRgb: [250, 230, 50],  target: null },
+      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [244, 96, 86],   target: null }
     ];
 
     let activeLayer = 0;
@@ -361,7 +361,7 @@
     // Optional: auto-load a default sample if you upload photos/custom-bear.jpg later
     const defaultImg = new Image();
     defaultImg.onload = () => loadImageOntoCanvas(defaultImg);
-    defaultImg.src = 'photos/custom-bear.jpg';
+    defaultImg.src = 'photos/custom/custom-bison.webp';
 
     renderLayerButtons();
     renderSwatches();
