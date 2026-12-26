@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v.88 Colorado Artwork</title>
+  <title>v.89 Colorado Artwork</title>
   <meta name="description" content="Preview custom 5-layer cardstock color combinations on real photographs of handcrafted Colorado Artwork pieces using the 25 Astrobrights Spectrum colors." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M 51 16 A 24 24 0 1 0 51 48' fill='none' stroke='%23BF0A30' stroke-width='14' stroke-linecap='butt'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD700'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -151,6 +151,9 @@
                   class="mt-4 w-full text-center bg-pine text-[#f6f3ec] hover:bg-[#1f4f3a] font-medium py-2.5 px-4 rounded transition">
             Add Custom Piece to Cart &mdash; $35
           </button>
+          <p id="custom-color-warning" class="hidden mt-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2 text-center">
+            Please pick at least one custom color before adding to cart.
+          </p>
           <a id="view-cart-link" href="index.html?openCart=1"
              class="hidden mt-2 block w-full text-center border border-[#163a2a] text-pine hover:bg-[#ebe6da] font-medium py-2 px-4 rounded text-sm transition">
             View Cart &amp; Checkout &rarr;
@@ -354,6 +357,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
@@ -388,6 +397,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
@@ -493,6 +508,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
@@ -527,6 +548,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
@@ -700,6 +727,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
@@ -734,6 +767,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
@@ -894,6 +933,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
@@ -928,6 +973,12 @@ const DESIGNS = {
     if (addCustomBtn && !addCustomBtn.dataset.bound) {
       addCustomBtn.dataset.bound = '1';
       addCustomBtn.addEventListener('click', () => {
+        const warnEl = document.getElementById('custom-color-warning');
+        if (layers.every(l => !l.target)) {
+          if (warnEl) warnEl.classList.remove('hidden');
+          return;
+        }
+        if (warnEl) warnEl.classList.add('hidden');
         let c = [];
         try { c = JSON.parse(localStorage.getItem('coart_cart') || '[]'); } catch (e) { c = []; }
         const colorNotes = layers.map(l => `Layer ${l.id + 1}: ${l.target ? l.target.name : 'Original'}`).join(' | ') + ' | Layer 5: Eclipse Black';
