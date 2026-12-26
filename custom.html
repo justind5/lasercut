@@ -55,7 +55,7 @@
       <span class="inline-block text-[11px] uppercase tracking-[0.2em] font-semibold text-[#163a2a] bg-[#ebe6da] px-3 py-1 rounded-full mb-2">Interactive Prototype</span>
       <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-pine">Custom Layer Color Preview</h1>
       <p class="mt-2 text-sm text-[#4a5d52]">
-        Preview how real cut cardstock shifts across the 25 Astrobrights Spectrum colors. Layer 5 stays locked in <strong>Eclipse Black (#373634)</strong>.
+        Preview how real cut cardstock shifts across the 25 Astrobrights Spectrum colors. All 5 layers can be previewed across the 25 Astrobrights Spectrum colors.
       </p>
     </div>
 
@@ -85,7 +85,7 @@
               <input id="tolerance-slider" type="range" min="15" max="90" value="42" class="w-24 accent-[#163a2a]" />
               <span id="tolerance-val" class="w-6 text-right font-mono">42</span>
             </label>
-            <button type="button" id="reset-btn" class="border border-[#c8c0ae] hover:bg-[#ebe6da] px-2.5 py-1 rounded text-pine font-medium">Reset Colors</button>
+            <button type="button" id="reset-btn" class="border border-[#c8c0ae] hover:bg-[#ebe6da] px-2.5 py-1 rounded text-pine font-medium">Reset to Original</button>
           </div>
         </div>
       </div>
@@ -106,13 +106,7 @@
 
           <div id="layer-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
-          <div class="mt-2.5 flex items-center justify-between border border-[#dfd8c8] bg-[#ebe6da]/60 rounded-lg px-3.5 py-2.5 text-xs">
-            <span class="flex items-center gap-2.5 font-medium text-[#2f4538]">
-              <span class="w-5 h-5 rounded-full border border-black/20 shrink-0" style="background:#373634"></span>
-              Layer 5 &mdash; Frame &amp; Lead Lines
-            </span>
-            <span class="text-[#5b6d62]">Eclipse Black (Locked)</span>
-          </div>
+          
         </div>
 
         <div class="bg-[#fbf9f4] border border-[#dfd8c8] rounded-xl p-5 shadow-sm">
@@ -170,7 +164,8 @@
       { id: 0, label: 'Layer 1 (Cream/White)', sourceRgb: [230, 228, 224], target: null },
       { id: 1, label: 'Layer 2 (Tan/Kraft)',   sourceRgb: [216, 189, 152], target: null },
       { id: 2, label: 'Layer 3 (Yellow)',      sourceRgb: [250, 230, 50],  target: null },
-      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [244, 96, 86],   target: null }
+      { id: 3, label: 'Layer 4 (Coral/Red)',   sourceRgb: [244, 96, 86],   target: null },
+      { id: 4, label: 'Layer 5 (Frame/Lines)', sourceRgb: [55, 54, 52],    target: null }
     ];
 
     let activeLayer = 0;
@@ -240,7 +235,7 @@
       list.innerHTML = layers.map(l => {
         const name = l.target ? `${l.target.name} (${l.target.hex})` : 'Original photo color';
         return `<li><strong>${l.label}:</strong> ${name}</li>`;
-      }).join('') + '<li><strong>Layer 5 (Frame):</strong> Eclipse Black (#373634)</li>';
+      }).join('');
     }
 
     function selectLayer(id) {
