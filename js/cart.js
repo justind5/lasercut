@@ -347,15 +347,17 @@
         return;
       }
 
-      if (!data || data.preview) {
-        showPreviewCheckout("This live preview cannot complete Square checkout because checkout.php is not running here. On the Hostinger site, Checkout with Square will post this cart to checkout.php as usual. Your cart is saved in this browser.");
-        return;
+      if (!data || !data.url) {
+        throw new Error((data && data.error) || "Could not start Square checkout. Please try again or email info@coloradoartwork.com.");
       }
 
       throw new Error(data.error || "Could not start Square checkout. Please try again or email info@coloradoartwork.com.");
     } catch (err) {
       if (err && err.name === "TypeError") {
-        showPreviewCheckout("This live preview cannot complete Square checkout because checkout.php is not running here. On the Hostinger site, Checkout with Square will post this cart to checkout.php as usual. Your cart is saved in this browser.");
+        if (errEl) {
+          errEl.textContent = "Network error reaching checkout. Please check your connection and try again, or email info@coloradoartwork.com.";
+          errEl.hidden = false;
+        }
       } else if (errEl) {
         errEl.textContent = err.message || "Could not start Square checkout. Please try again.";
         errEl.hidden = false;
