@@ -1217,3 +1217,30 @@ dialog.quick-view::backdrop {
   html { scroll-behavior: auto; }
   .cart-drawer { transition: none; }
 }
+
+/* hero-fold-390: tighten mobile hero spacing so CTA buttons sit above the fold on 390x844 */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+  .hero-grid,
+  .hero-inner {
+    gap: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+    line-height: 1.08;
+    margin-bottom: 10px;
+  }
+  .hero p,
+  .hero .lede {
+    margin-bottom: 14px;
+  }
+  .hero-art img {
+    max-height: 300px;
+    width: auto;
+    margin: 0 auto;
+    object-fit: cover;
+  }
+}
