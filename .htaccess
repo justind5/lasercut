@@ -1,28 +1,35 @@
-# Redirect www to apex domain
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-  RewriteRule ^index\.html$ https://coloradoartwork.com/ [R=301,L]
-  RewriteCond %{HTTP_HOST} ^www\.coloradoartwork\.com$ [NC]
-  RewriteRule ^(.*)$ https://coloradoartwork.com/$1 [R=301,L]
-</IfModule>
-# Hide PHP version header
-<IfModule mod_headers.c>
-  Header always unset X-Powered-By
-  Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "DENY"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-</IfModule>
+Options -Indexes
+RewriteEngine On
 
-# Long-lived immutable cache for images (safe since ?v=<mtime> handles updates)
+# 1. Force non-www HTTPS
+RewriteCond %{HTTP_HOST} ^www\.coloradoartwork\.com$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://coloradoartwork.com%{REQUEST_URI} [R=301,L]
+
+# 2. 301 redirect /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://coloradoartwork.com/ [R=301,L]
+
+# 3. 301 redirect /custom.html -> /custom/
+RewriteRule ^custom\.html$ https://coloradoartwork.com/custom/ [R=301,L]
+
+# 4. Security headers on all responses
 <IfModule mod_headers.c>
-  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico)$">
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # 5. Cache-Control: 1 year immutable for static assets
+  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|woff2?|css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Short cache for HTML so deploys reflect quickly
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "public, max-age=60, must-revalidate"
   </FilesMatch>
 </IfModule>
 
-# Block direct access to config file
-<Files "square-config.php">
-  Require all denied
-</Files>
+# Custom 404
+ErrorDocument 404 /404.html
