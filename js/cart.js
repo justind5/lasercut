@@ -72,9 +72,13 @@
             <p id="ship-meter-label" class="meta" style="margin:0;color:var(--muted);font-size:0.85rem;"></p>
             <div class="ship-meter-bar" aria-hidden="true"><span id="ship-meter-fill"></span></div>
           </div>
-          <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--pine);">
+          <div style="display:flex;justify-content:space-between;font-weight:600;color:var(--pine);">
             <span>Subtotal</span>
             <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--pine);margin-top:4px;">
+            <span>Estimated total</span>
+            <span id="cart-estimated-total">$0.00</span>
           </div>
           <div class="fulfillment">
             <label>
@@ -112,6 +116,7 @@
     injectDrawer();
     const container = document.getElementById("cart-items");
     const subtotalEl = document.getElementById("cart-subtotal");
+    const totalEl = document.getElementById("cart-estimated-total");
     const checkoutBtn = document.getElementById("cart-checkout-btn");
     const emptyBtn = document.getElementById("empty-cart-btn");
     const meterLabel = document.getElementById("ship-meter-label");
@@ -144,6 +149,7 @@
       `;
       document.getElementById("cart-continue-btn")?.addEventListener("click", closeCart);
       if (subtotalEl) subtotalEl.textContent = "$0.00";
+      if (totalEl) totalEl.textContent = "$0.00";
       if (checkoutBtn) checkoutBtn.disabled = true;
       if (emptyBtn) emptyBtn.hidden = true;
       return;
@@ -185,6 +191,9 @@
     const ship = shippingCost(subtotal, fulfillment);
     if (subtotalEl) {
       subtotalEl.textContent = money(subtotal) + (ship ? " + " + money(ship) + " shipping" : fulfillment === "pickup" ? " · pickup" : " · free shipping");
+    }
+    if (totalEl) {
+      totalEl.textContent = money(subtotal + ship);
     }
   }
 
