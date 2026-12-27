@@ -210,6 +210,7 @@
     const drawer = document.getElementById("cart-drawer");
     const backdrop = document.getElementById("cart-backdrop");
     drawer.hidden = false;
+    setTimeout(() => document.getElementById("cart-close-btn")?.focus(), 0);
     drawer.inert = false;
     backdrop.hidden = false;
     requestAnimationFrame(() => drawer.classList.add("is-open"));
@@ -396,6 +397,31 @@
   window.flashAdded = flashAdded;
   window.checkoutWithSquare = checkoutWithSquare;
   window.proceedToCheckout = proceedToCheckout;
+
+  // cart-focus-trap: keep Tab/Shift+Tab inside #cart-drawer when open
+  document.addEventListener("keydown", (e) => {
+    const drawer = document.getElementById("cart-drawer");
+    if (!drawer || drawer.hidden) return;
+    if (e.key === "Tab") {
+      const focusables = Array.from(
+        drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !drawer.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !drawer.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
 
   document.addEventListener("keydown", (e) => {
     const drawer = document.getElementById("cart-drawer");

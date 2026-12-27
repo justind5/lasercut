@@ -82,6 +82,38 @@
   });
 
   document.getElementById("qv-close")?.addEventListener("click", () => dialog?.close());
+  // qv-focus-trap: keep Tab/Shift+Tab inside #quick-view dialog
+  let qvLastFocus = null;
+  document.querySelectorAll("[data-quick-view]").forEach((btn) => {
+    btn.addEventListener("click", () => { qvLastFocus = btn; }, true);
+  });
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusables = Array.from(
+      dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey) {
+      if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+        event.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  dialog?.addEventListener("close", () => {
+    if (qvLastFocus && typeof qvLastFocus.focus === "function") {
+      qvLastFocus.focus();
+      qvLastFocus = null;
+    }
+  });
+
   dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
