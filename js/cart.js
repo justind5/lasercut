@@ -207,6 +207,10 @@
     const toggle = document.getElementById("nav-toggle");
     if (nav) nav.classList.remove("is-open");
     if (toggle) toggle.setAttribute("aria-expanded", "false");
+    // cart-toast-hide-on-open
+    const activeToast = document.getElementById("cart-toast");
+    if (activeToast) activeToast.hidden = true;
+    window.clearTimeout(showAddToast.timer);
     const drawer = document.getElementById("cart-drawer");
     const backdrop = document.getElementById("cart-backdrop");
     drawer.hidden = false;
@@ -289,6 +293,8 @@
   }
 
   function showAddToast() {
+    const openDrawer = document.getElementById("cart-drawer");
+    if (openDrawer && !openDrawer.hidden) return;
     let toast = document.getElementById("cart-toast");
     if (!toast) {
       toast = document.createElement("div");

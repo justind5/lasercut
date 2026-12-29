@@ -1244,3 +1244,38 @@ dialog.quick-view::backdrop {
     object-fit: cover;
   }
 }
+
+/* mobile-persona-fixes: compact quick-view dialog on phones & offset sticky header */
+section[id],
+#shop {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 640px) {
+  dialog.quick-view {
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+  }
+  .quick-view-media {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+  }
+  .quick-view-media img {
+    max-height: 210px;
+    width: auto;
+    object-fit: contain;
+  }
+  .quick-view-body {
+    padding: 14px 16px 16px;
+  }
+  .quick-view-body h2,
+  .quick-view-body h3 {
+    margin-bottom: 6px;
+  }
+  .quick-view-body p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+}
