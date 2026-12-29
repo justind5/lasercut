@@ -1279,3 +1279,15 @@ section[id],
     line-height: 1.4;
   }
 }
+
+/* cart-toast-mobile-top: keep toast near the top on phones so it doesn't cover Add to Cart */
+@media (max-width: 640px) {
+  .cart-toast,
+  #cart-toast {
+    top: 76px;
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
