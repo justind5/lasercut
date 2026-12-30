@@ -33,3 +33,6 @@ RewriteRule ^custom\.html$ https://coloradoartwork.com/custom/ [R=301,L]
 
 # Custom 404
 ErrorDocument 404 /404.html
+
+Redirect 301 /shipping-pickup/ https://coloradoartwork.com/faq/
+Redirect 301 /shipping-pickup https://coloradoartwork.com/faq/
