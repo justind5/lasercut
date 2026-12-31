@@ -36,7 +36,7 @@ foreach ($items as $item) {
   $framed = !empty($item['framed']);
   $qty = max(1, min(50, (int)($item['qty'] ?? 1)));
 
-  $isCustom = !empty($item['custom']); $unitCents = $isCustom ? ($framed ? 7500 : 6000) : ($framed ? 5000 : 3500); // Gallery: $35/$50, Custom: $60/$75
+  $isCustom = !empty($item['custom']); $unitCents = $isCustom ? ($framed ? 7000 : 5500) : ($framed ? 5000 : 3500); // Gallery: $35/$50, Custom: $55/$70
   $subtotalCents += $unitCents * $qty;
 
   $lineItems[] = [

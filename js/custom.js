@@ -284,7 +284,7 @@
 
   function updateCustomPrice() {
     const framed = customFramed();
-    const price = framed ? 75 : 60;
+    const price = framed ? 70 : 55;
     const priceEl = document.getElementById("custom-price");
     const addCustomBtn = document.getElementById("add-custom-cart-btn");
     if (priceEl) priceEl.textContent = "$" + price;
@@ -305,7 +305,7 @@
     }
     if (warnEl) warnEl.hidden = true;
     const framed = customFramed();
-    const price = framed ? 75 : 60;
+    const price = framed ? 70 : 55;
     const colorNotes = layers.map((l) => `${l.id + 1}: ${l.target ? l.target.name : "Original"}`).join(" | ");
     const item = {
       title: "Custom Colored " + DESIGNS[activeDesignKey].name + " (" + colorNotes + ")" + (framed ? " (Framed)" : ""),
