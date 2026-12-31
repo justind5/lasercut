@@ -25,7 +25,7 @@
   }
 
   function updateQuickPrice() {
-    if (qvPrice) qvPrice.textContent = selectedFrame() ? "$35" : "$25";
+    if (qvPrice) qvPrice.textContent = selectedFrame() ? "$45" : "$35";
   }
 
   document.querySelectorAll('input[name="qv-frame"]').forEach((input) => {
@@ -72,7 +72,7 @@
         window.addItem({
           title: card.dataset.title,
           src: card.dataset.src,
-          price: 25,
+          price: 35,
           framed: false,
           qty: 1
         });

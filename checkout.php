@@ -36,7 +36,7 @@ foreach ($items as $item) {
   $framed = !empty($item['framed']);
   $qty = max(1, min(50, (int)($item['qty'] ?? 1)));
 
-  $unitCents = $framed ? 3500 : 2500; // $35 framed, $25 unframed
+  $unitCents = $framed ? 3500 : 2500; // $45 framed, $35 unframed
   $subtotalCents += $unitCents * $qty;
 
   $lineItems[] = [

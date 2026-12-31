@@ -11,7 +11,7 @@
   }
 
   function updatePrice() {
-    if (priceEl) priceEl.textContent = framed() ? "$35" : "$25";
+    if (priceEl) priceEl.textContent = framed() ? "$45" : "$35";
   }
 
   document.querySelectorAll('input[name="product-frame"]').forEach((input) => {
