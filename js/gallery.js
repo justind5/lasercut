@@ -25,7 +25,7 @@
   }
 
   function updateQuickPrice() {
-    if (qvPrice) qvPrice.textContent = selectedFrame() ? "$45" : "$35";
+    if (qvPrice) qvPrice.textContent = selectedFrame() ? "$50" : "$35";
   }
 
   document.querySelectorAll('input[name="qv-frame"]').forEach((input) => {
