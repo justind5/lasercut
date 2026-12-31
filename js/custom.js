@@ -254,12 +254,6 @@
     renderSwatches();
     recolorCanvas();
   });
-    if (tolSlider) tolSlider.value = 90;
-    if (tolVal) tolVal.textContent = "90";
-    renderLayerButtons();
-    renderSwatches();
-    recolorCanvas();
-  });
 
   eyedropBtn?.addEventListener("click", () => {
     pickingMode = !pickingMode;
