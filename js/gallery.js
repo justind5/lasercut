@@ -123,7 +123,7 @@
     window.addItem({
       title: framed ? current.title + " (Framed)" : current.title,
       src: current.src,
-      price: framed ? 35 : 25,
+      price: framed ? 50 : 35,
       framed,
       qty: 1
     });

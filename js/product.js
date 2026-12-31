@@ -25,7 +25,7 @@
       window.addItem({
         title: isFramed ? title + " (Framed)" : title,
         src,
-        price: isFramed ? 35 : 25,
+        price: isFramed ? 50 : 35,
         framed: isFramed,
         qty: 1
       });
