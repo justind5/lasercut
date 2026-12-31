@@ -1280,14 +1280,16 @@ section[id],
   }
 }
 
-/* cart-toast-mobile-top: keep toast near the top on phones so it doesn't cover Add to Cart */
+/* cart-toast-mobile: bottom-aligned, full width inside viewport with no X-offset clipping */
 @media (max-width: 640px) {
   .cart-toast,
   #cart-toast {
-    top: 76px;
-    bottom: auto;
+    top: auto;
+    bottom: 12px;
     left: 12px;
     right: 12px;
+    width: auto;
     max-width: none;
+    transform: none;
   }
 }
