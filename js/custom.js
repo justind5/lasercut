@@ -254,17 +254,6 @@
     renderSwatches();
     recolorCanvas();
   });
-
-  document.getElementById("high-contrast-btn")?.addEventListener("click", () => {
-    const testColors = [
-      { name: "Rocket Red", hex: "#E31C23" },
-      { name: "Planetary Purple", hex: "#5B0F8B" },
-      { name: "Blast-Off Blue", hex: "#0095C8" },
-      { name: "Gamma Green", hex: "#64A70B" }
-    ];
-    layers.forEach((l, i) => {
-      if (testColors[i]) l.target = testColors[i];
-    });
     if (tolSlider) tolSlider.value = 90;
     if (tolVal) tolVal.textContent = "90";
     renderLayerButtons();

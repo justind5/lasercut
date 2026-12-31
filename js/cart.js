@@ -93,7 +93,6 @@
           <p id="cart-preview-note" class="preview-note" hidden></p>
           <p id="cart-error" class="cart-error" hidden></p>
           <button type="button" id="cart-checkout-btn" class="btn btn-primary btn-block">Checkout with Square</button>
-          <button type="button" id="empty-cart-btn" class="btn btn-secondary btn-block">Empty Cart</button>
         </div>
       </aside>
     `;
@@ -101,8 +100,7 @@
     document.getElementById("cart-backdrop").addEventListener("click", closeCart);
     document.getElementById("cart-close-btn").addEventListener("click", closeCart);
     document.getElementById("cart-checkout-btn").addEventListener("click", proceedToCheckout);
-    document.getElementById("empty-cart-btn").addEventListener("click", clearCart);
-    document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
+document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
       input.addEventListener("change", renderCart);
     });
   }
@@ -118,7 +116,6 @@
     const subtotalEl = document.getElementById("cart-subtotal");
     const totalEl = document.getElementById("cart-estimated-total");
     const checkoutBtn = document.getElementById("cart-checkout-btn");
-    const emptyBtn = document.getElementById("empty-cart-btn");
     const meterLabel = document.getElementById("ship-meter-label");
     const meterFill = document.getElementById("ship-meter-fill");
     const items = getCart();
@@ -151,12 +148,10 @@
       if (subtotalEl) subtotalEl.textContent = "$0.00";
       if (totalEl) totalEl.textContent = "$0.00";
       if (checkoutBtn) checkoutBtn.disabled = true;
-      if (emptyBtn) emptyBtn.hidden = true;
       return;
     }
 
     if (checkoutBtn) checkoutBtn.disabled = false;
-    if (emptyBtn) emptyBtn.hidden = false;
 
     container.innerHTML = items.map((item, idx) => {
       const price = Number(item.price) || 0;
