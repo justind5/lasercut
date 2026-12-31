@@ -127,13 +127,13 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
     if (meterFill) meterFill.style.width = progress + "%";
     if (meterLabel) {
       if (!items.length) {
-        meterLabel.textContent = "Spend $100$2 for free shipping, or choose free Parker pickup.";
+        meterLabel.textContent = "Spend $100 for free shipping, or choose free Parker pickup.";
       } else if (fulfillment === "pickup") {
         meterLabel.textContent = "Free local pickup in Parker, CO. No shipping charge.";
       } else if (remaining === 0) {
         meterLabel.textContent = "You unlocked free shipping.";
       } else {
-        meterLabel.textContent = money(remaining) + " away from free shipping. Orders of $100$2 or more ship free.";
+        meterLabel.textContent = money(remaining) + " away from free shipping. Orders of $100 or more ship free.";
       }
     }
 
@@ -284,7 +284,7 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
     const subtotal = cartSubtotal(getCart());
     const remaining = Math.max(0, FREE_SHIPPING - subtotal);
     if (remaining === 0) return "Free shipping unlocked.";
-    return money(remaining) + " more to reach $100$2 for free shipping.";
+    return money(remaining) + " more to reach $100 for free shipping.";
   }
 
   function showAddToast() {
