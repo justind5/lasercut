@@ -22,7 +22,7 @@
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Custom Color Layered Paper Art","image":"https://coloradoartwork.com/photos/custom/custom-bison.jpg","description":"Custom 8x10 inch multi-layered cardstock art with studio-previewed cardstock colors.","brand":{"@type":"Brand","name":"Colorado Artwork"},"sku":"COART-CUSTOM","offers":[{"@type":"Offer","name":"Unframed custom 8x10 print","price":"35.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"},{"@type":"Offer","name":"Framed custom 8x10 print","price":"45.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://coloradoartwork.com/custom/","itemCondition":"https://schema.org/NewCondition"}]}</script>
-  <meta name="site-version" content="v.161">
+  <meta name="site-version" content="v.162">
 </head>
 <body>
 
@@ -75,7 +75,6 @@
             <div class="range-row">
               <input id="tolerance-slider" type="hidden" value="90">
             </div>
-            <button type="button" class="btn btn-secondary" id="reset-btn">Reset to Original</button>
           </div>
         </div>
         <div>
@@ -100,7 +99,7 @@
             <h2>3. Pick Color</h2>
             <p class="meta">Studio cardstock shades used for custom layers</p>
             <div id="swatch-grid" class="swatch-grid"></div>
-            <p style="margin-top:12px;">Active layer: <strong id="active-layer-label">Layer 1</strong></p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;"><p style="margin:0;">Active layer: <strong id="active-layer-label">Layer 1</strong></p><button type="button" class="btn btn-secondary" id="reset-btn">Reset to Original</button></div>
           </div>
           <div class="panel" style="margin-top:16px;">
             <h3>Your Custom Palette Summary</h3>
