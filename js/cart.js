@@ -173,7 +173,7 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
             <p style="margin:4px 0 0;color:var(--muted);font-size:0.85rem;">${money(unitPrice)} each${isFramed ? " (framed)" : ""}</p>
             <label style="display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;font-size:0.85rem;color:var(--ink,#1d2b24);cursor:pointer;">
               <input type="checkbox" data-frame="${idx}" ${isFramed ? "checked" : ""}>
-              <span>Add black frame (+$15)</span>
+              <span>Add black frame (+$15) · clear acrylic</span>
             </label>
             <div class="qty-row">
               <button type="button" class="qty-btn" data-qty="${idx}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
