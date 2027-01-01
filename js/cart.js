@@ -122,6 +122,8 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
     const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || "shipping";
     const subtotal = cartSubtotal(items);
 
+    const frameFee = items.reduce((sum, item) => sum + (item.framed ? (Number(item.qty) || 1) * 15 : 0), 0);
+
     const effectiveSubtotal = subtotal + frameFee;
     const remaining = Math.max(0, FREE_SHIPPING - effectiveSubtotal);
     const progress = Math.min(100, (effectiveSubtotal / FREE_SHIPPING) * 100);
@@ -302,7 +304,7 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
 
   function shippingProgressMessage() {
     const subtotal = cartSubtotal(getCart());
-    const remaining = Math.max(0, FREE_SHIPPING - effectiveSubtotal);
+    const remaining = Math.max(0, FREE_SHIPPING - subtotal);
     if (remaining === 0) return "Free shipping unlocked.";
     return money(remaining) + " more to reach $100 for free shipping.";
   }
