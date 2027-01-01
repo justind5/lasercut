@@ -310,31 +310,9 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
   }
 
   function showAddToast() {
-    const openDrawer = document.getElementById("cart-drawer");
-    if (openDrawer && !openDrawer.hidden) return;
-    let toast = document.getElementById("cart-toast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.id = "cart-toast";
-      toast.className = "cart-toast";
-      toast.setAttribute("role", "status");
-      toast.setAttribute("aria-live", "polite");
-      document.body.appendChild(toast);
-    }
-    toast.innerHTML = `
-      <p>Added to cart. ${shippingProgressMessage()}</p>
-      <button type="button" class="btn btn-secondary" id="cart-toast-view">View Cart</button>
-    `;
-    toast.hidden = false;
-    document.getElementById("cart-toast-view")?.addEventListener("click", () => {
-      toast.hidden = true;
-      openCart();
-    });
-    window.clearTimeout(showAddToast.timer);
-    showAddToast.timer = window.setTimeout(() => {
-      toast.hidden = true;
-    }, 4200);
+    openCart();
   }
+
 
   function showPreviewCheckout(message) {
     const note = document.getElementById("cart-preview-note");
