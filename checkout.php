@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // checkout.php — Square Checkout API (Sandbox & Production)
 header('Content-Type: application/json; charset=utf-8');
 
@@ -49,7 +49,7 @@ foreach ($items as $item) {
   ];
 }
 
-if ($fulfillment === 'shipping' && $subtotalCents < 7500) {
+if ($fulfillment === 'shipping' && $subtotalCents < 10000) {
   $lineItems[] = [
     'name' => 'Flat-Rate Shipping',
     'quantity' => '1',

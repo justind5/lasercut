@@ -36,3 +36,10 @@ ErrorDocument 404 /404.html
 
 Redirect 301 /shipping-pickup/ https://coloradoartwork.com/faq/
 Redirect 301 /shipping-pickup https://coloradoartwork.com/faq/
+
+# Block directory listing and direct downloads of internal/deploy/backup files
+Options -Indexes
+<FilesMatch "^(\.htaccess|deploy\.ps1|.*\.ps1|.*\.bak|.*\.log)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/_backups(/|$)

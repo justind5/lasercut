@@ -1,0 +1,910 @@
+﻿
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/fraunces-variable.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-variable.ttf") format("truetype");
+}
+
+:root {
+  --ca-cream: #FAF6F0;
+  --ca-cream-warm: #F2EAE0;
+  --ca-card: #FFFDF9;
+  --ca-pine: #1E3A2F;
+  --ca-pine-deep: #13261E;
+  --ca-pine-night: #0E1D17;
+  --ca-pine-muted: #465E53;
+  --ca-gold: #D49B38;
+  --ca-gold-soft: #E5BA68;
+  --ca-clay: #B85A3A;
+  --ca-ink: #2B2A28;
+  --ca-body: #3A3834;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+h1, h2, h3, .brand-name {
+  font-family: var(--font-display);
+}
+
+body.dir-twilight-light {
+  background: var(--ca-cream);
+  color: var(--ca-ink);
+}
+
+.dir-twilight-light .wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header (Pine Shadow tying into twilight hero) */
+.dir-twilight-light .site-header {
+  background: rgba(14, 29, 23, 0.97);
+  border-bottom: 1px solid rgba(212, 155, 56, 0.45);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.dir-twilight-light .header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 76px;
+}
+.dir-twilight-light .brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ca-cream);
+}
+.dir-twilight-light .brand-crest {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.dir-twilight-light .brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+.dir-twilight-light .brand-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ca-cream);
+  line-height: 1.1;
+}
+.dir-twilight-light .brand-sub {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ca-gold-soft);
+  margin-top: 3px;
+}
+.dir-twilight-light .header-note {
+  display: block;
+  margin: 0 auto;
+  font-size: 0.82rem;
+  color: rgba(250, 246, 240, 0.82);
+}
+.dir-twilight-light .header-note strong {
+  color: var(--ca-gold);
+  font-weight: 600;
+}
+.dir-twilight-light .site-nav {
+  display: flex;
+  gap: 20px;
+}
+.dir-twilight-light .site-nav a {
+  color: rgba(250, 246, 240, 0.88);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.dir-twilight-light .site-nav a[aria-current="page"],
+.dir-twilight-light .site-nav a:hover {
+  color: var(--ca-gold);
+}
+.dir-twilight-light .header-actions {
+  margin-left: 8px;
+}
+.dir-twilight-light .cart-btn {
+  border: 1px solid var(--ca-gold);
+  color: var(--ca-cream);
+  background: rgba(212, 155, 56, 0.12);
+  border-radius: 6px;
+  padding: 0 18px;
+  font-weight: 600;
+}
+.dir-twilight-light .cart-btn:hover {
+  background: var(--ca-gold);
+  color: var(--ca-pine-night);
+}
+
+/* Twilight Hero (exact Direction 1 hero, crisp gold horizon rule into cream wall) */
+.tw-hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--ca-pine-night);
+  border-bottom: 3px solid var(--ca-gold);
+}
+.tw-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.tw-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(14, 29, 23, 0.92) 0%, rgba(14, 29, 23, 0.72) 45%, rgba(14, 29, 23, 0.15) 100%);
+}
+.tw-hero-fade {
+  display: none;
+}
+.tw-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 64px 24px 92px;
+  width: 100%;
+}
+.tw-hero-copy {
+  max-width: 600px;
+}
+.tw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.tw-eyebrow img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.tw-eyebrow span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ca-gold);
+}
+.tw-hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+  line-height: 1.06;
+  font-weight: 700;
+  color: var(--ca-cream);
+  letter-spacing: -0.01em;
+}
+.tw-gold-rule {
+  width: 110px;
+  height: 3px;
+  background: var(--ca-gold);
+  margin: 24px 0 20px;
+}
+.tw-hero-sub {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: rgba(250, 246, 240, 0.92);
+  max-width: 500px;
+}
+.tw-hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.tw-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ca-gold);
+  color: var(--ca-pine-night);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 26px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+.tw-hero-price {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ca-gold-soft);
+  letter-spacing: 0.03em;
+}
+
+/* Pine Shadow Gallery Plaque with Double Gold Rule floating on Warm Paper Cream */
+.tw-plaque-band {
+  position: relative;
+  z-index: 3;
+  margin-top: -38px;
+  padding-bottom: 18px;
+}
+.tw-plaque {
+  background: var(--ca-pine);
+  border: 1.5px solid var(--ca-gold);
+  box-shadow: inset 0 0 0 5px var(--ca-pine), inset 0 0 0 6px rgba(212, 155, 56, 0.42), 0 18px 38px rgba(30, 58, 47, 0.18);
+  border-radius: 10px;
+  padding: 28px 34px;
+  display: grid;
+  grid-template-columns: 1.15fr 1px 1fr;
+  gap: 32px;
+  align-items: center;
+  color: var(--ca-cream);
+}
+.tw-plaque .tw-kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ca-gold-soft);
+  text-transform: uppercase;
+}
+.tw-plaque h2 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  color: var(--ca-cream);
+}
+.tw-plaque p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(250, 246, 240, 0.88);
+}
+.tw-plaque-divider {
+  width: 1px;
+  height: 100%;
+  min-height: 76px;
+  background: rgba(212, 155, 56, 0.42);
+}
+.tw-plaque-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tw-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ca-cream);
+}
+.tw-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--ca-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Collection on Light Warm Paper Cream Wall */
+.tw-gallery-section {
+  padding: 56px 0 76px;
+  background: var(--ca-cream);
+}
+.tw-section-head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 44px;
+}
+.tw-crest-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.tw-crest-divider .tw-line {
+  width: 110px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--ca-gold), transparent);
+}
+.tw-crest-divider img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.tw-section-head .tw-kicker {
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ca-pine);
+  text-transform: uppercase;
+}
+.tw-section-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  color: var(--ca-pine);
+}
+.tw-lede {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ca-body);
+}
+
+/* Gold Trimmed Gallery Frame Product Cards on Cream Wall */
+.tw-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.dir-twilight-light .art-card {
+  background: var(--ca-card);
+  border: 1.5px solid var(--ca-gold);
+  box-shadow: 0 0 0 1px rgba(30, 58, 47, 0.14), 0 12px 26px rgba(30, 58, 47, 0.09);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dir-twilight-light .art-card-frame {
+  padding: 12px 12px 0;
+}
+.dir-twilight-light .art-card-media {
+  background: var(--ca-cream);
+  padding: 8px;
+  border: 1px solid rgba(212, 155, 56, 0.72);
+  border-radius: 5px;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dir-twilight-light .art-card-media a {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.dir-twilight-light .art-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.dir-twilight-light .art-card-body {
+  padding: 15px 16px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.dir-twilight-light .art-card-body h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ca-pine);
+}
+.dir-twilight-light .art-card-body h3 a {
+  color: var(--ca-pine);
+  text-decoration: none;
+}
+.dir-twilight-light .art-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(212, 155, 56, 0.35);
+}
+.dir-twilight-light .price-stack {
+  display: flex;
+  flex-direction: column;
+}
+.dir-twilight-light .price {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: var(--ca-ink);
+  line-height: 1.1;
+}
+.dir-twilight-light .price-framed {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ca-pine-muted);
+  margin-top: 2px;
+}
+.dir-twilight-light .art-card .btn-primary {
+  background: var(--ca-pine);
+  color: var(--ca-cream);
+  border: 1px solid var(--ca-pine);
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 40px;
+  cursor: pointer;
+}
+.dir-twilight-light .art-card .btn-primary:hover {
+  background: var(--ca-gold);
+  border-color: var(--ca-gold);
+  color: var(--ca-pine-night);
+}
+
+/* Light Warm Cream Craft Band with Circular Stained Glass Medallions */
+.tw-craft-section {
+  background: var(--ca-cream-warm);
+  border-top: 1.5px solid rgba(212, 155, 56, 0.55);
+  border-bottom: 3px solid var(--ca-gold);
+  padding: 72px 0 76px;
+}
+.tw-craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.tw-craft-card {
+  background: var(--ca-card);
+  border: 1.5px solid rgba(212, 155, 56, 0.75);
+  box-shadow: 0 0 0 1px rgba(30, 58, 47, 0.08), 0 10px 24px rgba(30, 58, 47, 0.07);
+  border-radius: 10px;
+  padding: 32px 26px;
+  text-align: center;
+}
+.tw-craft-icon {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--ca-gold);
+  box-shadow: 0 6px 16px rgba(30, 58, 47, 0.16);
+  margin: 0 auto 18px;
+  display: block;
+}
+.tw-craft-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.32rem;
+  color: var(--ca-pine);
+}
+.tw-craft-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ca-body);
+}
+
+/* Twilight Mountain Ridge Footer (exact Direction 1 dark mountain anchor) */
+.tw-footer {
+  background: var(--ca-pine-night);
+  color: var(--ca-cream);
+  margin-top: auto;
+}
+.tw-footer-ridge {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: var(--ca-pine-night);
+}
+.tw-footer-ridge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+  display: block;
+}
+.tw-ridge-top-fade {
+  display: none;
+}
+.tw-ridge-bottom-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 68px;
+  background: linear-gradient(to top, var(--ca-pine-night), transparent);
+}
+.tw-footer-body {
+  padding: 36px 0 36px;
+}
+.tw-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(212, 155, 56, 0.28);
+}
+.tw-footer-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.tw-footer-lockup h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--ca-cream);
+}
+.tw-footer-tag {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ca-gold);
+}
+.tw-footer-desc {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: rgba(250, 246, 240, 0.82);
+  max-width: 340px;
+  line-height: 1.55;
+}
+.tw-footer-mail a {
+  color: var(--ca-gold-soft);
+  text-decoration: none;
+  font-weight: 600;
+}
+.tw-footer h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--ca-gold);
+}
+.tw-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tw-footer-links a {
+  color: rgba(250, 246, 240, 0.86);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.tw-footer-bottom {
+  padding-top: 20px;
+  font-size: 0.84rem;
+  color: rgba(250, 246, 240, 0.68);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .tw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tw-plaque { grid-template-columns: 1fr; gap: 18px; }
+  .tw-plaque-divider { width: 100%; height: 1px; min-height: 1px; }
+  .tw-craft-grid { grid-template-columns: 1fr; }
+  .tw-footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .dir-twilight-light .header-note { display: none; }
+}
+@media (max-width: 640px) {
+  .dir-twilight-light .wrap { padding: 0 16px; }
+  .dir-twilight-light .header-inner { min-height: 62px; gap: 6px; flex-wrap: nowrap; justify-content: space-between; }
+  .dir-twilight-light .brand { gap: 8px; min-width: 0; }
+  .dir-twilight-light .brand-crest { width: 30px; height: 30px; }
+  .dir-twilight-light .brand-name { font-size: 0.74rem; letter-spacing: 0.03em; }
+  .dir-twilight-light .brand-sub { font-size: 0.5rem; letter-spacing: 0.08em; }
+  .dir-twilight-light .site-nav { display: none; }
+  .dir-twilight-light .header-actions { margin-left: auto; flex-shrink: 0; gap: 6px; }
+  .dir-twilight-light .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-color: rgba(212, 155, 56, 0.65);
+    color: var(--ca-cream);
+    font-size: 0.8rem;
+    padding: 0 10px;
+    min-height: 38px;
+  }
+  .dir-twilight-light .cart-btn { padding: 0 9px; gap: 5px; font-size: 0.78rem; min-height: 36px; }
+  .tw-hero { min-height: 410px; }
+  .tw-hero-bg { object-position: 78% center; }
+  .tw-hero-scrim {
+    background: linear-gradient(180deg, rgba(14, 29, 23, 0.78) 0%, rgba(14, 29, 23, 0.88) 100%);
+  }
+  .tw-hero-inner { padding: 36px 16px 56px; }
+  .tw-eyebrow { margin-bottom: 12px; gap: 8px; }
+  .tw-eyebrow img { width: 32px; height: 32px; }
+  .tw-eyebrow span { font-size: 0.68rem; letter-spacing: 0.16em; }
+  .tw-hero h1 { font-size: 2.1rem; }
+  .tw-gold-rule { width: 76px; margin: 16px 0 14px; }
+  .tw-hero-sub { font-size: 0.94rem; }
+  .tw-hero-actions { margin-top: 20px; gap: 12px; }
+  .tw-btn-gold { width: 100%; padding: 12px 18px; }
+  .tw-plaque-band { margin-top: -20px; }
+  .tw-plaque { padding: 20px 18px; }
+  .tw-plaque h2 { font-size: 1.4rem; }
+  .tw-gallery-section { padding: 40px 0 48px; }
+  .tw-grid { gap: 12px; }
+  .dir-twilight-light .art-card-frame { padding: 8px 8px 0; }
+  .dir-twilight-light .art-card-media { padding: 5px; }
+  .dir-twilight-light .art-card-body { padding: 10px 10px 12px; gap: 8px; }
+  .dir-twilight-light .art-card-body h3 { font-size: 0.96rem; }
+  .dir-twilight-light .art-card-footer { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 8px; }
+  .dir-twilight-light .price-stack { flex-direction: row; align-items: baseline; justify-content: space-between; }
+  .dir-twilight-light .art-card .btn-primary { width: 100%; padding: 8px 10px; font-size: 0.8rem; min-height: 36px; }
+  .tw-craft-section { padding: 52px 0 56px; }
+  .tw-footer-ridge { height: 130px; }
+  .tw-footer-grid { padding-bottom: 24px; }
+}
+
+
+/* =========================================================================
+   INNER PAGES (Product Pages, About, FAQ, Contact, Privacy, Terms)
+   ========================================================================= */
+.dir-twilight-light main {
+  flex: 1;
+}
+
+/* Inner Page Hero Banner */
+.dir-twilight-light .page-hero {
+  background: linear-gradient(135deg, var(--ca-pine-night) 0%, var(--ca-pine) 100%);
+  color: var(--ca-cream);
+  padding: 52px 0 46px;
+  border-bottom: 3px solid var(--ca-gold);
+}
+.dir-twilight-light .page-hero .wrap {
+  max-width: 1040px;
+}
+.dir-twilight-light .page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  color: var(--ca-cream);
+  line-height: 1.1;
+}
+.dir-twilight-light .page-hero .lede {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(250, 246, 240, 0.9);
+  max-width: 680px;
+}
+
+/* Inner Page Sections & Panels */
+.dir-twilight-light .section {
+  padding: 48px 0;
+  background: var(--ca-cream);
+}
+.dir-twilight-light .section + .section {
+  padding-top: 8px;
+}
+.dir-twilight-light .section h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  color: var(--ca-pine);
+  margin: 0 0 16px;
+}
+.dir-twilight-light .section h3 {
+  color: var(--ca-pine);
+  margin: 0 0 8px;
+}
+.dir-twilight-light .section p,
+.dir-twilight-light .section li {
+  color: var(--ca-body);
+  line-height: 1.65;
+}
+.dir-twilight-light .section a:not(.btn) {
+  color: var(--ca-pine);
+  text-decoration-color: var(--ca-gold);
+  text-underline-offset: 3px;
+}
+
+.dir-twilight-light .panel {
+  background: var(--ca-card);
+  border: 1.5px solid rgba(212, 155, 56, 0.65);
+  box-shadow: 0 0 0 1px rgba(30, 58, 47, 0.08), 0 10px 24px rgba(30, 58, 47, 0.07);
+  border-radius: 10px;
+  padding: 26px 28px;
+}
+.dir-twilight-light .panel h2 {
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+  color: var(--ca-pine);
+}
+.dir-twilight-light .panel h2:not(:first-child) {
+  margin-top: 24px;
+}
+.dir-twilight-light .panel h3 {
+  font-size: 1.18rem;
+  margin: 0 0 8px;
+  color: var(--ca-pine);
+}
+.dir-twilight-light .panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* Grids on About / FAQ */
+.dir-twilight-light .trust-grid,
+.dir-twilight-light .faq-grid,
+.dir-twilight-light .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* Product Detail Page */
+.dir-twilight-light .product-photo {
+  background: var(--ca-card) !important;
+  border: 1.5px solid var(--ca-gold);
+  box-shadow: 0 0 0 1px rgba(30, 58, 47, 0.14), 0 16px 34px rgba(30, 58, 47, 0.11);
+  border-radius: 10px;
+  padding: 16px;
+}
+.dir-twilight-light .product-photo img {
+  background: var(--ca-cream);
+  border: 1px solid rgba(212, 155, 56, 0.72);
+  border-radius: 5px !important;
+  padding: 10px;
+  object-fit: contain;
+}
+.dir-twilight-light .eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ca-pine);
+  margin: 0 0 12px;
+}
+.dir-twilight-light .eyebrow a {
+  color: var(--ca-pine) !important;
+  border-bottom: 1.5px solid var(--ca-gold);
+  padding-bottom: 2px;
+}
+.dir-twilight-light main h1 {
+  color: var(--ca-pine);
+}
+.dir-twilight-light .tw-hero h1,
+.dir-twilight-light .page-hero h1 {
+  color: var(--ca-cream);
+}
+.dir-twilight-light .btn.btn-primary {
+  background: var(--ca-pine);
+  color: var(--ca-cream);
+  border: 1.5px solid var(--ca-pine);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+.dir-twilight-light .btn.btn-primary:hover {
+  background: var(--ca-gold);
+  border-color: var(--ca-gold);
+  color: var(--ca-pine-night);
+}
+
+/* Cart Drawer Harmony */
+.dir-twilight-light .cart-drawer {
+  background: var(--ca-cream);
+  color: var(--ca-ink);
+  border-left: 2px solid var(--ca-gold);
+}
+.dir-twilight-light .cart-drawer-head {
+  background: var(--ca-pine);
+  color: var(--ca-cream);
+  border-bottom: 2px solid var(--ca-gold);
+}
+.dir-twilight-light .cart-drawer-head h2,
+.dir-twilight-light .cart-close {
+  color: var(--ca-cream);
+}
+
+@media (max-width: 640px) {
+  .dir-twilight-light .page-hero { padding: 34px 0 30px; }
+  .dir-twilight-light .section { padding: 32px 0; }
+  .dir-twilight-light .panel { padding: 20px 18px; }
+  .dir-twilight-light .product-photo { position: static !important; padding: 10px; }
+}
+
+/* High-contrast cart close button fix */
+body.dir-twilight-light .cart-close,
+body.dir-twilight-light .cart-drawer .cart-close {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #f8f6f1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+body.dir-twilight-light .cart-close:hover,
+body.dir-twilight-light .cart-drawer .cart-close:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+/* Line up header, hero card, and pricing plaque to the exact same left/right edges */
+body.dir-twilight-light .site-header .header-inner,
+body.dir-twilight-light .tw-hero,
+body.dir-twilight-light .tw-plaque-band .wrap {
+  width: min(100% - 48px, 1140px) !important;
+  max-width: 1140px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+body.dir-twilight-light .tw-hero {
+  margin-top: 18px !important;
+  border-radius: var(--radius, 12px) !important;
+  overflow: hidden !important;
+}
+body.dir-twilight-light .tw-hero .tw-hero-inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+  box-sizing: border-box !important;
+}
+body.dir-twilight-light .tw-plaque {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* "New Designs Weekly" gallery filler card (balances the last row) */
+/* 4-column grid: auto-size "New Designs Weekly" banner to fill remaining columns */
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 1) { grid-column: 1 / -1 !important; }
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 2) { grid-column: span 3 !important; }
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 3) { grid-column: span 2 !important; }
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 4) { grid-column: span 1 !important; }
+body.dir-twilight-light .tw-coming-soon-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100%;
+  padding: 36px 28px;
+  border: 1.5px dashed var(--ca-gold, #c9a14a);
+  border-radius: var(--radius, 12px);
+  background: rgba(25, 45, 36, 0.03);
+  box-sizing: border-box;
+}
+body.dir-twilight-light .tw-coming-soon-inner {
+  max-width: 420px;
+}
+body.dir-twilight-light .tw-coming-soon-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: var(--ca-pine, #192d24);
+  color: var(--ca-cream, #f8f6f1);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.dir-twilight-light .tw-coming-soon-card h3 {
+  margin: 0 0 8px;
+  color: var(--ca-pine, #192d24);
+  font-size: 1.4rem;
+}
+body.dir-twilight-light .tw-coming-soon-card p {
+  margin: 0;
+  color: var(--muted, #4f5d56);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  /* 4-column grid: auto-size "New Designs Weekly" banner to fill remaining columns */
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 1) { grid-column: 1 / -1 !important; }
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 2) { grid-column: span 3 !important; }
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 3) { grid-column: span 2 !important; }
+body.dir-twilight-light .tw-coming-soon-card:nth-child(4n + 4) { grid-column: span 1 !important; }
+body.dir-twilight-light .tw-coming-soon-card {
+  grid-column: span 1;
+    padding: 28px 20px;
+  }
+}

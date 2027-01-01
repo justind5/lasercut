@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   const CART_KEY = "coart_cart";
   const FREE_SHIPPING = 100;
   const SHIPPING_FLAT = 15;
@@ -121,8 +121,10 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
     const items = getCart();
     const fulfillment = document.querySelector('input[name="cart-fulfillment"]:checked')?.value || "shipping";
     const subtotal = cartSubtotal(items);
-    const remaining = Math.max(0, FREE_SHIPPING - subtotal);
-    const progress = Math.min(100, (subtotal / FREE_SHIPPING) * 100);
+
+    const effectiveSubtotal = subtotal + frameFee;
+    const remaining = Math.max(0, FREE_SHIPPING - effectiveSubtotal);
+    const progress = Math.min(100, (effectiveSubtotal / FREE_SHIPPING) * 100);
 
     if (meterFill) meterFill.style.width = progress + "%";
     if (meterLabel) {
@@ -154,8 +156,10 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
     if (checkoutBtn) checkoutBtn.disabled = false;
 
     container.innerHTML = items.map((item, idx) => {
-      const price = Number(item.price) || 0;
+      const basePrice = Number(item.price) || 0;
       const qty = Number(item.qty) || 1;
+      const isFramed = Boolean(item.framed);
+      const unitPrice = basePrice + (isFramed ? 15 : 0);
       const thumb = item.src
         ? `<img src="${escapeHtml(item.src)}" alt="" width="64" height="80">`
         : "";
@@ -164,7 +168,11 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
           ${thumb}
           <div style="flex:1;min-width:0;">
             <p style="margin:0;font-weight:600;color:var(--pine);">${escapeHtml(displayTitle(item.title))}</p>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:0.85rem;">${money(price)} each</p>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:0.85rem;">${money(unitPrice)} each${isFramed ? " (framed)" : ""}</p>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;font-size:0.85rem;color:var(--ink,#1d2b24);cursor:pointer;">
+              <input type="checkbox" data-frame="${idx}" ${isFramed ? "checked" : ""}>
+              <span>Add black frame (+$15)</span>
+            </label>
             <div class="qty-row">
               <button type="button" class="qty-btn" data-qty="${idx}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
               <span>${qty}</span>
@@ -182,13 +190,25 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
     container.querySelectorAll("[data-remove]").forEach((btn) => {
       btn.addEventListener("click", () => removeCartItem(Number(btn.dataset.remove)));
     });
+    container.querySelectorAll("[data-frame]").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        const idx = Number(chk.dataset.frame);
+        const list = getCart();
+        if (list[idx]) {
+          list[idx].framed = chk.checked;
+          if (typeof saveCart === "function") saveCart(list);
+          else localStorage.setItem("coart_cart", JSON.stringify(list));
+          renderCart();
+        }
+      });
+    });
 
-    const ship = shippingCost(subtotal, fulfillment);
+    const ship = shippingCost(subtotal + frameFee, fulfillment);
     if (subtotalEl) {
-      subtotalEl.textContent = money(subtotal) + (ship ? " + " + money(ship) + " shipping" : fulfillment === "pickup" ? " · pickup" : " · free shipping");
+      subtotalEl.textContent = money(subtotal + frameFee) + (ship ? " + " + money(ship) + " shipping" : fulfillment === "pickup" ? " · pickup" : " · free shipping");
     }
     if (totalEl) {
-      totalEl.textContent = money(subtotal + ship);
+      totalEl.textContent = money(subtotal + frameFee + ship);
     }
   }
 
@@ -282,7 +302,7 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
 
   function shippingProgressMessage() {
     const subtotal = cartSubtotal(getCart());
-    const remaining = Math.max(0, FREE_SHIPPING - subtotal);
+    const remaining = Math.max(0, FREE_SHIPPING - effectiveSubtotal);
     if (remaining === 0) return "Free shipping unlocked.";
     return money(remaining) + " more to reach $100 for free shipping.";
   }

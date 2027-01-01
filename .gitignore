@@ -1,2 +1,8 @@
 
 square-config.php
+_backups/
+deploy.ps1
+*.ps1
+*.bak
+.DS_Store
+Thumbs.db

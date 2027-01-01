@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat | Colorado Artwork</title>
+  <link rel="icon" href="/brand/logo-icon.png" type="image/png">
+    <link rel="preload" href="/fonts/fraunces-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/twilight-gallery-light.css">
+</head>
+<body class="dir-twilight-light">
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img class="brand-crest" src="/brand/crest-gold.png" alt="Colorado Artwork crest" width="46" height="46">
+        <span class="brand-copy">
+          <span class="brand-name">COLORADO ARTWORK</span>
+          <span class="brand-sub">Handcrafted in Parker, CO</span>
+        </span>
+      </a>
+      <p class="header-note"><strong>Free Parker pickup</strong> · Free shipping over $100</p>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="/#gallery" aria-current="page">Shop</a>
+        <a href="/about/">Our Craft</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <button type="button" class="cart-btn" data-open-cart>
+          <span>Cart</span>
+          <span id="cart-badge" class="cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section">
+      <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:start;max-width:1040px;margin:0 auto;">
+        <div class="product-photo" style="align-self:start;position:sticky;top:24px;background:transparent;">
+          <img src="/photos/squared-all/Cat.jpg" alt="Cat, 8×10 layered paper art" width="1200" height="1500" style="width:100%;max-width:480px;height:auto;border-radius:var(--radius,8px);display:block;margin:0 auto;">
+        </div>
+        <div>
+          <p class="eyebrow"><a href="/#gallery" style="color:inherit;text-decoration:none;">&larr; Back to Collection</a></p>
+          <h1>Cat</h1>
+          <p class="price" style="font-size:1.5rem;margin:12px 0;">$35</p>
+          <p class="lede">Handcrafted 8×10″ multi layered laser cut cardstock art, assembled by hand in Parker, Colorado.</p>
+          <div class="hero-actions" style="margin-top:20px;">
+            <button type="button" class="btn btn-primary" id="single-add-btn">Add to Cart</button>
+          </div>
+          <div class="panel" style="margin-top:24px;">
+            <h3>Details</h3>
+            <ul class="plain-list" style="margin-top:8px;">
+              <li>8×10″ finished size</li>
+              <li>Precision laser cut solid core cardstock layers</li>
+              <li>Hand assembled in Parker, CO · ships flat</li>
+              <li>Optional black 8×10″ frame available in cart (+$15)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="tw-footer">
+    <div class="tw-footer-ridge" aria-hidden="true">
+      <img src="/brand/footer-ridge.jpg" alt="">
+      <div class="tw-ridge-top-fade"></div>
+      <div class="tw-ridge-bottom-fade"></div>
+    </div>
+    <div class="tw-footer-body">
+      <div class="wrap tw-footer-grid">
+        <div class="tw-footer-brand">
+          <div class="tw-footer-lockup">
+            <img src="/brand/crest-gold.png" alt="Colorado Artwork crest" width="54" height="54">
+            <div>
+              <h2>Colorado Artwork</h2>
+              <p class="tw-footer-tag">Parker, Colorado Studio</p>
+            </div>
+          </div>
+          <p class="tw-footer-desc">Handcrafted 8 x 10 in multi layer laser cut cardstock art, made in Parker, Colorado.</p>
+          <p class="tw-footer-mail"><a href="mailto:info@coloradoartwork.com">info@coloradoartwork.com</a></p>
+        </div>
+        <div>
+          <h3>Visit</h3>
+          <div class="tw-footer-links">
+            <a href="/#gallery">Shop Collection</a>
+            <a href="/about/">Our Craft</a>
+            <a href="/faq/">FAQ</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h3>Policies</h3>
+          <div class="tw-footer-links">
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms &amp; Returns</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap tw-footer-bottom">
+        <span>© 2027 Colorado Artwork · Parker, CO · coloradoartwork.com</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/cart.js"></script>
+  <script src="/js/site.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById("single-add-btn");
+      btn?.addEventListener("click", () => {
+        if (typeof window.addItem === "function") {
+          window.addItem({
+            title: "Cat",
+            src: "/photos/squared-all/Cat.jpg",
+            price: 35,
+            framed: false,
+            custom: false,
+            qty: 1
+          });
+        }
+        if (typeof window.flashAdded === "function") {
+          window.flashAdded(btn, "Add to Cart");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
