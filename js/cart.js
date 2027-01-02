@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   const CART_KEY = "coart_cart";
   const FREE_SHIPPING = 100;
   const SHIPPING_FLAT = 15;
@@ -93,6 +93,7 @@
           <p id="cart-preview-note" class="preview-note" hidden></p>
           <p id="cart-error" class="cart-error" hidden></p>
           <button type="button" id="cart-checkout-btn" class="btn btn-primary btn-block">Checkout with Square</button>
+        <p style="font-size:0.78rem;color:var(--muted);text-align:center;margin:8px 0 0;line-height:1.35;">Ships in 3&ndash;5 business days. Damaged in transit? Email info@coloradoartwork.com within 7 days for a free replacement.</p>
         </div>
       </aside>
     `;
@@ -163,7 +164,7 @@ document.querySelectorAll('input[name="cart-fulfillment"]').forEach((input) => {
       const isFramed = Boolean(item.framed);
       const unitPrice = basePrice + (isFramed ? 15 : 0);
       const thumb = item.src
-        ? `<img src="${escapeHtml(item.src)}" alt="" width="64" height="80">`
+        ? `<img src="${escapeHtml(String(item.src).replace("/photos/squared-all/", "/photos/thumbs/"))}" alt="" width="64" height="80">`
         : "";
       return `
         <div class="cart-line">
