@@ -19,22 +19,16 @@ foreach ($file in $htmlFiles) {
   $html    = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
   $updated = $html
 
-  # 1. Bump <title> v.XXX prefix
+  # Keep titles clean (strip any stray v.XXX prefix)
   if ($updated -match '<title>(.*?)</title>') {
     $currentTitle = $Matches[1].Trim()
     $cleanTitle   = ($currentTitle -replace '^v\.\d+\s+', '').Trim()
-
-    if ($file.Name -eq "index.html" -and $file.DirectoryName -eq $siteDir -and $cleanTitle -eq "Colorado Artwork") {
-      $cleanTitle = "Shop | Colorado Artwork"
-    } elseif ($file.Name -eq "custom.html" -and $file.DirectoryName -eq $siteDir -and $cleanTitle -eq "Colorado Artwork") {
-      $cleanTitle = "Custom Colors | Colorado Artwork"
+    if ($cleanTitle -cne $currentTitle) {
+      $updated = $updated -replace '<title>.*?</title>', "<title>$cleanTitle</title>"
     }
-
-    $newTitle = "$verTag $cleanTitle"
-    $updated  = $updated -replace '<title>.*?</title>', "<title>$newTitle</title>"
   }
 
-  # 2. Bump ?v=XXX cache-buster on local CSS/JS references
+  # Bump ?v=XXX cache-buster on local CSS/JS references
   $updated = [regex]::Replace($updated, '(href|src)="([^"]+\.(?:css|js))(?:\?v=\d+)?"', "`$1=`"`$2?v=$nextVer`"")
 
   if ($updated -ne $html) {
@@ -47,4 +41,4 @@ $commitMsg = if ($Message) { "Deploy $verTag - $Message" } else { "Deploy $verTa
 git commit -m $commitMsg
 git push
 
-Write-Host "Deployed $verTag (titles + CSS/JS cache busters updated)" -ForegroundColor Green
+Write-Host "Deployed $verTag (clean titles + CSS/JS cache busters updated)" -ForegroundColor Green
