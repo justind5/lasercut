@@ -79,6 +79,47 @@ foreach ($rel in $idxImgs) {
 $totalMB = [Math]::Round($totalKB / 1024, 2)
 Write-Host ("Homepage image payload: {0} MB across {1} unique file(s)." -f $totalMB, $idxImgs.Count) -ForegroundColor Cyan
 
+# 1c. Estimate initial above-the-fold (eager) vs. deferred (lazy) payload on index.html
+$eagerBytes = (Get-Item "$siteDir\index.html").Length
+$lazyBytes  = 0
+$seenAssets = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+
+# Local CSS/JS referenced in index.html (always eager)
+[regex]::Matches($idxRaw, '(?:href|src)="(/[^"?#]+\.(?:css|js))(?:\?[^"]*)?"', 'IgnoreCase') | ForEach-Object {
+  $rel  = $_.Groups[1].Value
+  $full = Join-Path $siteDir ($rel.TrimStart("/").Replace("/", "\"))
+  if ((Test-Path $full) -and $seenAssets.Add($rel)) {
+    $eagerBytes += (Get-Item $full).Length
+  }
+}
+
+# Split <img> tags into eager vs. lazy
+[regex]::Matches($idxRaw, '<img\b[^>]*>', 'IgnoreCase') | ForEach-Object {
+  $tag = $_.Value
+  if ($tag -match 'src="(/[^"]+)"') {
+    $rel  = [System.Uri]::UnescapeDataString($Matches[1])
+    $full = Join-Path $siteDir ($rel.TrimStart("/").Replace("/", "\"))
+    if ((Test-Path $full) -and $seenAssets.Add($rel)) {
+      $len = (Get-Item $full).Length
+      if ($tag -match 'loading\s*=\s*"lazy"') {
+        $lazyBytes += $len
+      } else {
+        $eagerBytes += $len
+      }
+    }
+  }
+}
+
+# Include hero-bg.jpg if loaded via CSS background-image
+$heroFull = Join-Path $siteDir "brand\hero-bg.jpg"
+if ((Test-Path $heroFull) -and $seenAssets.Add("/brand/hero-bg.jpg")) {
+  $eagerBytes += (Get-Item $heroFull).Length
+}
+
+$eagerKB = [Math]::Round($eagerBytes / 1KB, 1)
+$lazyMB  = [Math]::Round($lazyBytes / 1MB, 2)
+Write-Host ("Initial (eager) load: {0} KB  |  Deferred (lazy gallery): {1} MB" -f $eagerKB, $lazyMB) -ForegroundColor Cyan
+
 if ($heavyImgs.Count -gt 0) {
   Write-Host "`nWarning: $($heavyImgs.Count) homepage image(s) exceed $maxKB KB:" -ForegroundColor Yellow
   $heavyImgs | ForEach-Object { Write-Host "  $_" -ForegroundColor Yellow }
