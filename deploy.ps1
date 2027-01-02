@@ -15,12 +15,12 @@ if ($DryRun) {
   Write-Host "=== DRY RUN MODE (no files modified, no commit/push) ===" -ForegroundColor Magenta
 }
 
-# 1. Case-sensitive image path audit against Git
+# 1. Case-sensitive image path audit (includes tracked + untracked files, respects .gitignore)
 Write-Host "Running case-sensitive image audit..." -ForegroundColor Cyan
 $gitFiles = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
 $gitLower = @{}
 
-git ls-files | ForEach-Object {
+git ls-files --cached --others --exclude-standard | ForEach-Object {
   $p = "/" + $_.Trim()
   [void]$gitFiles.Add($p)
   $gitLower[$p.ToLower()] = $p
@@ -57,9 +57,37 @@ if ($errors.Count -gt 0) {
 }
 Write-Host "Image audit passed (0 mismatches, 0 missing)." -ForegroundColor Green
 
+# 1b. Warn (non-blocking) if any image referenced in index.html exceeds 250 KB + show total MB
+$maxKB   = 250
+$idxRaw  = [System.IO.File]::ReadAllText("$siteDir\index.html", [System.Text.Encoding]::UTF8)
+$idxImgs = [regex]::Matches($idxRaw, '(?:/photos/|/brand/)[^"''\s\)>`]+\.(?:jpg|jpeg|png|webp|gif)', 'IgnoreCase') |
+  ForEach-Object { [System.Uri]::UnescapeDataString($_.Value) } | Sort-Object -Unique
+
+$heavyImgs = @()
+$totalKB   = 0
+foreach ($rel in $idxImgs) {
+  $full = Join-Path $siteDir ($rel.TrimStart("/").Replace("/", "\"))
+  if (Test-Path $full) {
+    $kb = [Math]::Round((Get-Item $full).Length / 1KB, 1)
+    $totalKB += $kb
+    if ($kb -gt $maxKB) {
+      $heavyImgs += ("HEAVY IMAGE   | {0,6} KB | {1}" -f $kb, $rel)
+    }
+  }
+}
+
+$totalMB = [Math]::Round($totalKB / 1024, 2)
+Write-Host ("Homepage image payload: {0} MB across {1} unique file(s)." -f $totalMB, $idxImgs.Count) -ForegroundColor Cyan
+
+if ($heavyImgs.Count -gt 0) {
+  Write-Host "`nWarning: $($heavyImgs.Count) homepage image(s) exceed $maxKB KB:" -ForegroundColor Yellow
+  $heavyImgs | ForEach-Object { Write-Host "  $_" -ForegroundColor Yellow }
+} else {
+  Write-Host "Homepage image size check passed (all under $maxKB KB)." -ForegroundColor Green
+}
+
 # 2. Auto-rebuild sitemap.xml from live /art/ links in index.html (UTF-8, no BOM)
-$idxHtml   = [System.IO.File]::ReadAllText("$siteDir\index.html", [System.Text.Encoding]::UTF8)
-$liveSlugs = [regex]::Matches($idxHtml, 'href="/art/([^/"]+)/?"') |
+$liveSlugs = [regex]::Matches($idxRaw, 'href="/art/([^/"]+)/?"') |
   ForEach-Object { $_.Groups[1].Value.ToLower() } | Sort-Object -Unique
 
 $coreUrls = @("/", "/about/", "/faq/", "/contact/", "/privacy/", "/terms/")
@@ -137,7 +165,7 @@ foreach ($file in $htmlFiles) {
     }
   }
 
-  # Bump ?v=XXX cache-buster on local CSS/JS references
+  # Bump ?v=XXX cache-buster on local CSS/JS references (uses \x22 to avoid quote escaping issues)
   $updated = [regex]::Replace($updated, '(href|src)=\x22([^\x22]+\.(?:css|js))(?:\?v=\d+)?\x22', "`$1=`"`$2?v=$nextVer`"")
 
   if ($updated -ne $html) {
