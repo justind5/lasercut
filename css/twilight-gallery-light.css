@@ -598,6 +598,20 @@ body.dir-twilight-light {
   .dir-twilight-light .brand-name { font-size: 0.74rem; letter-spacing: 0.03em; }
   .dir-twilight-light .brand-sub { font-size: 0.5rem; letter-spacing: 0.08em; }
   .dir-twilight-light .site-nav { display: none; }
+  .dir-twilight-light .site-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--ca-forest, #0e1d17);
+    border-bottom: 1px solid rgba(212, 155, 56, 0.35);
+    padding: 16px 20px 20px;
+    z-index: 60;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
   .dir-twilight-light .header-actions { margin-left: auto; flex-shrink: 0; gap: 6px; }
   .dir-twilight-light .nav-toggle {
     display: inline-flex;
