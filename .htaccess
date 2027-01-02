@@ -1,4 +1,4 @@
-﻿Options -Indexes
+Options -Indexes
 RewriteEngine On
 
 # 1. Force non-www HTTPS
@@ -11,7 +11,7 @@ RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://coloradoartwork.com/ [R=301,L]
 
 # 3. 301 redirect /custom.html -> /custom/
-RewriteRule ^custom\.html$ https://coloradoartwork.com/custom/ [R=301,L]
+RewriteRule ^custom\.html$ https://coloradoartwork.com/ [R=301,L]
 
 # 4. Security headers on all responses
 <IfModule mod_headers.c>
@@ -48,3 +48,14 @@ RedirectMatch 404 ^/_backups(/|$)
 <FilesMatch "^\.">
   Require all denied
 </FilesMatch>
+
+# Retired redesign 301 redirects
+RedirectMatch 301 ^/art/bear(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/bison(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/denver(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/eagle(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/elk(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/forest(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/highland(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/owl(/.*)?$ https://coloradoartwork.com/
+RedirectMatch 301 ^/art/ram(/.*)?$ https://coloradoartwork.com/
