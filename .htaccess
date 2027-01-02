@@ -1,4 +1,4 @@
-Options -Indexes
+﻿Options -Indexes
 RewriteEngine On
 
 # 1. Force non-www HTTPS
@@ -43,3 +43,8 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/_backups(/|$)
+
+# Block direct web access to dotfiles (.gitignore, .git, etc.)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
