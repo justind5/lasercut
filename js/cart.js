@@ -93,7 +93,7 @@
           <p id="cart-preview-note" class="preview-note" hidden></p>
           <p id="cart-error" class="cart-error" hidden></p>
           <button type="button" id="cart-checkout-btn" class="btn btn-primary btn-block">Checkout with Square</button>
-        <p style="font-size:0.78rem;color:var(--muted);text-align:center;margin:8px 0 0;line-height:1.35;">Ships in 3&ndash;5 business days. Damaged in transit? Email info@coloradoartwork.com within 7 days for a free replacement.</p>
+        <p style="font-size:0.78rem;color:var(--muted);text-align:center;margin:8px 0 0;line-height:1.35;">Ships in 3&ndash;5 business days. Damaged in transit? Email info@coloradoartwork.com within 14 days for a free replacement.</p>
         </div>
       </aside>
     `;
